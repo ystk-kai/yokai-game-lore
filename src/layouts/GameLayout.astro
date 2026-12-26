@@ -118,7 +118,9 @@ const nav: ((typeof groups)[number] | 'works')[] = works.length ? [...groups.sli
     const mark = () => {
       queued = false;
       let on = -1;
-      targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < innerHeight * 0.3) on = i; });
+      // 章へ移ったとき（見出しは上端から約100pxで止まる）に、すぐ下の考察でなく章に印が付く位置で判定する
+      const line = Math.min(innerHeight * 0.3, 150);
+      targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < line) on = i; });
       if (on >= 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 4) on = links.length - 1;
       links.forEach((a, i) => { if (i === on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
     };
@@ -135,7 +137,7 @@ const nav: ((typeof groups)[number] | 'works')[] = works.length ? [...groups.sli
 </script>
 
 <style>
-  .game-shell { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: var(--space-12); align-items: start; }
+  .game-shell { display: grid; grid-template-columns: 16.25rem minmax(0, 1fr); gap: var(--space-12); align-items: start; }
   .side { color: var(--color-ink); display: flex; flex-direction: column; gap: var(--space-6); scrollbar-width: thin; overscroll-behavior: contain; }
   .side ul, .side ol { list-style: none; margin: 0; padding: 0; }
   .side ul { display: flex; flex-direction: column; gap: 2px; }
@@ -153,8 +155,10 @@ const nav: ((typeof groups)[number] | 'works')[] = works.length ? [...groups.sli
   .w-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0 2px; }
   /* DLC は本編の下に字下げし、縦の線で本編とつなぐ */
   .is-part { margin-left: var(--space-4); padding-left: var(--space-1); border-left: 1px solid var(--color-rule); }
-  .w-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3); min-height: 2.5rem; font-size: var(--text-small); }
-  .w-theory { flex: none; display: grid; place-items: center; padding: 0 var(--space-3); font-size: 0.8125rem; }
+  .is-part .w-main { padding-inline: var(--space-2) var(--space-1); }
+  .w-label { min-width: 0; line-break: strict; word-break: auto-phrase; overflow-wrap: anywhere; }
+  .w-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3); min-height: 2.5rem; font-size: var(--text-small); }
+  .w-theory { flex: none; display: grid; place-items: center; padding: 0 var(--space-2); font-size: 0.8125rem; }
   .side .w-theory:not(.is-current) { color: var(--color-muted); }
   .side .w-theory:hover { color: var(--color-ink); }
   .side-thumb { flex: none; width: 28px; height: 28px; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }

@@ -15,6 +15,7 @@ titles:
       - { label: "Into Indie Games「Reanimal: Story Explained」", url: "https://intoindiegames.com/features/reanimal-story-explained/" }
   - id: dlc1
     label: DLC - The Prisoner
+    parent: main
     released: "2026-08-07"
     cover: title-dlc1
     synopsis: "追加ストーリー「The Expanded World」の第1章です。兵士と囚人が、戦争で荒れた街から地下鉄、砂の町を抜けて、謎の巨大な建物にたどり着きます。遊ぶ時間は1〜2時間ほどです。"
@@ -23,6 +24,7 @@ titles:
       - { label: "AUTOMATON", url: "https://automaton-media.com/articles/newsjp/20260810-459465/" }
   - id: dlc2
     label: DLC - Red Flags
+    parent: main
     released: "2026-12-15"
     cover: title-dlc2
     synopsis: "追加ストーリーの第2章で、第1章の直後から始まります。囚人と兵士は巨大なオフィスビルに逃げ込み、ヒルのような頭の社員や動き出すモニターを避けて奥へ進みます。兵士が忘れている出来事が、最後に明かされます。遊ぶ時間は1時間ほどです。"

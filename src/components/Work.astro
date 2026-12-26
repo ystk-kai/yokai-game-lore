@@ -7,8 +7,8 @@ import Sources from './Sources.astro';
 import { file, url } from '../lib/url';
 import { makeLinker } from '../lib/autolink';
 
-interface Props { game: string; id: string }
-const { game, id } = Astro.props;
+interface Props { game: string; id: string; /** 1行を1枚で使い、画像を左、文章を右に置く */ wide?: boolean }
+const { game, id, wide = false } = Astro.props;
 const g = await getEntry('games', game);
 if (!g) throw new Error(`Work: ゲームが無い: ${game}`);
 const titles = g.data.titles;
@@ -35,7 +35,7 @@ const parts = titles.filter((x) => x.parent === id).map((x) => {
 const hasSlot = Astro.slots.has('default');
 const source = cover?.source_url ? { href: cover.source_url, name: cover.source_name ?? new URL(cover.source_url).hostname } : undefined;
 ---
-<article class:list={['work', parts.length > 0 && 'has-parts']} id={`work-${id}`}>
+<article class:list={['work', parts.length > 0 && 'has-parts', wide && 'is-wide']} id={`work-${id}`}>
   <div class="self">
   <figure class="cover">
     {cover
@@ -62,6 +62,7 @@ const source = cover?.source_url ? { href: cover.source_url, name: cover.source_
             <h4>{x.href ? <a href={x.href}>{x.label}</a> : x.label}</h4>
             {x.released && <p class="year num">{x.released.slice(0, 4)}年 追加</p>}
             {x.synopsis && <p class="syn" set:html={link(x.synopsis)} />}
+            <Sources sources={x.sources} />
             {x.img?.source_url && <p class="p-credit" title={x.img.credit}>画像: <a href={x.img.source_url} rel="noopener">{x.img.source_name ?? new URL(x.img.source_url).hostname}</a></p>}
             <p class="p-links">{x.href && <a href={x.href} aria-label={`${x.label}の物語の流れ`}>物語の流れ</a>}{x.theoryHref && <a href={x.theoryHref} aria-label={`${x.label}の考察`}>考察</a>}</p>
           </div>
@@ -73,14 +74,35 @@ const source = cover?.source_url ? { href: cover.source_url, name: cover.source_
 <style>
   .work { display: grid; overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-rule); border-radius: var(--radius); }
   .self { display: flex; flex-direction: column; min-width: 0; }
-  /* 追加コンテンツのある作品は1行を使い、左に本編、右に追加コンテンツを置く */
-  .has-parts { grid-column: 1 / -1; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-  .parts { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--color-rule); }
-  .parts li { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4); }
+  /* 並べ方は画面の幅でなく、作品一覧（index.astro の #works）の幅で決める。左のメニューの有無で一覧の幅が変わるため */
+  .parts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-rule); }
+  .parts li { display: grid; grid-template-columns: minmax(0, 6rem) minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4); align-content: start; }
   .parts li + li { border-top: 1px solid var(--color-rule); }
-  /* 1件だけのときは画像を上に大きく置き、左の本編と高さをそろえる */
-  .has-parts:has(.parts li:only-child) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .parts li:only-child { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  @container works (min-width: 34rem) {
+    /* 追加コンテンツのある作品と、間に1枚だけ余る作品は1行を使う */
+    .has-parts, .is-wide { grid-column: 1 / -1; }
+    /* 追加コンテンツが1件なら、左に本編、右に追加コンテンツを同じ幅で置く */
+    .has-parts:has(.parts li:only-child) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .has-parts:has(.parts li:only-child) .parts { border-top: 0; border-left: 1px solid var(--color-rule); }
+    .parts li { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* 画像を左、文章を右に置く横長の形。2件以上の追加コンテンツは、幅が足りないうちは本編の下に並べる */
+  @container works (min-width: 34rem) {
+    .is-wide .self { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto; }
+    .is-wide .cover { grid-row: 1 / 3; }
+    .is-wide .cover figcaption { padding-block: var(--space-1) var(--space-2); }
+  }
+  @container works (min-width: 34rem) and (max-width: 55.99rem) {
+    .has-parts:not(:has(.parts li:only-child)) .self { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto; }
+    .has-parts:not(:has(.parts li:only-child)) .cover { grid-row: 1 / 3; }
+    .has-parts:not(:has(.parts li:only-child)) .parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .parts li + li { border-top: 0; border-left: 1px solid var(--color-rule); }
+  }
+  @container works (min-width: 56rem) {
+    .has-parts:not(:has(.parts li:only-child)) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    .has-parts:not(:has(.parts li:only-child)) .parts { border-top: 0; border-left: 1px solid var(--color-rule); }
+    .has-parts:not(:has(.parts li:only-child)) .parts li { grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); }
+  }
   .p-credit { margin: var(--space-1) 0 0; font-size: 0.8125rem; color: var(--color-muted); }
   .p-credit a { color: inherit; } .p-credit a:hover { color: var(--color-accent); }
   .parts img { display: block; width: 100%; height: auto; aspect-ratio: 460 / 215; object-fit: cover; border-radius: 4px; view-transition-class: cover; }
@@ -89,7 +111,6 @@ const source = cover?.source_url ? { href: cover.source_url, name: cover.source_
   .syn { margin: 0; font-size: var(--text-small); line-height: 1.7; line-break: strict; }
   .p-links { display: flex; gap: var(--space-4); margin: var(--space-1) 0 0; font-size: var(--text-small); }
   .p-links a { display: inline-grid; align-items: center; min-height: 2.75rem; }
-  @media (max-width: 48rem) { .has-parts, .has-parts:has(.parts li:only-child) { grid-template-columns: minmax(0, 1fr); } .parts { border-left: 0; border-top: 1px solid var(--color-rule); } .parts li { grid-template-columns: minmax(0, 6rem) minmax(0, 1fr); } }
   .cover { margin: 0; }
   .cover img { display: block; width: 100%; height: auto; aspect-ratio: 460 / 215; object-fit: cover; background: var(--color-bg); view-transition-class: cover; }
   .placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); aspect-ratio: 460 / 215;

@@ -16,6 +16,17 @@ const hrefOf = (id: string) => url(`games/${g.id}/${slugOf(id)}`);
 // 作品1本のページは「作品一覧」のカードから開くので、ほかの欄にはシリーズ全体のページだけを置く
 const groups = groupBySection(pages.filter((p) => !p.data.work));
 const story = groups.find((s) => s.id === 'story');
+// 追加コンテンツ（parent のある作品）は本編のカードの中に出す。追加コンテンツ入りのカードは1行を使うので、
+// そのあいだに1枚だけ余るカードも1行に広げ、横の空きを作らない
+const mains = g.data.titles.filter((t) => !t.parent);
+const hasParts = mains.map((t) => g.data.titles.some((c) => c.parent === t.id));
+const wide = mains.map((_, i) => {
+  if (hasParts[i] || !hasParts.includes(true)) return false;
+  let start = i, end = i;
+  while (start > 0 && !hasParts[start - 1]) start--;
+  while (end < mains.length - 1 && !hasParts[end + 1]) end++;
+  return i === end && (end - start) % 2 === 0;
+});
 const theory = groups.find((s) => s.id === 'theory');
 const firstStory = pages.find((p) => p.data.section === 'story');
 const charPage = pages.find((p) => p.data.section === 'characters');
@@ -42,7 +53,7 @@ const faces = all.map((c) => ({ c, img: assets.get(c.image?.thumb ?? '') })).fil
   {g.data.titles.length > 0 && (
     <section id="works">
       <h2>作品ごとの物語と考察</h2>
-      <div class="works">{g.data.titles.filter((t) => !t.parent).map((t) => <Work game={g.id} id={t.id} />)}</div>
+      <div class="works">{mains.map((t, i) => <Work game={g.id} id={t.id} wide={wide[i]} />)}</div>
     </section>
   )}
   {charPage && faces.length > 0 && (
@@ -77,7 +88,9 @@ const faces = all.map((c) => ({ c, img: assets.get(c.image?.thumb ?? '') })).fil
   h2 { font-size: var(--text-h2); line-height: var(--leading-tight); margin: 0 0 var(--space-4); font-feature-settings: "palt"; }
   .works { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
   /* 追加コンテンツ入りの横長のカードがあるときは2列にして、間のカードで行を埋める */
-  @media (min-width: 48rem) { .works:has(:global(.has-parts)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  #works { container: works / inline-size; }
+  .works:has(:global(.has-parts)) { grid-template-columns: minmax(0, 1fr); }
+  @container works (min-width: 34rem) { .works:has(:global(.has-parts)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   ul { list-style: none; margin: 0; padding: 0; }
   .faces { display: grid; gap: var(--space-4) var(--space-2); grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); }
   .faces a { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); font-size: var(--text-small); line-height: 1.4; text-align: center; color: var(--color-ink); text-decoration: none; word-break: auto-phrase; }

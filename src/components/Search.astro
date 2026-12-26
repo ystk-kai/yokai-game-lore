@@ -23,7 +23,7 @@ import { file } from '../lib/url';
   const state = dialog.querySelector<HTMLElement>('.state')!;
   const kind = { page: 'ページ', char: '人物', scene: '場面', theory: '考察' } as const;
   // 全角・半角、大文字・小文字、カタカナ・ひらがなの違いを無視して当てる
-  const norm = (s: string) => s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+  const norm = (s: string) => s.normalize('NFKC').toLowerCase().replace(/・/g, '').replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
   type Row = SearchItem & { nn: string; kk: string };
   let rows: Row[] | undefined;
   let active = -1;
