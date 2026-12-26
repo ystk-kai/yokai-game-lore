@@ -1,0 +1,21 @@
+# 追加チャプター第1弾の人物。関係は英語版 Wikipedia、Xbox Wire、Bandai Namco Europe の紹介による
+type: relations
+title: 「バックステージ」の人物と住人
+caption: 上の段が子どもたち、下の段が2人の行く手をはばむ住人
+row_height: 230
+col_width: 320
+groups:
+  - { id: kids, label: 子どもたち, color: l5 }
+  - { id: foes, label: 舞台裏の住人, color: l1 }
+nodes:
+  - { id: alone, label: アローン, role: さらわれた親友, at: [0, 0], group: kids, icon: gi:wrench }
+  - { id: low, label: ロゥ, role: 主人公, at: [1, 0], group: kids, icon: gi:bird-mask }
+  - { id: dime, label: ダイム, role: トーチ帽の少女, at: [2, 0], group: kids, icon: gi:torch }
+  - { id: puppeteer, label: 人形師, role: パペットの作り手, at: [0, 1], group: foes, icon: gi:puppet }
+  - { id: lost-remains, label: 影の子ども, role: 目隠しの影, at: [2, 1], group: foes, icon: gi:shadow-follower }
+edges:
+  - { from: low, to: alone, label: 助けに行く, kind: bond, directed: true, label_at: 0.5 }
+  - { from: dime, to: low, label: トーチ帽を渡す, kind: bond, directed: true, label_at: 0.5 }
+  - { from: puppeteer, to: alone, label: さらってつるす, kind: hostile, directed: true, label_at: 0.5 }
+  - { from: puppeteer, to: low, label: にらんで動きを止める, kind: hostile, directed: true, label_at: 0.45 }
+  - { from: lost-remains, to: dime, label: 群れで襲う, kind: hostile, directed: true, label_at: 0.5 }

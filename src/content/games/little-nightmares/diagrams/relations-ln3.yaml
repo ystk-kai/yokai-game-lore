@@ -1,0 +1,22 @@
+# 『3』本編の人物。関係は英語版 Wikipedia と Xbox Wire 日本版による
+type: relations
+title: 本編の人物と住人
+caption: 上の段が主人公の2人、下の段が各章で2人を追う住人。住人は2人とも狙うが、図では一方に向けている
+row_height: 230
+col_width: 290
+groups:
+  - { id: kids, label: 主人公, color: l5 }
+  - { id: foes, label: 各章の住人, color: l1 }
+nodes:
+  - { id: low, label: ロゥ, role: 弓を使う, at: [1, 0], group: kids, icon: gi:bird-mask }
+  - { id: alone, label: アローン, role: レンチを使う, at: [2, 0], group: kids, icon: gi:wrench }
+  - { id: monster-baby, label: モンスターベイビー, role: ネクロポリス, at: [0, 1], group: foes, icon: gi:voodoo-doll }
+  - { id: supervisor, label: 工場長, role: キャンディ工場, at: [1, 1], group: foes, icon: gi:factory }
+  - { id: kin, label: キン, role: カルネヴァーレ, at: [2, 1], group: foes, icon: gi:puppet }
+  - { id: hypnotist, label: Hypnotist, role: 精神病院, at: [3, 1], group: foes, icon: gi:snake }
+edges:
+  - { from: low, to: alone, label: 親友, kind: bond, label_at: 0.5 }
+  - { from: monster-baby, to: low, label: つかんで落とす, kind: hostile, directed: true, label_at: 0.4 }
+  - { from: supervisor, to: low, label: 虫の姿で追う, kind: hostile, directed: true, label_at: 0.4 }
+  - { from: kin, to: alone, label: 見世物にする, kind: hostile, directed: true, label_at: 0.4 }
+  - { from: hypnotist, to: alone, label: 鏡の前で襲う, kind: hostile, directed: true, label_at: 0.4 }

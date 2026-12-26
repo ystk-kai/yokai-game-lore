@@ -1,0 +1,39 @@
+---
+// 1つのページで本編と DLC を続けて扱うときの、章の見出し。game.yaml の titles から画像・配信日・あらすじを出す。
+// 見出しの id は作品の id なので、メニューやトップの DLC の項目から #<id> でここへ移れる（目次にも出る）
+import { getEntry } from 'astro:content';
+import Sources from './Sources.astro';
+import { file } from '../lib/url';
+import { makeLinker } from '../lib/autolink';
+interface Props { game: string; id: string; /** 見出しの文字。無ければ作品名 */ label?: string; /** あらすじを出さない（考察のページ） */ brief?: boolean }
+const { game, id, label, brief = false } = Astro.props;
+const t = (await getEntry('games', game))?.data.titles.find((x) => x.id === id);
+if (!t) throw new Error(`Chapter: ${game} の titles に ${id} が無い`);
+const cover = (await getEntry('assets', game))?.data.assets.find((a) => a.id === t.cover);
+const link = await makeLinker(game);
+const day = t.released?.replace(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/, (_, y, m, d) => `${y}年${+m}月${d ? `${+d}日` : ''}`);
+---
+<header class:list={['chapter', brief && 'is-brief']}>
+  {cover && !brief && <figure><img src={file(`games/${game}/${cover.file}`)} alt={cover.alt} width="480" height="225" loading="lazy" />{cover.source_url && <figcaption title={cover.credit}>画像: <a href={cover.source_url} rel="noopener">{cover.source_name}</a></figcaption>}</figure>}
+  <div>
+    {t.parent && <p class="kicker">追加チャプター</p>}
+    <h2 id={id}>{label ?? t.label}</h2>
+    {day && <p class="day"><span class="num">{day}</span> {t.parent ? '配信' : '発売'}</p>}
+    {!brief && t.synopsis && <><p class="syn" set:html={link(t.synopsis)} /><Sources sources={t.sources} /></>}
+  </div>
+</header>
+<style>
+  .chapter { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: var(--space-4) var(--space-6); align-items: start; margin: var(--space-16) 0 var(--space-6); padding-top: var(--space-6); border-top: 2px solid var(--lane); }
+  .chapter.is-brief { grid-template-columns: minmax(0, 1fr); margin-top: var(--space-12); }
+  .chapter:not(:has(img)) { grid-template-columns: minmax(0, 1fr); }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 460 / 215; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--color-rule); }
+  .chapter h2 { margin: 0; padding: 0; border: 0; font-size: var(--text-h2); line-height: var(--leading-tight); scroll-margin-top: calc(var(--header-h) + var(--space-12)); }
+  figure { margin: 0; }
+  figcaption { margin-top: var(--space-1); font-size: 0.8125rem; color: var(--color-muted); }
+  figcaption a { color: inherit; } figcaption a:hover { color: var(--color-accent); }
+  p { margin: 0; }
+  .kicker { font-size: var(--text-small); font-weight: 700; color: var(--lane); }
+  .day { font-size: var(--text-small); color: var(--color-muted); }
+  .syn { margin: var(--space-2) 0; max-width: var(--measure); line-break: strict; }
+  @media (max-width: 48rem) { .chapter { grid-template-columns: minmax(0, 1fr); } }
+</style>

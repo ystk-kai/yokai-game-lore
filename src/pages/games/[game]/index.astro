@@ -42,7 +42,7 @@ const faces = all.map((c) => ({ c, img: assets.get(c.image?.thumb ?? '') })).fil
   {g.data.titles.length > 0 && (
     <section id="works">
       <h2>作品ごとの物語と考察</h2>
-      <div class="works">{g.data.titles.map((t) => <Work game={g.id} id={t.id} />)}</div>
+      <div class="works">{g.data.titles.filter((t) => !t.parent).map((t) => <Work game={g.id} id={t.id} />)}</div>
     </section>
   )}
   {charPage && faces.length > 0 && (
@@ -76,6 +76,8 @@ const faces = all.map((c) => ({ c, img: assets.get(c.image?.thumb ?? '') })).fil
   section { margin-top: var(--space-12); }
   h2 { font-size: var(--text-h2); line-height: var(--leading-tight); margin: 0 0 var(--space-4); font-feature-settings: "palt"; }
   .works { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+  /* 追加コンテンツ入りの横長のカードがあるときは2列にして、間のカードで行を埋める */
+  @media (min-width: 48rem) { .works:has(:global(.has-parts)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   ul { list-style: none; margin: 0; padding: 0; }
   .faces { display: grid; gap: var(--space-4) var(--space-2); grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); }
   .faces a { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); font-size: var(--text-small); line-height: 1.4; text-align: center; color: var(--color-ink); text-decoration: none; word-break: auto-phrase; }

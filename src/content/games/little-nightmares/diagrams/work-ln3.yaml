@@ -1,59 +1,118 @@
-# 作品1本の物語の流れ。原文は ~/research/per-work-story/sources/（log.md に一覧）
+# 『3』本編の流れ。原文は ~/research/per-work-story/sources/ と ~/research/ln3-dlc/sources/
 type: flow
-title: "リトルナイトメア3 の流れ"
+title: "本編の流れ"
 caption: "上から順に読む"
 lanes:
   - { id: main, label: "リトルナイトメア3", color: l5, icon: "gi:spiral-shell" }
 nodes:
   - id: n1
-    label: "砂漠の街でモンスターベイビーに追われる"
+    label: "モンスターベイビーに追われる"
     sub: "ネクロポリス"
     short: "ネクロ"
     at: [0, 0]
     lane: main
     kind: start
+    icon: "gi:desert"
     evidence: ingame
-    detail: "目で見た相手を石に変える巨大な人形、モンスターベイビーに追われます。つかまれて落とされたロゥは、詰め物の壁の部屋にいた自分の記憶を見ます。二人は鏡を通って次の土地へ移ります。"
+    detail: "ロゥは、鏡の中に窓がある夢から目を覚まします。1枚の紙を確かめ、アローンと合流します。砂漠の街では、目で見た相手を石に変える巨大な人形、モンスターベイビーに追われます。つかまれて落とされたロゥは、詰め物の壁の部屋に隠れていた自分の記憶を見ます。二人は鏡を通って次の土地へ移りますが、アローンが出てくると鏡は割れます。"
     sources:
       - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
       - { label: "kamigame『リトルナイトメア3』ストーリー攻略チャート", url: "https://kamigame.jp/littlenightmares3/page/390358621004761209.html" }
   - id: n2
-    label: "工場長に追われる"
+    label: "工場長をプレス機でつぶす"
     sub: "キャンディ工場"
     short: "工場"
     at: [0, 1]
     lane: main
     kind: boss
+    icon: "gi:factory"
     evidence: ingame
-    detail: "太った住人が働く巨大な工場で、監視カメラで見張る6本腕の工場長に追われます。カメラを止めると、怒った工場長が下半身を捨てて追ってきます。"
+    detail: "太った住人が働く巨大な工場で、監視カメラで見張る6本腕の工場長に追われます。カメラを止めると、怒った工場長は下半身を捨て、虫のような姿で追ってきます。二人は工場長を油圧プレスでつぶします。次の鏡もアローンが通ると割れ、アローンはしばらく気を失います。"
     sources:
       - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
       - { label: "kamigame『リトルナイトメア3』ストーリー攻略チャート", url: "https://kamigame.jp/littlenightmares3/page/390358621004761209.html" }
   - id: n3
-    label: "キンから気球で逃げる"
+    label: "アローンが紙を拾い、気球で逃げる"
     sub: "カルネヴァーレ"
     short: "カルネ"
     at: [0, 2]
     lane: main
     kind: scene
+    icon: "gi:balloons"
     evidence: ingame
-    detail: "飛行船の上の見世物小屋では、人形たちに襲われます。ひびの入った鏡は通れません。子どもに芸をさせるキンの住みかから、気球で逃げますが、気球は雷に打たれて落ちます。"
+    detail: "飛行船の上の遊園地で、パペットたちに襲われます。見つけた鏡はひびが入っていて通れません。ロゥはいら立って紙を捨て、アローンがそれを拾います。子どもに芸をさせるキンの住みかからは、熱気球で逃げます。"
     sources:
       - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
       - { label: "kamigame『リトルナイトメア3』ストーリー攻略チャート", url: "https://kamigame.jp/littlenightmares3/page/390358621004761209.html" }
   - id: n4
-    label: "鏡を通れたのはロゥだけ"
-    sub: "精神病院"
-    short: "病院"
+    label: "雷で落ち、人形の記憶を見る"
+    sub: "気球の墜落"
+    short: "墜落"
     at: [0, 3]
     lane: main
-    kind: ending
+    kind: scene
+    icon: "gi:voodoo-doll"
     evidence: ingame
-    detail: "ロゥの記憶に似た施設で、アローンそっくりの人形を使って進み、Hypnotist を二人で倒します。夢で見た鏡を通れたのはロゥだけで、アローンは服と絵を残して消えます。"
+    detail: "気球は雷に打たれて落ちます。ロゥはまた、自分の部屋の記憶を見ます。影から絵を隠し、あとで取り戻す記憶で、絵と一緒にアローンそっくりの人形がありました。"
+    sources:
+      - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
+  - id: n5
+    label: "アローン人形を使って病院を進む"
+    sub: "精神病院"
+    short: "病院"
+    at: [0, 4]
+    lane: main
+    kind: scene
+    icon: "gi:hospital-cross"
+    evidence: ingame
+    detail: "流れ着いた施設は、ロゥの記憶の場所に似た廃墟です。アローン人形を持つと、そのまわりだけが昔のきれいな姿に戻ります。二人は人形を使い、看護師と肉食の植物を避けて進みます。"
     sources:
       - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
       - { label: "kamigame『リトルナイトメア3』ストーリー攻略チャート", url: "https://kamigame.jp/littlenightmares3/page/390358621004761209.html" }
+      - { label: "Xbox Wire 日本版", url: "https://news.xbox.com/ja-jp/2025/10/16/little-nightmares-iii-spooky-locations/" }
+  - id: n6
+    label: "鏡の前で巨人を倒す"
+    sub: "精神病院"
+    short: "巨人"
+    at: [0, 5]
+    lane: main
+    kind: boss
+    icon: "gi:snake"
+    evidence: ingame
+    detail: "夢で見た鏡が見つかりますが、アローンは入ろうとしません。そこを精神病院の巨人（英語名 Hypnotist）に襲われます。二人が力を合わせて倒すと、建物が崩れます。落ちていくロゥは、抱いていた人形がアローンに変わる記憶を見ます。"
+    sources:
+      - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
+      - { label: "kamigame『リトルナイトメア3』ストーリー攻略チャート", url: "https://kamigame.jp/littlenightmares3/page/390358621004761209.html" }
+  - id: n7
+    label: "鏡を通れたのはロゥだけ"
+    sub: "結末"
+    short: "鏡"
+    at: [0, 6]
+    lane: main
+    kind: ending
+    icon: "gi:mirror-mirror"
+    evidence: ingame
+    detail: "ためらうアローンを、ロゥが鏡へ引き入れます。鏡は割れ、アローンだけがはじき出されます。アローンは服と紙を残して消えます。紙には、ロゥとアローンが並ぶ絵が描かれていました。"
+    sources:
+      - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
+      - { label: "kamigame『リトルナイトメア3』ストーリー攻略チャート", url: "https://kamigame.jp/littlenightmares3/page/390358621004761209.html" }
+  - id: n8
+    label: "割れた鏡を直そうとするロゥ"
+    sub: "クレジットの後"
+    short: "その後"
+    at: [0, 7]
+    lane: main
+    kind: ending
+    icon: "gi:shinto-shrine-mirror"
+    evidence: ingame
+    detail: "ロゥは、夢に出てきた窓のある部屋にいます。割れた鏡を直そうとしていて、そばにはアローン人形が座っています。"
+    sources:
+      - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
 edges:
   - { from: n1, to: n2 }
   - { from: n2, to: n3 }
   - { from: n3, to: n4 }
+  - { from: n4, to: n5 }
+  - { from: n5, to: n6 }
+  - { from: n6, to: n7 }
+  - { from: n7, to: n8 }

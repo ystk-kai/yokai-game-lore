@@ -16,6 +16,7 @@ titles:
       - { label: "Wikipedia「LITTLE NIGHTMARES-リトルナイトメア-」", url: "https://ja.wikipedia.org/wiki/LITTLE_NIGHTMARES-%E3%83%AA%E3%83%88%E3%83%AB%E3%83%8A%E3%82%A4%E3%83%88%E3%83%A1%E3%82%A2-" }
   - id: ln1-dlc
     label: Secrets of The Maw
+    parent: ln1
     released: "2017-07-07"
     cover: title-ln1-dlc
     synopsis: "全3弾です。本編と同じ時期にモウに捕らわれた少年ランナウェイ・キッドが、深淵・動力室・レディの住まいを逃げます。最後にレディがキッドをノームに変え、本編でシックスが食べたノームがキッドだったと示されます。"
@@ -45,21 +46,32 @@ titles:
     sources:
       - { label: "Xbox Wire 日本版", url: "https://news.xbox.com/ja-jp/2025/10/16/little-nightmares-iii-spooky-locations/" }
       - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
-  - id: vr
-    label: Altered Echoes（VR）
-    released: "2026-04-24"
-    cover: title-vr
-    synopsis: "『2』でノッポ男がシックスをさらったときに切り離された影「ダーク・シックス」が、電波塔の中でシックスを追います。日本語版の名前は確かめられていません。"
-    sources:
-      - { label: "Wikipedia「Little Nightmares VR: Altered Echoes」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_VR:_Altered_Echoes" }
-  - id: ln3-dlc
-    label: リトルナイトメア3 追加チャプター
+  - id: ln3-dlc1
+    label: 第1弾 バックステージ
+    parent: ln3
     released: "2026-06-12"
-    cover: title-ln3-dlc
-    synopsis: "第1弾「バックステージ」では、ロゥがトーチ帽の少女ダイムと組んで、人形師にさらわれたアローンを助けます。第2弾「海岸」では、ロゥとアローンが霧の海岸の町から灯台へ向かいます。"
+    cover: title-ln3-dlc1
+    synopsis: "アローンが何者かにさらわれます。ロゥはトーチ帽の少女ダイムと組み、カルネヴァーレの舞台裏で人形師からアローンを取り戻します。3人で鏡へ飛び込みますが、ダイムだけが鏡の中に取り残されます。"
     sources:
       - { label: "電撃オンライン", url: "https://dengekionline.com/article/202606/78141" }
-      - { label: "PR TIMES", url: "https://animeanime.jp/release/prtimes/20260930/316328.html" }
+      - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
+  - id: ln3-dlc2
+    label: 第2弾 海岸
+    parent: ln3
+    released: "2026-09-30"
+    cover: title-ln3-dlc2
+    synopsis: "第1弾の続きです。ロゥとアローンは、ヒルのはびこる水没した町を抜けて灯台を目指します。灯台の鏡の中では、怪物の姿になったダイムが2人を待っています。"
+    sources:
+      - { label: "PR TIMES", url: "https://prtimes.jp/main/html/rd/p/000002348.000051316.html" }
+      - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
+  - id: vr
+    label: VR Altered Echoes
+    released: "2026-04-24"
+    cover: title-vr
+    synopsis: "『2』でノッポ男がシックスをさらったときに切り離された影「ダーク・シックス」が、電波塔の中でシックスを追います。日本語版の題名は『リトルナイトメア VR Altered Echoes』です。"
+    sources:
+      - { label: "Wikipedia「Little Nightmares VR: Altered Echoes」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_VR:_Altered_Echoes" }
+      - { label: "日本の公式サイト", url: "https://ae-lnvr.bn-ent.net/" }
 tagline: 小さな子どもが、巨大な大人たちの悪夢の世界から逃げ出すシリーズ
 summary: 歪んだ世界「ノーウェア」で、小さな子どもが巨大な住人から隠れて逃げるホラーアドベンチャー。1・2 は Tarsier Studios、3 は Supermassive Games の開発。
 icon: site:little-nightmares-six

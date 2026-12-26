@@ -1,0 +1,95 @@
+# 『3』追加チャプター第2弾。原文は ~/research/ln3-dlc/sources/
+type: flow
+title: "「海岸」の流れ"
+caption: "上から順に読む"
+lanes:
+  - { id: main, label: "第2弾 海岸", color: l2, icon: "gi:lighthouse" }
+nodes:
+  - id: n1
+    label: "鏡の先は、霧の海岸"
+    sub: "海岸の町"
+    short: "海岸"
+    at: [0, 0]
+    lane: main
+    kind: start
+    icon: "gi:lighthouse"
+    evidence: ingame
+    detail: "鏡を抜けると、ダイムの姿はありません。ロゥの地図を頼りに、二人は霧の向こうの灯台を目指します。町は水につかっていて、二人は潜って泳ぎながら進みます。途中で、潜水服の子どもが高い所から二人を見ています。"
+    sources:
+      - { label: "PR TIMES（海岸の配信告知）", url: "https://prtimes.jp/main/html/rd/p/000002348.000051316.html" }
+      - { label: "Steam（海岸のストアページ）", url: "https://store.steampowered.com/app/2088782/" }
+      - { label: "PowerPyx「The Shores」攻略（英語）", url: "https://www.powerpyx.com/little-nightmares-3-the-shores-dlc-walkthrough/" }
+      - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
+  - id: n2
+    label: "砂浜の墓と、ヒルのわく死体"
+    sub: "海岸の町"
+    short: "墓"
+    at: [0, 1]
+    lane: main
+    kind: scene
+    icon: "gi:hasty-grave"
+    evidence: ingame
+    detail: "砂浜には、手作りの墓が2つあります。町のあちこちに太った住人の死体が転がり、近づくと中からヒルがはい出してきます。"
+    sources:
+      - { label: "NoobFeed「海岸」のレビュー（英語）", url: "https://www.noobfeed.com/reviews/little-nightmares-3-the-shores-review" }
+      - { label: "PowerPyx「The Shores」攻略（英語）", url: "https://www.powerpyx.com/little-nightmares-3-the-shores-dlc-walkthrough/" }
+      - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
+  - id: n3
+    label: "明かりを持つ怪物から隠れる"
+    sub: "水没した建物"
+    short: "怪物"
+    at: [0, 2]
+    lane: main
+    kind: scene
+    icon: "gi:old-lantern"
+    evidence: ingame
+    detail: "フードをかぶり、明かりを持ったヒルの怪物が、死体を集めて歩いています。二人は水に潜ったり、箱に隠れたりしてやり過ごします。潜水服の子どもは、箱やロープを落として二人を先へ進ませます。"
+    sources:
+      - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
+      - { label: "PowerPyx「The Shores」攻略（英語）", url: "https://www.powerpyx.com/little-nightmares-3-the-shores-dlc-walkthrough/" }
+  - id: n4
+    label: "潜水服の子どもに閉じ込められる"
+    sub: "水没した建物"
+    short: "裏切り"
+    at: [0, 3]
+    lane: main
+    kind: boss
+    icon: "gi:leeching-worm"
+    evidence: ingame
+    detail: "潜水服の子どもは、二人をヒルの怪物のいる部屋に閉じ込めます。怪物の正体は、ヒルに動かされた死体でした。ヒルは死体を捨てて二人を追い詰めます。"
+    sources:
+      - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
+      - { label: "PowerPyx「The Shores」攻略（英語）", url: "https://www.powerpyx.com/little-nightmares-3-the-shores-dlc-walkthrough/" }
+  - id: n5
+    label: "助けられ、潜水服の子どもと別れる"
+    sub: "町の出口"
+    short: "別れ"
+    at: [0, 4]
+    lane: main
+    kind: scene
+    icon: "gi:diving-helmet"
+    evidence: ingame
+    detail: "潜水服の子どもが二人を逃がし、追ってきたヒルは感電して死にます。ロゥは潜水服の子どもを気にかけますが、アローンが止めます。二人だけで町を出ます。"
+    sources:
+      - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
+      - { label: "ぽつねんBLOG「海岸」の感想", url: "https://potsunen.hatenablog.jp/entry/2026/10/06/%E3%80%90%E3%82%B2%E3%83%BC%E3%83%A0%E6%84%9F%E6%83%B3%E3%80%91%E3%83%AA%E3%83%88%E3%83%AB%E3%83%8A%E3%82%A4%E3%83%88%E3%83%A1%E3%82%A23_DLC%E7%AC%AC2%E5%BC%BE%E3%80%8C%E6%B5%B7%E5%B2%B8%E3%80%8D" }
+  - id: n6
+    label: "怪物になったダイムをなだめる"
+    sub: "灯台の鏡"
+    short: "ダイム"
+    at: [0, 5]
+    lane: main
+    kind: ending
+    icon: "gi:octogonal-eye"
+    evidence: ingame
+    detail: "灯台の上でレバーを引くと鏡が現れ、二人は鏡の浮かぶ空間へ入ります。多くの目を持つ怪物になったダイムが、二人を行かせまいとします。ロゥになだめられたダイムは、もう1枚の鏡へ入る二人を黙って見送ります。"
+    sources:
+      - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
+      - { label: "PowerPyx「The Shores」攻略（英語）", url: "https://www.powerpyx.com/little-nightmares-3-the-shores-dlc-walkthrough/" }
+      - { label: "NoobFeed「海岸」のレビュー（英語）", url: "https://www.noobfeed.com/reviews/little-nightmares-3-the-shores-review" }
+edges:
+  - { from: n1, to: n2 }
+  - { from: n2, to: n3 }
+  - { from: n3, to: n4 }
+  - { from: n4, to: n5 }
+  - { from: n5, to: n6 }

@@ -48,6 +48,7 @@ for (const game of targetGames) {
   const g = readYaml(gameFile);
   checkShape(gameFile, gameSchema, g);
   const titleIds = new Set<string>((g?.titles ?? []).map((t: { id: string }) => t.id));
+  for (const t of g?.titles ?? []) if (t.parent && (!titleIds.has(t.parent) || t.parent === t.id)) err(gameFile, `titles の ${t.id}: parent の「${t.parent}」が titles に無い`);
   if (g?.rights?.official_assets && !g?.rights?.official_assets_note) err(gameFile, 'rights.official_assets が true なら official_assets_note（載せる根拠: 規約の許可か、運営者の判断か）を書く');
 
   // 1. 公式素材は、規約を確かめて official_assets: true にしたゲームだけ
@@ -140,6 +141,7 @@ for (const game of targetGames) {
     const f = join(pageDir, name);
     const text = readFileSync(f, 'utf8');
     checkShape(f, analysis, frontmatter(text));
+    for (const m of text.matchAll(/<Chapter\s[^>]*?id="([^"]+)"/g)) if (!titleIds.has(m[1])) err(f, `<Chapter id="${m[1]}"> が game.yaml の titles に無い`);
     for (const m of text.matchAll(/<Diagram id="([^"]+)"/g)) {
       const [gg, dn] = m[1].split('/');
       if (!existsSync(join(GAMES, gg, 'diagrams', `${dn}.yaml`))) err(f, `<Diagram id="${m[1]}"> の YAML が無い`);

@@ -1,0 +1,16 @@
+# 追加チャプターと本編の前後。第1弾 → 第2弾の順だけが公式（PR TIMES 2026-09-30「第1弾のその後を描いた物語」）。
+# 本編より前とする根拠は仮面（ぽつねんBLOG、Skyline View、Theory Crafter）。NoobFeed は、どちらとも決まらないと書いている
+type: flow
+layout: strip
+title: 追加チャプターは本編より前か
+caption: 第1弾から第2弾へ続くことは公式の説明。そのあとに本編が来るという部分は推測
+lanes:
+  - { id: dlc, label: 追加チャプター, color: l3 }
+  - { id: main, label: 本編, color: l5 }
+nodes:
+  - { id: back, label: バックステージ, sub: 第1弾, at: [0, 0], lane: dlc, icon: gi:bird-mask, evidence: ingame, detail: 仮面を見つけ、鏡を抜けて海辺に出る }
+  - { id: shores, label: 海岸, sub: 第2弾, at: [1, 0], lane: dlc, icon: gi:lighthouse, evidence: official, detail: 弓もレンチも持たずに町を抜け、灯台の鏡へ入る }
+  - { id: main, label: リトルナイトメア3, sub: 本編, at: [2, 0], lane: main, icon: gi:spiral-shell, evidence: speculation, detail: 仮面をかぶったロゥが、砂漠で目を覚ます }
+edges:
+  - { from: back, to: shores, label: その後, evidence: official }
+  - { from: shores, to: main, label: 本編の前とする説, evidence: speculation }

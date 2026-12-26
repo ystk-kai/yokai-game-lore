@@ -7,7 +7,7 @@ import { url, file } from '../../lib/url';
 
 type Kind = 'protagonist' | 'ally' | 'creature' | 'other';
 /** sample: 図の読み方のページで、架空のゲームの例を直接渡す（コンテンツを読まない・リンクと顔の画像を出さない） */
-interface Sample { titles: { id: string; label: string; released?: string }[]; characters: { id: string; name: string; kind: Kind; icon?: string; appears_in: string[] }[] }
+interface Sample { titles: { id: string; label: string; parent?: string; released?: string }[]; characters: { id: string; name: string; kind: Kind; icon?: string; appears_in: string[] }[] }
 interface Props { game: string; title?: string; caption?: string; kinds?: Kind[]; sample?: Sample }
 const { game, title = '人物の登場作品', caption, kinds, sample } = Astro.props;
 const g = sample ? undefined : await getEntry('games', game);
@@ -32,6 +32,7 @@ const hrefOf = (id: string) => (charPage ? `${url(`games/${charPage.id}`)}#ch-${
           <th scope="col" class="corner">人物</th>
           {titles.map((t, i) => (
             <th scope="col" class={`lane-${colors[i % 6]}`}>
+              {t.parent && <span class="t-parent">{titles.find((x) => x.id === t.parent)?.label}</span>}
               <span class="t-label">{t.label}</span>
               {t.released && <span class="t-year num">{t.released.slice(0, 4)}</span>}
             </th>
@@ -76,6 +77,7 @@ const hrefOf = (id: string) => (charPage ? `${url(`games/${charPage.id}`)}#ch-${
   table { border-collapse: collapse; width: 100%; min-width: 40rem; font-size: var(--text-small); }
   th, td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-rule); }
   thead th { vertical-align: bottom; text-align: center; font-weight: 700; color: var(--lane); border-bottom: 2px solid var(--lane); }
+  .t-parent { display: block; font-size: 0.8125rem; font-weight: 400; color: var(--color-muted); white-space: nowrap; }
   thead th.corner { text-align: left; color: var(--color-muted); border-bottom-color: var(--color-rule); }
   /* 作品名は折り返さない（狭い画面で「2」だけが次の行に落ちるため）。はみ出す分は表を横にスクロールする */
   .t-label { display: block; line-height: 1.35; white-space: nowrap; }

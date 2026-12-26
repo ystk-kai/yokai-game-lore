@@ -25,6 +25,12 @@ export const GET: APIRoute = async () => {
         for (const n of d.nodes) out.push({ t: 'scene', g: game, n: n.label, s: [p.data.title, n.sub].filter(Boolean).join('、'), k: n.detail, u: `${u}#${m[1].replace('/', '-')}-${n.id}` });
       }
     }
+    // 本編のページの中で扱う DLC（自分のページが無い titles）は、章の見出しへ案内する
+    for (const t of g.data.titles) {
+      if (!t.parent || pages.some((p) => p.data.work === t.id)) continue;
+      const host = pages.find((p) => p.data.work === t.parent && p.data.section === 'story');
+      if (host) out.push({ t: 'page', g: game, n: `${host.data.title} ${t.label}`, s: t.synopsis, u: `${url(`games/${g.id}/${slugOf(host.id)}`)}#${t.id}` });
+    }
     const charPage = pages.find((p) => p.body?.includes('<Characters'));
     if (charPage) for (const c of (await getEntry('characters', g.id))?.data.characters ?? []) {
       out.push({ t: 'char', g: game, n: c.name, s: c.role, k: [c.name_en, ...c.aliases].filter(Boolean).join(' '), u: `${url(`games/${g.id}/${slugOf(charPage.id)}`)}#ch-${c.id}` });

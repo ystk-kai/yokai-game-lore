@@ -32,9 +32,13 @@ const assets = new Map(((await getEntry('assets', game.id))?.data.assets ?? []).
 // 作品ごとのページは2種類: 物語の流れ（section: story）と考察（section: theory）
 const workPage = (id: string, section: string) => pages.find((p) => p.data.work === id && p.data.section === section);
 const hrefOf = (pg?: (typeof pages)[number]) => (pg ? url(`games/${game.id}/${slugOf(pg.id)}`) : undefined);
-const works = game.data.titles.map((t) => {
+// DLC（parent のある作品）は本編のすぐ下に字下げして置く。自分のページが無ければ、本編のページの中の章（<Chapter>）へ移る
+const ordered = game.data.titles.filter((t) => !t.parent).flatMap((t) => [t, ...game.data.titles.filter((c) => c.parent === t.id)]);
+const works = ordered.map((t) => {
   const story = workPage(t.id, 'story'), theory = workPage(t.id, 'theory');
-  return { ...t, img: t.cover ? assets.get(t.cover) : undefined, href: hrefOf(story) ?? `${hubHref}#work-${t.id}`, theoryHref: hrefOf(theory),
+  const at = (section: string) => { const h = t.parent ? hrefOf(workPage(t.parent, section)) : undefined; return h && `${h}#${t.id}`; };
+  const parentOpen = !!t.parent && !story && pages.some((p) => p.data.work === t.parent && slugOf(p.id) === current);
+  return { ...t, parentOpen, img: t.cover ? assets.get(t.cover) : undefined, href: hrefOf(story) ?? at('story') ?? `${hubHref}#work-${t.id}`, theoryHref: hrefOf(theory) ?? at('theory'),
     here: !!story && slugOf(story.id) === current, hereTheory: !!theory && slugOf(theory.id) === current };
 });
 // サイドメニューの並び。作品ごとの物語は、物語（シリーズ全体）の欄のすぐ下（物語の欄が無ければ先頭）に置く
@@ -62,15 +66,16 @@ const nav: ((typeof groups)[number] | 'works')[] = works.length ? [...groups.sli
         <div class="side-group side-works">
           <div class="side-label"><Icon icon="lucide:library" size="1rem" />作品ごとの物語と考察</div>
           <ul>
-            {works.map((w) => (
-              <li class="w-row">
+            {/* 本編のページを開いているあいだは、章の目次が同じ役目をするので、章へ移るだけの DLC の行は出さない */}
+            {works.filter((w) => !(w.parentOpen && showToc)).map((w) => (
+              <li class:list={['w-row', w.parent && 'is-part']}>
                 <a class:list={['w-main', w.here && 'is-current']} href={w.href} aria-current={w.here ? 'page' : undefined}>
                   {w.here && <span class="cursor" aria-hidden="true"></span>}
                   {w.img ? <img class="side-thumb" src={file(`games/${game.id}/${w.img.file}`)} alt="" width="28" height="28" loading="lazy" /> : <span class="side-thumb no-img"><Icon icon={game.data.icon} size="1rem" /></span>}
                   <span class="w-label">{w.label}</span>
                 </a>
                 {w.theoryHref && <a class:list={['w-theory', w.hereTheory && 'is-current']} href={w.theoryHref} aria-current={w.hereTheory ? 'page' : undefined} aria-label={`${w.label}の考察`}>{w.hereTheory && <span class="cursor" aria-hidden="true"></span>}考察</a>}
-                {showToc && (w.here || w.hereTheory) && <ol class="toc" aria-label="このページの内容">{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ol>}
+                {showToc && (w.here || w.hereTheory) && <ol class="toc" aria-label="このページの内容">{toc.map((t) => <li><a class:list={[t.head && 'is-head']} href={`#${t.id}`}>{t.label}</a></li>)}</ol>}
               </li>
             ))}
           </ul>
@@ -83,7 +88,7 @@ const nav: ((typeof groups)[number] | 'works')[] = works.length ? [...groups.sli
               const here = slugOf(p.id) === current;
               return <li>
                 <a class:list={['s-main', here && 'is-current']} href={url(`games/${game.id}/${slugOf(p.id)}`)} aria-current={here ? 'page' : undefined}>{here && <span class="cursor" aria-hidden="true"></span>}{p.data.title}</a>
-                {showToc && here && <ol class="toc" aria-label="このページの内容">{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ol>}
+                {showToc && here && <ol class="toc" aria-label="このページの内容">{toc.map((t) => <li><a class:list={[t.head && 'is-head']} href={`#${t.id}`}>{t.label}</a></li>)}</ol>}
               </li>;
             })}
           </ul>
@@ -146,6 +151,8 @@ const nav: ((typeof groups)[number] | 'works')[] = works.length ? [...groups.sli
   .side-label { display: flex; align-items: center; gap: var(--space-2); font-size: 0.8125rem; font-weight: 700; color: var(--color-muted); padding: 0 var(--space-3) var(--space-2); }
   .s-main { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); font-size: var(--text-small); }
   .w-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0 2px; }
+  /* DLC は本編の下に字下げし、縦の線で本編とつなぐ */
+  .is-part { margin-left: var(--space-4); padding-left: var(--space-1); border-left: 1px solid var(--color-rule); }
   .w-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3); min-height: 2.5rem; font-size: var(--text-small); }
   .w-theory { flex: none; display: grid; place-items: center; padding: 0 var(--space-3); font-size: 0.8125rem; }
   .side .w-theory:not(.is-current) { color: var(--color-muted); }
@@ -156,6 +163,7 @@ const nav: ((typeof groups)[number] | 'works')[] = works.length ? [...groups.sli
   .toc { flex: 0 0 100%; margin: var(--space-1) 0 var(--space-2) !important; padding: 0 0 0 var(--space-6) !important; }
   .toc a { display: block; padding: var(--space-1) var(--space-2); font-size: 0.8125rem; color: var(--color-muted); }
   .toc a:hover, .toc a[aria-current] { color: var(--color-ink); }
+  .toc a.is-head { font-weight: 700; color: var(--color-ink); }
   .toc a[aria-current] { font-weight: 700; }
   .toc a[aria-current]::before { content: ""; position: absolute; left: -10px; top: calc(var(--space-1) + 0.725em - 3px); width: 6px; height: 6px; border-radius: 2px; background: var(--lane); }
   .menu-btn { display: none; }

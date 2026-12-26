@@ -338,6 +338,30 @@ assets:
     source_name: Little Nightmares Wiki (Fandom)
     source_url: "https://littlenightmares.fandom.com/wiki/File:PuppeteerChase.png"
     credit: "© Bandai Namco Entertainment Europe S.A.S.。出典: Little Nightmares Wiki (Fandom)（ゲーム画面）、アップロード: Virus3000。切り出して縮小"
+  - id: lost-remains-face
+    file: characters/lost-remains-face.png
+    alt: 目隠しをした影の子ども
+    kind: screenshot
+    self_captured: false
+    source_name: Steam（リトルナイトメア3「バックステージ」）
+    source_url: "https://store.steampowered.com/app/2088781/"
+    credit: "© Bandai Namco Entertainment Europe S.A.S.。公式のスクリーンショット（Steam のストアページ）から切り出して縮小"
+  - id: lost-remains-look
+    file: characters/lost-remains-look.jpg
+    alt: トーチ帽の光を浴びる影の子どもたち
+    kind: screenshot
+    self_captured: false
+    source_name: Steam（リトルナイトメア3「バックステージ」）
+    source_url: "https://store.steampowered.com/app/2088781/"
+    credit: "© Bandai Namco Entertainment Europe S.A.S.。公式のスクリーンショット（Steam のストアページ）から切り出して縮小"
+  - id: leech-monster-look
+    file: characters/leech-monster-look.jpg
+    alt: 霧の奥で明かりを持つヒルの怪物と、隠れるロゥとアローン
+    kind: screenshot
+    self_captured: false
+    source_name: Steam（リトルナイトメア3「海岸」）
+    source_url: "https://store.steampowered.com/app/2088782/"
+    credit: "© Bandai Namco Entertainment Europe S.A.S.。公式のスクリーンショット（Steam のストアページ）から切り出して縮小"
 # 3) 作品カードの画像（Steam のストアページのヘッダー画像。2026-11-03 取得）
   - id: title-ln1
     file: titles/ln1.jpg
@@ -379,14 +403,22 @@ assets:
     source_name: Steam（Altered Echoes）
     source_url: "https://store.steampowered.com/app/2482940/"
     credit: "© Bandai Namco Entertainment Europe S.A.S.。Steam のストアページのヘッダー画像"
-  - id: title-ln3-dlc
-    file: titles/ln3-dlc.jpg
+  - id: title-ln3-dlc1
+    file: titles/ln3-dlc1.jpg
     alt: リトルナイトメア3 追加チャプター「バックステージ」のキービジュアル
     kind: official-art
     self_captured: false
     source_name: バンダイナムコエンターテインメントのリリース（PR TIMES）
     source_url: "https://animeanime.jp/release/prtimes/20260930/316328.html"
     credit: "© Bandai Namco Entertainment Europe S.A.S.。公式リリースのキービジュアルを縮小"
+  - id: title-ln3-dlc2
+    file: titles/ln3-dlc2.jpg
+    alt: リトルナイトメア3 追加チャプター「海岸」のキービジュアル（ヒルのいる水の中を泳ぐロゥとアローン）
+    kind: official-art
+    self_captured: false
+    source_name: Steam（リトルナイトメア3「海岸」）
+    source_url: "https://store.steampowered.com/app/2088782/"
+    credit: "© Bandai Namco Entertainment Europe S.A.S.。Steam のストアページの背景画像を切り出して縮小"
   - id: title-vln
     file: titles/vln.jpg
     alt: ベリーリトルナイトメアの黄色いレインコートの少女

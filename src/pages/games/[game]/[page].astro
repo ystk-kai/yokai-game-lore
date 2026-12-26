@@ -8,6 +8,7 @@ import Icon from '../../../components/Icon.astro';
 import Evidence from '../../../components/Evidence.astro';
 import Legend from '../../../components/Legend.astro';
 import Appearances from '../../../components/diagram/Appearances.astro';
+import Chapter from '../../../components/Chapter.astro';
 import Work from '../../../components/Work.astro';
 import AutoP from '../../../components/AutoP.astro';
 import AutoLi from '../../../components/AutoLi.astro';
@@ -26,7 +27,7 @@ export async function getStaticPaths() {
 }
 const { g, p, pages, prev, next } = Astro.props;
 const { Content, headings } = await render(p);
-const toc = tocOf(p.body ?? '', headings);
+const toc = tocOf(p.body ?? '', headings, g.data.titles);
 // 作品1本のページなら、見出しの横にその作品の画像を正方形に切り取って出す
 const workTitle = p.data.work ? g.data.titles.find((t) => t.id === p.data.work) : undefined;
 const coverAsset = workTitle?.cover ? (await getEntry('assets', g.id))?.data.assets.find((a) => a.id === workTitle.cover) : undefined;
@@ -47,7 +48,7 @@ const tabs = p.data.work ? [{ label: '物語の流れ', page: sibling('story') }
     </nav>
   )}
   <article class="prose-wrap">
-    <Content components={{ Diagram, Characters, Theory, Icon, Evidence, Legend, Appearances, Work, p: AutoP, li: AutoLi }} />
+    <Content components={{ Diagram, Characters, Theory, Icon, Evidence, Legend, Appearances, Work, Chapter, p: AutoP, li: AutoLi }} />
   </article>
   <nav class="pager" aria-label="前後のページ">
     {prev ? <a href={url(`games/${g.id}/${slugOf(prev.id)}`)}><small>前へ</small>{prev.data.title}</a> : <span />}

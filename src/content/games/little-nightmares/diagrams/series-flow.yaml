@@ -9,7 +9,8 @@ lanes:
   - { id: dlc, label: Secrets of The Maw（DLC）, color: l5, icon: gi:cage }
   - { id: ln2, label: リトルナイトメア2, color: l2, icon: gi:radio-tower }
   - { id: ln3, label: リトルナイトメア3, color: l4, icon: gi:spiral-shell }
-  - { id: ln3dlc, label: 3の追加チャプター, color: l6, icon: gi:torch }
+  - { id: ln3dlc1, label: 3 第1弾 バックステージ, color: l6, icon: gi:torch }
+  - { id: ln3dlc2, label: 3 第2弾 海岸, color: l1, icon: gi:lighthouse }
 nodes:
   # ── リトルナイトメア ──
   - id: ln1-prison
@@ -239,31 +240,57 @@ nodes:
     detail: ロゥがアローンを引いて夢の鏡を通る。アローンだけがはじき出され、服と紙を残して消える。紙にはロゥとアローンが並ぶ絵。クレジットのあと、ロゥは窓のある部屋で割れた鏡を直そうとし、そばにアローン人形がある
     sources:
       - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
-  # ── 3の追加チャプター ──
-  - id: ln3dlc-back
-    label: ダイムと組み、人形師からアローンを救う
+  # ── 3の追加チャプター 第1弾 ──
+  - id: back-dime
+    label: ダイムと組み、アローンを捜す
     short: ダイム
-    sub: バックステージ
+    sub: 見世物小屋
     at: [20, 0]
-    lane: ln3dlc
+    lane: ln3dlc1
     kind: start
     icon: gi:torch
-    detail: カルネヴァーレの舞台裏。ロゥはトーチ帽の少女ダイムと組み、人形師にさらわれたアローンを助ける。鏡を通ると、ダイムだけが鏡の浮かぶ空間に取り残される
+    detail: アローンがさらわれる。ロゥは見世物小屋で、トーチ帽の少女ダイムと出会う。帽子の光で影の子どもを追い払いながら、カルネヴァーレの舞台裏へ降りる
     sources:
-      - { label: 電撃オンライン（第1弾の配信告知）, url: "https://dengekionline.com/article/202606/78141" }
       - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
-  - id: ln3dlc-shores
-    label: 海岸の町と灯台
-    short: 灯台
-    sub: 海岸
+      - { label: "Xbox Wire「Meet the Puppeteer」（英語）", url: "https://news.xbox.com/en-us/2026/06/15/little-nightmares-3-meet-the-puppeteer/" }
+      - { label: "Bandai Namco Europe（ダイムの紹介）", url: "https://en.bandainamcoent.eu/little-nightmares/news/new-little-nightmares-iii-dlc-character-revealed-chapter-1-the-backstage" }
+  - id: back-end
+    label: 人形師を倒し、ダイムが残る
+    short: 仮面
+    sub: バックステージ
     at: [21, 0]
-    lane: ln3dlc
+    lane: ln3dlc1
+    kind: ending
+    icon: gi:bird-mask
+    detail: つるされていたアローンを助け、人形師の首がエレベーターで落ちる。ロゥはカラスの仮面を見つけ、3人で鏡へ入るが、ダイムだけが鏡の浮かぶ空間に取り残される
+    sources:
+      - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
+      - { label: "PowerPyx「The Backstage」攻略（英語）", url: "https://www.powerpyx.com/little-nightmares-3-the-backstage-dlc-walkthrough/" }
+  # ── 3の追加チャプター 第2弾 ──
+  - id: shores-town
+    label: ヒルのはびこる町を泳ぐ
+    short: ヒル
+    sub: 海岸の町
+    at: [22, 0]
+    lane: ln3dlc2
+    kind: start
+    icon: gi:leeching-worm
+    detail: ロゥとアローンは霧の町を抜けて灯台を目指す。潜水服の子ども（英語名 Spare）に、ヒルの怪物のいる部屋へ閉じ込められるが、最後は同じ子どもに助けられる
+    sources:
+      - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
+      - { label: "PR TIMES（海岸の配信告知）", url: "https://prtimes.jp/main/html/rd/p/000002348.000051316.html" }
+  - id: shores-end
+    label: 怪物になったダイムと別れる
+    short: 灯台
+    sub: 灯台
+    at: [23, 0]
+    lane: ln3dlc2
     kind: ending
     icon: gi:lighthouse
-    detail: 潜水服の子ども（英語名 Spare）を追って霧の海岸の町へ。ヒルに操られた死体から逃げ、灯台の鏡を通る。怪物の姿になったダイムをロゥがなだめ、ダイムは黙って二人を見送る
+    detail: 灯台の鏡に入ると、怪物の姿のダイムが行く手をふさぐ。ロゥがなだめると、ダイムは黙って二人を見送る
     sources:
-      - { label: "PR TIMES（第2弾の配信告知）", url: "https://animeanime.jp/release/prtimes/20260930/316328.html" }
       - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
+      - { label: "PowerPyx「The Shores」攻略（英語）", url: "https://www.powerpyx.com/little-nightmares-3-the-shores-dlc-walkthrough/" }
 edges:
   - { from: ln1-prison, to: ln1-lair }
   - { from: ln1-lair, to: ln1-kitchen }
@@ -281,4 +308,6 @@ edges:
   - { from: ln3-candy, to: ln3-carne }
   - { from: ln3-carne, to: ln3-institute }
   - { from: ln3-institute, to: ln3-end }
-  - { from: ln3dlc-back, to: ln3dlc-shores }
+  - { from: back-dime, to: back-end }
+  - { from: back-end, to: shores-town, label: その後, evidence: official }
+  - { from: shores-town, to: shores-end }

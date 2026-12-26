@@ -40,7 +40,7 @@ nodes:
     at: [2, 0]
     lane: other
     icon: gi:vr-headset
-    detail: 『Altered Echoes』（VR、2026年）。ノッポ男がシックスをさらったとき、シックスから切り離された影「ダーク・シックス」が、電波塔の中でシックスを追う。日本語の名前は未確認
+    detail: 『Altered Echoes』（VR、2026年）。ノッポ男がシックスをさらったとき、シックスから切り離された影「ダーク・シックス」が、電波塔の中でシックスを追う
     sources:
       - { label: "Wikipedia「Little Nightmares VR: Altered Echoes」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_VR:_Altered_Echoes" }
   - id: ln2-secret
@@ -82,7 +82,7 @@ nodes:
     lane: ln3
     icon: gi:spiral-shell
     evidence: official
-    detail: 『3』と追加チャプター。ノーウェアの中の「スパイラル」が舞台で、シックスもモノも出てこない。プロデューサーは、物語は完全に独立していて、世界は『1』『2』と同じだと話している。ほかの作品との前後は発表されていない
+    detail: 『3』の本編と、追加チャプター「バックステージ」「海岸」。追加チャプターを本編より前とする説があるが、公式の説明は無い。ノーウェアの中の「スパイラル」が舞台で、シックスもモノも出てこない。プロデューサーは、物語は完全に独立していて、世界は『1』『2』と同じだと話している。ほかの作品との前後は発表されていない
     sources:
       - { label: "One More Game（プロデューサーへの取材、2024-10）", url: "https://onemoregame.ph/2024/10/little-nightmares-iii-interview-producer/" }
       - { label: "Pocket Tactics（プロデューサーへの取材）", url: "https://www.pockettactics.com/little-nightmares-3/interview" }
