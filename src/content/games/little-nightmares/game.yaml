@@ -18,7 +18,7 @@ titles:
     label: Secrets of The Maw
     released: "2017-07-07"
     cover: title-ln1-dlc
-    synopsis: "全3弾です。同じ時期にモウに捕らわれた少年ランナウェイ・キッドが、深淵・動力室・レディの住まいを逃げます。キッドは最後にレディにノームへ変えられ、本編でシックスが食べたノームがキッドだったと示されます。"
+    synopsis: "全3弾です。本編と同じ時期にモウに捕らわれた少年ランナウェイ・キッドが、深淵・動力室・レディの住まいを逃げます。最後にレディがキッドをノームに変え、本編でシックスが食べたノームがキッドだったと示されます。"
     sources:
       - { label: "Wikipedia「LITTLE NIGHTMARES-リトルナイトメア-」", url: "https://ja.wikipedia.org/wiki/LITTLE_NIGHTMARES-%E3%83%AA%E3%83%88%E3%83%AB%E3%83%8A%E3%82%A4%E3%83%88%E3%83%A1%E3%82%A2-" }
       - { label: "Game Watch", url: "https://game.watch.impress.co.jp/docs/news/1090109.html" }
@@ -33,7 +33,7 @@ titles:
     label: リトルナイトメア2
     released: "2021-02-11"
     cover: title-ln2
-    synopsis: "紙袋をかぶった少年モノが、猟師の小屋に捕らわれていたシックスを助け、二人で電波塔を目指します。舞台はテレビの電波に支配された街ペイルシティです。最後にシックスはモノの手を放し、塔に残されたモノは年を取ってノッポ男になります。隠しエンディングでは、シックスがモウのチラシを見たあとでお腹が鳴ります。"
+    synopsis: "紙袋をかぶった少年モノが、猟師の小屋に捕らわれていたシックスを助け、二人で電波塔を目指します。舞台はテレビの電波に支配された街ペイルシティです。最後にシックスはモノの手を放し、塔に残されたモノは年を取ってノッポ男になります。隠しエンディングでは、モウのチラシを見たあとで、シックスのお腹が鳴ります。"
     sources:
       - { label: "Wikipedia「リトルナイトメア2」", url: "https://ja.wikipedia.org/wiki/%E3%83%AA%E3%83%88%E3%83%AB%E3%83%8A%E3%82%A4%E3%83%88%E3%83%A1%E3%82%A22" }
       - { label: "Wikipedia「Little Nightmares II」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_II" }

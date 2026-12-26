@@ -10,7 +10,7 @@ characters:
     role: 『1』の主人公。『2』ではモノと旅をする
     looks: 黄色いレインコートの9歳の少女。『2』の序盤はまだレインコートを着ていない
     first_seen: リトルナイトメア（モウの奥で目を覚ます）
-    secret: 『1』の結末でレディの首にかみつき、その力を得てモウの外へ出る。『2』ではノッポ男にさらわれて巨大な姿に変わり、モノを救ったあと、落ちかけたモノの手を放す
+    secret: 『1』の結末でレディの首にかみつき、その力を得てモウの外へ出る。『2』ではノッポ男にさらわれて巨大な姿に変わる。モノに元の姿へ戻されたあと、崩れる塔から逃げる途中で、落ちかけたモノの手を放す
     appears_in: [ln1, ln1-dlc, ln2, vr]
     image: { thumb: six-face, wide: six-look }
     evidence: ingame
@@ -55,7 +55,7 @@ characters:
     icon: gi:bird-mask
     role: 『3』の主人公の一人。弓を使う
     looks: カラスの仮面をかぶった少年
-    first_seen: リトルナイトメア3（鏡の中の窓の夢から目を覚ます）
+    first_seen: リトルナイトメア3（鏡の中に窓がある夢から目を覚ます）
     secret: 道中で、施設の部屋にいた自分の記憶を思い出す。結末のあと、窓のある部屋で割れた鏡を直そうとしている
     appears_in: [ln3, ln3-dlc]
     image: { thumb: low-face, wide: low-look }

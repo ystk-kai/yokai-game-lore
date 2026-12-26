@@ -57,7 +57,7 @@ nodes:
     lane: main
     kind: ending
     evidence: ingame
-    detail: "割れていない鏡でレディを弱らせ、首にかみついて食べます。力を得たシックスがゲストエリアを歩くと、近くのゲストが倒れていきます。最後はモウの外の光の中へ出ます。"
+    detail: "シックスは割れていない鏡でレディを弱らせ、首にかみついて食べます。力を得たシックスがゲストエリアを歩くと、近くのゲストが倒れていきます。最後はモウの外の光の中へ出ます。"
     sources:
       - { label: "Wikipedia『リトルナイトメア』", url: "https://ja.wikipedia.org/wiki/%E3%83%AA%E3%83%88%E3%83%AB%E3%83%8A%E3%82%A4%E3%83%88%E3%83%A1%E3%82%A2" }
       - { label: "Wikipedia「Little Nightmares」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares" }

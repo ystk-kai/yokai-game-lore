@@ -3,7 +3,7 @@ type: flow
 layout: grid
 compact: true
 title: 第1章「The Prisoner」は本編のいつか
-caption: 上の段が本編、下の段が DLC。破線の矢印が、分かれている読み（3通り）
+caption: 上の段が本編、下の段が DLC。破線の矢印が、分かれている読み。4つの読みのうち2つは、どちらも「本編の後」とみる
 lanes:
   - { id: main, label: 本編, color: l1, icon: gi:barbed-wire }
   - { id: dlc, label: DLC（配信済み）, color: l5, icon: gi:photo-camera }

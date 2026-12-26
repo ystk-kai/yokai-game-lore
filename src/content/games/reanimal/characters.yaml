@@ -295,7 +295,7 @@ characters:
     name_en: Spider Kids
     kind: creature
     icon: gi:spider-face
-    role: マザーが生んだ灰色の子どもたち。本編では孤児院にいて、DLC では2人を襲う
+    role: マザーが生んだ灰色の子どもたち。本編では孤児院にいて、DLC で囚人と兵士を襲う
     looks: 灰色の、子どものような人型
     first_seen: 本編 第4〜5章
     appears_in: [main, dlc1]
@@ -354,7 +354,7 @@ characters:
     name_en: Blood Arms
     kind: creature
     icon: gi:evil-hand
-    role: DLC 第2章で、血の海から伸びて泳ぐ2人をつかもうとする
+    role: DLC 第2章で、血の海から伸び、泳ぐ2人をつかもうとする
     looks: 血にまみれた太い腕。血の海から出ているところしか見えない
     first_seen: DLC - Red Flags
     appears_in: [dlc2]

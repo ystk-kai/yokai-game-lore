@@ -24,7 +24,7 @@ nodes:
     lane: main
     kind: scene
     evidence: ingame
-    detail: "闇に飲まれて、旅の途中の場所をゆがめた空間へ飛ばされます。学校で動かないいじめっ子たちと先生を避け、壊れたオルゴールを見つけます。"
+    detail: "ダーク・シックスは闇に飲まれて、旅の途中の場所をゆがめた空間へ飛ばされます。学校で動かないいじめっ子たちと先生を避け、壊れたオルゴールを見つけます。"
     sources:
       - { label: "Wikipedia「Little Nightmares VR: Altered Echoes」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_VR:_Altered_Echoes" }
   - id: n3

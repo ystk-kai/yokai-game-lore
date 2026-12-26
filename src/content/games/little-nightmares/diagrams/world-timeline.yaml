@@ -17,7 +17,7 @@ nodes:
     kind: start
     icon: gi:house
     evidence: official
-    detail: モバイル版『ベリーリトルナイトメア』（2019年）。黄色いレインコートの少女が「巣」と呼ばれる屋敷から逃げる。公式はシックスの過去の謎を明かす作品と説明し、『1』の前日譚と発表された
+    detail: モバイル版『ベリーリトルナイトメア』（2019年）。黄色いレインコートの少女が「巣」と呼ばれる屋敷から逃げる。公式はシックスの過去の謎を明かす作品と説明し、発表時の記事は『1』の前日譚と書いている
     sources:
       - { label: "Bandai Namco Europe「Very Little Nightmares」", url: "https://en.bandainamcoent.eu/news/very-little-nightmares-very-little-still-deadly" }
       - { label: "Eurogamer（2019-04）", url: "https://www.eurogamer.net/articles/2019-04-10-darkly-adorable-horror-platformer-little-nightmares-is-getting-a-prequel-on-ios" }

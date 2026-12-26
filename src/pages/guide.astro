@@ -104,7 +104,7 @@ const appearances = {
     <p>このサイトの図は、どのゲームでも同じ決まりで描いています。ここでは架空の短い例で、図の読み方を説明します。</p>
 
     <h2>根拠の強さ</h2>
-    <p>図の場面・矢印・人物の関係には、それが何を根拠にしているかを3段階で付けています。推測は、カードの枠や矢印を<strong>破線</strong>で描きます。</p>
+    <p>図の場面・矢印・人物の関係には、何を根拠にしているかを示す印を3段階で付けています。推測は、カードの枠や矢印を<strong>破線</strong>で描きます。</p>
   </div>
   <ul class="points">
     <li><Evidence level="official" /><span><strong>公式</strong>：開発元の発表、公式サイト、インタビューなど</span></li>
@@ -132,7 +132,7 @@ const appearances = {
 
   <section>
     <h2>人物の関係</h2>
-    <p class="intro">人物を札にして、関係を線で結びます。線の色が関係の種類、矢印が向き、線の上の札が関係の中身です。同じ枠に入った人物は、同じ集団に属します。</p>
+    <p class="intro">人物を札にして、関係のある人物どうしを線で結びます。線の色は関係の種類、矢印は関係の向き、線の上の札は関係の中身を示します。同じ枠に入った人物は、同じ集団に属します。</p>
     <div class="example"><Relations data={rel} game={G} id="guide/relations" /></div>
   </section>
 
@@ -144,15 +144,15 @@ const appearances = {
 
   <section>
     <h2>登場作品の表</h2>
-    <p class="intro">シリーズや DLC がある作品では、人物がどの作品に出るかを表にします。列の並びは発売順で、丸の付いた列が、その人物の登場する作品です。実際のページでは、名前を押すと人物のカードへ移ります。</p>
+    <p class="intro">シリーズや DLC がある作品では、人物がどの作品に出るかを表にします。列は発売順に並び、丸の付いた列がその人物の登場する作品です。実際のページでは、名前を押すと人物のカードへ移ります。</p>
     <div class="example"><Appearances game={G} sample={appearances} title="例: 人物の登場作品" /></div>
   </section>
 
   <section>
     <h2>考察のカード</h2>
-    <p class="intro">考察のページでは、1つの説を1枚のカードにします。見出しの横の印が根拠の強さで、推測のカードは枠が破線になり、誰の説かを書き添えます。</p>
+    <p class="intro">考察のページでは、1つの説を1枚のカードにします。見出しの横の印は根拠の強さを示します。推測のカードは枠を破線にし、誰の説かを書き添えます。</p>
     <div class="cards">
-      <Theory title="例: 第2作は第1作より前の話" level="official"><p>開発者がインタビューで答えている、というように、公式の根拠があるもの。</p></Theory>
+      <Theory title="例: 第2作は第1作より前の話" level="official"><p>開発者がインタビューで答えているなど、公式の根拠があるもの。</p></Theory>
       <Theory title="例: 怪物の正体は母親" level="speculation" who="あるレビューの読み"><p>作中ではっきり示されていない読み。誰の説かを見出しの横に書きます。</p></Theory>
     </div>
   </section>

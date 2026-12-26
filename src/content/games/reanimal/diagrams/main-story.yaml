@@ -109,7 +109,7 @@ nodes:
     lane: war
     kind: boss
     icon: gi:sheep
-    detail: 奪った戦車で進むと、巨大になった羊が現れる。少年が呑み込まれ、操作は少女に移るが、少女も呑まれる。羊の体内で、少女は過去の記憶を見る。その中で、小屋で死んでいる白いウサギを見つける。
+    detail: 奪った戦車で進むと、巨大になった羊が現れる。少年が呑み込まれ、操作は少女に移るが、少女も呑まれる。羊の体内で、少女は過去の記憶を見る。その記憶の中で、小屋で死んでいる白いウサギを見つける。
     sources:
       - { label: gamerch チャプター9 攻略チャート, url: "https://gamerch.com/reanimal/966038" }
       - { label: "Into Indie Games「Chapter 9 - All Consuming Past」", url: "https://intoindiegames.com/walkthroughs/reanimal-walkthrough-chapter-9-all-consuming-past/" }

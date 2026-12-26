@@ -6,14 +6,14 @@ lanes:
   - { id: main, label: "リトルナイトメア3 追加チャプター", color: l1, icon: "gi:spiral-shell" }
 nodes:
   - id: n1
-    label: "ダイムと人形師の住みかへ"
+    label: "ダイムと組み、人形師の住みかへ"
     sub: "第1弾 バックステージ"
     short: "ダイム"
     at: [0, 0]
     lane: main
     kind: start
     evidence: ingame
-    detail: "カルネヴァーレの舞台裏で、ロゥはアローンがさらわれる夢から目を覚まします。トーチ帽の少女ダイムと組み、さらった人形師の住みかへ入ります。"
+    detail: "カルネヴァーレの舞台裏で、ロゥはアローンがさらわれる夢から目を覚まします。トーチ帽の少女ダイムと組み、アローンをさらった人形師の住みかへ入ります。"
     sources:
       - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
       - { label: "電撃オンライン（バックステージ配信）", url: "https://dengekionline.com/article/202606/78141" }
@@ -36,7 +36,7 @@ nodes:
     lane: main
     kind: scene
     evidence: ingame
-    detail: "荒れた海岸の町で、潜水服の子ども（英語名 Spare）を追います。ヒルに操られた死体に追われますが、潜水服の子どもに助けられます。"
+    detail: "ロゥとアローンは荒れた海岸の町で、潜水服の子ども（英語名 Spare）を追います。ヒルに操られた死体に追われますが、潜水服の子どもに助けられます。"
     sources:
       - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
       - { label: "PR TIMES（海岸の配信）", url: "https://animeanime.jp/release/prtimes/20260930/316328.html" }

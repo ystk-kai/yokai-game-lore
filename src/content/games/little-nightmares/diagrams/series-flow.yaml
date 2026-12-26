@@ -20,7 +20,7 @@ nodes:
     lane: ln1
     kind: start
     icon: site:little-nightmares-six
-    detail: シックスがレディの夢から目を覚ます。持ち物はライターだけ。ヒルや、見た者を石にする目をよけて進む。空腹で動けなくなり、他の子どもにもらったパンを食べる
+    detail: シックスがレディの夢から目を覚ます。持ち物はライターだけ。ヒルや、見た相手を石にする目をよけて進む。空腹で動けなくなり、他の子どもにもらったパンを食べる
     sources:
       - { label: Wikipedia『リトルナイトメア』, url: "https://ja.wikipedia.org/wiki/LITTLE_NIGHTMARES-%E3%83%AA%E3%83%88%E3%83%AB%E3%83%8A%E3%82%A4%E3%83%88%E3%83%A1%E3%82%A2-" }
   - id: ln1-lair
@@ -153,7 +153,7 @@ nodes:
     at: [12, 0]
     lane: ln2
     icon: gi:tv
-    detail: 電波塔の電波でテレビに釘付けの視聴者たちの街。モノがテレビの中の廊下の扉を開くと、ノッポ男が現れてシックスをさらう。モノはノッポ男と同じ力に目覚めて彼を退ける
+    detail: 視聴者たちが電波塔の電波でテレビに釘付けになっている街。モノがテレビの中の廊下の扉を開くと、ノッポ男が現れてシックスをさらう。モノはノッポ男と同じ力に目覚めて彼を退ける
     sources:
       - { label: Wikipedia『リトルナイトメア2』, url: "https://ja.wikipedia.org/wiki/%E3%83%AA%E3%83%88%E3%83%AB%E3%83%8A%E3%82%A4%E3%83%88%E3%83%A1%E3%82%A22" }
       - { label: "Wikipedia「Little Nightmares II」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_II" }
@@ -189,7 +189,7 @@ nodes:
     lane: ln3
     kind: start
     icon: gi:desert
-    detail: ロゥが鏡の中の窓の夢から目を覚まし、アローンと出会う。砂漠の古代都市で、見た相手を石にするモンスターベイビーから逃げる。ロゥは施設の部屋にいた自分の記憶を見る
+    detail: ロゥが鏡の中に窓がある夢から目を覚まし、アローンと出会う。砂漠の古代都市で、見た相手を石にするモンスターベイビーから逃げる。ロゥは施設の部屋にいた自分の記憶を見る
     sources:
       - { label: Xbox Wire 日本版, url: "https://news.xbox.com/ja-jp/2025/10/16/little-nightmares-iii-spooky-locations/" }
       - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
@@ -241,7 +241,7 @@ nodes:
       - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
   # ── 3の追加チャプター ──
   - id: ln3dlc-back
-    label: ダイムと人形師からアローンを救う
+    label: ダイムと組み、人形師からアローンを救う
     short: ダイム
     sub: バックステージ
     at: [20, 0]

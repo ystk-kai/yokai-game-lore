@@ -25,7 +25,7 @@ nodes:
     lane: main
     kind: boss
     evidence: ingame
-    detail: "二人は学校に入り、陶器のいじめっ子たちにシックスがさらわれます。モノがシックスを助け、首の伸びる先生から逃げます。"
+    detail: "二人が学校に入ると、陶器のいじめっ子たちがシックスをさらいます。モノがシックスを助け、二人は首の伸びる先生から逃げます。"
     sources:
       - { label: "Wikipedia「Little Nightmares II」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_II" }
       - { label: "Wikipedia『リトルナイトメア2』", url: "https://ja.wikipedia.org/wiki/%E3%83%AA%E3%83%88%E3%83%AB%E3%83%8A%E3%82%A4%E3%83%88%E3%83%A1%E3%82%A22" }
@@ -60,7 +60,7 @@ nodes:
     lane: main
     kind: ending
     evidence: ingame
-    detail: "塔の中で巨大になったシックスのオルゴールを壊し、元に戻します。崩れる塔から逃げる途中、シックスはモノの手を放します。残されたモノは年を取り、ノッポ男になります。"
+    detail: "モノは塔の中で巨大になったシックスのオルゴールを壊し、シックスを元に戻します。崩れる塔から逃げる途中、シックスはモノの手を放します。残されたモノは年を取り、ノッポ男になります。"
     sources:
       - { label: "Wikipedia「Little Nightmares II」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_II" }
 edges:

@@ -13,7 +13,7 @@ nodes:
     lane: main
     kind: start
     evidence: ingame
-    detail: "8号は、住人が消えて色を失ったハイカラスクエアで目を覚まします。ドローンになったヒメと、デカタワーの代わりに立つ秩序の塔へ向かいます。"
+    detail: "8号は、住人が消えて色を失ったハイカラスクエアで目を覚まします。ドローンになったヒメとともに、デカタワーの代わりに立つ秩序の塔へ向かいます。"
     sources:
       - { label: "Wikipedia「スプラトゥーン3」", url: "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%97%E3%83%A9%E3%83%88%E3%82%A5%E3%83%BC%E3%83%B33" }
       - { label: "Inkipedia「Timeline」（英語のファン wiki）", url: "https://splatoonwiki.org/wiki/Timeline" }
@@ -60,7 +60,7 @@ nodes:
     lane: main
     kind: scene
     evidence: ingame
-    detail: "パレットは、色を奪われた人々の魂だと分かります。8号は塔を登り直してパレットを解き放ち、最後に8号自身のパレットを手に入れます。"
+    detail: "パレットは色を奪われた人々の魂だと分かります。8号は塔を登り直してパレットを解き放ち、最後に8号自身のパレットを手に入れます。"
     sources:
       - { label: "Inkipedia「Timeline」（英語のファン wiki）", url: "https://splatoonwiki.org/wiki/Timeline" }
 edges:

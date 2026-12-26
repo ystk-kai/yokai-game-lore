@@ -83,7 +83,7 @@ nodes:
     lane: warzone
     kind: boss
     icon: gi:flamethrower-soldier
-    detail: 死んだ軍人の手からピストルを取り、背中の燃料タンクを撃ち抜いて倒す。
+    detail: 死んだ軍人の手からピストルを取り、火炎放射器の兵士の背中にある燃料タンクを撃ち抜いて倒す。
     sources: [{ label: "REANIMAL Wiki「Scorched Earth」", url: "https://reanimal.fandom.com/wiki/Scorched_Earth" }, { label: "REANIMAL Wiki「The Flame Thrower」", url: "https://reanimal.fandom.com/wiki/The_Flame_Thrower" }]
   - id: bomb
     label: 馬と爆撃
@@ -149,7 +149,7 @@ nodes:
     lane: tower
     kind: scene
     icon: gi:tower-flag
-    detail: 兵士が誰と話していたのかを尋ね、囚人は「誰とも」と答える。2人は目の前の巨大な建物を見つめる。第2章へ続く。
+    detail: 誰と話していたのかと兵士が尋ね、囚人は「誰とも」と答える。2人は目の前の巨大な建物を見つめる。第2章へ続く。
     sources: [{ label: "REANIMAL Wiki「By Your Side」", url: "https://reanimal.fandom.com/wiki/By_Your_Side" }]
 edges:
   - { from: cell, to: drop }

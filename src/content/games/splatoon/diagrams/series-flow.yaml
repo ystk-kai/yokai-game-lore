@@ -19,7 +19,7 @@ nodes:
     lane: s1
     kind: start
     icon: site:splatoon-squid
-    detail: 3号が、アタリメ司令の指揮のもとで、タコの軍団に奪われた街のシンボル「オオデンチナマズ」を取り返しに向かう
+    detail: 3号がアタリメ司令の指揮のもとで、タコの軍団に奪われた街のシンボル「オオデンチナマズ」を取り返しに向かう
     sources: [{ label: "Wikipedia「スプラトゥーン」", url: "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%97%E3%83%A9%E3%83%88%E3%82%A5%E3%83%BC%E3%83%B3" }]
   - id: s1-boss
     label: DJタコワサ将軍との対決
@@ -39,7 +39,7 @@ nodes:
     lane: s2
     kind: start
     icon: gi:paint-roller
-    detail: 4号が、ホタルとともに、再び消えたオオデンチナマズと行方不明のアオリを追う
+    detail: 4号がホタルとともに、再び消えたオオデンチナマズと行方不明のアオリを追う
     sources: [{ label: "Wikipedia「スプラトゥーン2」", url: "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%97%E3%83%A9%E3%83%88%E3%82%A5%E3%83%BC%E3%83%B32" }]
   - id: s2-boss
     label: 洗脳されたアオリとの対決
@@ -69,7 +69,7 @@ nodes:
     lane: oe
     kind: boss
     icon: gi:artificial-intelligence
-    detail: デンワの正体はタルタル総帥だった。ネルス像で世界を滅ぼして作り直そうとするのを止める
+    detail: デンワの正体はタルタル総帥だった。ネルス像を使って世界を滅ぼし、作り直そうとするのを8号たちが止める
     sources: [{ label: "Wikipedia「スプラトゥーン2」", url: "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%97%E3%83%A9%E3%83%88%E3%82%A5%E3%83%BC%E3%83%B32" }]
   - id: s3-hero
     label: オルタナ
@@ -79,7 +79,7 @@ nodes:
     lane: s3
     kind: start
     icon: gi:spray
-    detail: 新3号が、相棒のコジャケとともに、地下空間オルタナで消えたオオデンチナマズを追う
+    detail: 新3号が相棒のコジャケとともに、消えたオオデンチナマズを地下空間オルタナで追う
     sources: [{ label: "Wikipedia「スプラトゥーン3」", url: "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%97%E3%83%A9%E3%83%88%E3%82%A5%E3%83%BC%E3%83%B33" }]
   - id: s3-boss
     label: クマサンとの対決
@@ -99,7 +99,7 @@ nodes:
     lane: so
     kind: start
     icon: gi:tower-flag
-    detail: 8号が、仮想世界「ネリバース」の色を失った「秩序の街」で目覚め、ドローンになったヒメとともに「秩序の塔」を登る
+    detail: 8号が、仮想世界「ネリバース」の、色を失った「秩序の街」で目覚め、ドローンになったヒメとともに「秩序の塔」を登る
     sources: [{ label: "Wikipedia「スプラトゥーン3」", url: "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%97%E3%83%A9%E3%83%88%E3%82%A5%E3%83%BC%E3%83%B33" }]
   - id: so-boss
     label: オーダコとの対決
@@ -119,7 +119,7 @@ nodes:
     lane: rd
     kind: start
     icon: gi:treasure-map
-    detail: メカニックが、すりみ連合とともにウズシオ諸島で宝を探す。シリーズ初のスピンオフ
+    detail: メカニックがすりみ連合とともにウズシオ諸島で宝を探す。シリーズ初のスピンオフ
     sources: [{ label: "Wikipedia「スプラトゥーン レイダース」", url: "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%97%E3%83%A9%E3%83%88%E3%82%A5%E3%83%BC%E3%83%B3_%E3%83%AC%E3%82%A4%E3%83%80%E3%83%BC%E3%82%B9" }]
   - id: rd-boss
     label: サルモン王との対決

@@ -100,7 +100,7 @@ nodes:
     at: [9, 0]
     lane: maze
     icon: gi:maze
-    detail: 仕切りの列をたどるうちに、オフィスは赤い光に照らされた本物の迷路に変わる。迷路はなぜか、第1章の戦場につながっている。もう1人の囚人が、先を歩く姿を見せる。
+    detail: 仕切りの列をたどるうちに、オフィスは赤い光に照らされた本物の迷路に変わる。迷路はなぜか、第1章の戦場につながっている。もう1人の囚人が先を歩く姿を見せる。
     sources: [{ label: "REANIMAL Wiki「Red Flags」", url: "https://reanimal.fandom.com/wiki/Red_Flags" }, { label: "Torinotume Soutou の実況動画", url: "https://www.youtube.com/watch?v=D76Pwgmzosc" }]
   - id: hood
     label: 「おまえが殺した」

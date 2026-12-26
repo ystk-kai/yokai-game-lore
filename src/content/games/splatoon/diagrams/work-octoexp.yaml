@@ -13,7 +13,7 @@ nodes:
     lane: main
     kind: start
     evidence: ingame
-    detail: "自分がタコであること以外の記憶を失った8号を、アタリメ司令が起こします。ナマコ車掌に「実験体」として迎えられます。"
+    detail: "自分がタコであること以外の記憶を失った8号を、アタリメ司令が起こします。8号はナマコ車掌に「実験体」として迎えられます。"
     sources:
       - { label: "Wikipedia「スプラトゥーン2」", url: "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%97%E3%83%A9%E3%83%88%E3%82%A5%E3%83%BC%E3%83%B32" }
       - { label: "Inkipedia「Octo Expansion」（英語のファン wiki）", url: "https://splatoonwiki.org/wiki/Octo_Expansion" }
@@ -25,7 +25,7 @@ nodes:
     lane: main
     kind: scene
     evidence: ingame
-    detail: "中央駅のデンワが、約束の地へ行くには4つの「アレ」を集めるよう告げます。地上のヒメとイイダが通信で手助けします。"
+    detail: "中央駅のデンワが、約束の地へ行くために4つの「アレ」を集めるよう告げます。地上のヒメとイイダが通信で手助けします。"
     sources:
       - { label: "Wikipedia「スプラトゥーン2」", url: "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%97%E3%83%A9%E3%83%88%E3%82%A5%E3%83%BC%E3%83%B32" }
       - { label: "Inkipedia「Timeline」（英語のファン wiki）", url: "https://splatoonwiki.org/wiki/Timeline" }
@@ -49,7 +49,7 @@ nodes:
     lane: main
     kind: boss
     evidence: ingame
-    detail: "天井を破って現れた3号に助けられ、施設を登ります。途中でタルタル総帥に操られた3号と戦い、倒して正気に戻します。"
+    detail: "天井を破って現れた3号に助けられ、施設を登ります。途中で、タルタル総帥に操られた3号と戦い、倒して正気に戻します。"
     sources:
       - { label: "Wikipedia「スプラトゥーン2」", url: "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%97%E3%83%A9%E3%83%88%E3%82%A5%E3%83%BC%E3%83%B32" }
       - { label: "Inkipedia「Timeline」（英語のファン wiki）", url: "https://splatoonwiki.org/wiki/Timeline" }

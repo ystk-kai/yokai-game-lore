@@ -13,7 +13,7 @@ nodes:
     lane: main
     kind: start
     evidence: ingame
-    detail: "舞台はアシサキ前線基地です。ホタルに4号に任命され、タコツボキャニオンへ。最初のボス「タコツボベーカリー」を倒すと、ブキチがブキを貸してくれるようになります。"
+    detail: "舞台はアシサキ前線基地です。ホタルから4号に任命され、タコツボキャニオンへ向かいます。最初のボス「タコツボベーカリー」を倒すと、ブキチがブキを貸してくれるようになります。"
     sources:
       - { label: "Game8『スプラトゥーン2』ヒーローモード攻略", url: "https://game8.jp/splatoon-2/159393" }
       - { label: "Inkipedia「Timeline」（英語のファン wiki）", url: "https://splatoonwiki.org/wiki/Timeline" }
@@ -60,7 +60,7 @@ nodes:
     lane: main
     kind: ending
     evidence: ingame
-    detail: "舞台はトーブ中枢司令部です。DJタコワサ将軍と洗脳されたアオリに立ち向かいます。ホタルがアオリのサングラスを撃ち落として正気に戻し、4号が将軍を倒して、オオデンチナマズを取り戻します。"
+    detail: "舞台はトーブ中枢司令部です。DJタコワサ将軍と、洗脳されたアオリに立ち向かいます。ホタルがアオリのサングラスを撃ち落として正気に戻し、4号が将軍を倒して、オオデンチナマズを取り戻します。"
     sources:
       - { label: "Game8『スプラトゥーン2』ヒーローモード攻略", url: "https://game8.jp/splatoon-2/159393" }
       - { label: "Inkipedia「Timeline」（英語のファン wiki）", url: "https://splatoonwiki.org/wiki/Timeline" }

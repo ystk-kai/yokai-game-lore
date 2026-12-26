@@ -25,7 +25,7 @@ nodes:
     lane: main
     kind: boss
     evidence: ingame
-    detail: "太った住人が働く巨大な工場で、監視カメラで見張る6本腕の工場長に追われます。カメラを止めると、工場長は怒って下半身を捨てて追ってきます。"
+    detail: "太った住人が働く巨大な工場で、監視カメラで見張る6本腕の工場長に追われます。カメラを止めると、怒った工場長が下半身を捨てて追ってきます。"
     sources:
       - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
       - { label: "kamigame『リトルナイトメア3』ストーリー攻略チャート", url: "https://kamigame.jp/littlenightmares3/page/390358621004761209.html" }
@@ -37,7 +37,7 @@ nodes:
     lane: main
     kind: scene
     evidence: ingame
-    detail: "飛行船の上の見世物小屋では、人形たちに襲われます。ひびの入った鏡は通れません。子どもに芸をさせるキンの住みかから、気球で逃げます。気球は雷に打たれて落ちます。"
+    detail: "飛行船の上の見世物小屋では、人形たちに襲われます。ひびの入った鏡は通れません。子どもに芸をさせるキンの住みかから、気球で逃げますが、気球は雷に打たれて落ちます。"
     sources:
       - { label: "Wikipedia「Little Nightmares III」（英語）", url: "https://en.wikipedia.org/wiki/Little_Nightmares_III" }
       - { label: "kamigame『リトルナイトメア3』ストーリー攻略チャート", url: "https://kamigame.jp/littlenightmares3/page/390358621004761209.html" }

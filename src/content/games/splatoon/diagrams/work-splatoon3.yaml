@@ -13,7 +13,7 @@ nodes:
     lane: main
     kind: start
     evidence: ingame
-    detail: "アタリメにスカウトされた新3号は、相棒のコジャケとクレーターでDJタコワサ将軍と戦います。足元が崩れ、地下へ落ちます。"
+    detail: "アタリメにスカウトされた新3号は、相棒のコジャケとともに、クレーターでDJタコワサ将軍と戦います。足元が崩れ、地下へ落ちます。"
     sources:
       - { label: "Game8『スプラトゥーン3』ヒーローモード攻略", url: "https://game8.jp/splatoon3/478657" }
       - { label: "Inkipedia「Timeline」（英語のファン wiki）", url: "https://splatoonwiki.org/wiki/Timeline" }
@@ -37,7 +37,7 @@ nodes:
     lane: main
     kind: boss
     evidence: ingame
-    detail: "舞台はあんしんライフファクトリーです。オタカラを狙うすりみ連合が現れ、ボスとして「ウツホ」と戦います。"
+    detail: "舞台はあんしんライフファクトリーです。オタカラを狙うすりみ連合が現れ、ボスの「ウツホ」と戦います。"
     sources:
       - { label: "Game8『スプラトゥーン3』ヒーローモード攻略", url: "https://game8.jp/splatoon3/478657" }
       - { label: "Inkipedia「Timeline」（英語のファン wiki）", url: "https://splatoonwiki.org/wiki/Timeline" }
@@ -61,7 +61,7 @@ nodes:
     lane: main
     kind: boss
     evidence: ingame
-    detail: "サイト6（しあわせリサーチラボ）のボス「マンタロー」を倒して最後のオタカラを手に入れます。オタカラで宇宙センターの毛を切り開き、すりみ連合も味方になります。"
+    detail: "サイト6（しあわせリサーチラボ）のボス「マンタロー」を倒して最後のオタカラを手に入れます。集めたオタカラで装置を作り、宇宙センターのまわりをふさいでいた毛を切り開きます。すりみ連合も味方になります。"
     sources:
       - { label: "Game8『スプラトゥーン3』ヒーローモード攻略", url: "https://game8.jp/splatoon3/478657" }
       - { label: "Inkipedia「Timeline」（英語のファン wiki）", url: "https://splatoonwiki.org/wiki/Timeline" }
