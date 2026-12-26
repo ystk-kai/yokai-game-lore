@@ -1,0 +1,36 @@
+---
+// 図の線1本。図が画面に入ると、mask の線が伸びて、出どころから行き先へ順に描かれる（実線も破線も同じ仕組み）。
+// 選んだ線（.is-on）には、向きを示す光の粒を流す。色は --k（親が style か class で渡す）
+interface Props {
+  d: string; /** mask の id。ページの中で重ならない値 */ mid: string; /** 描く順番 */ i: number;
+  a: string; b: string; kind?: string; spec?: boolean; heavy?: boolean; class?: string;
+  /** 矢じりの位置と向き（度）。無ければ矢じりを描かない */ tip?: { x: number; y: number; angle: number };
+}
+const { d, mid, i, a, b, kind, spec, heavy, tip, class: cls } = Astro.props;
+---
+<g class:list={['edge', spec && 'is-spec', heavy && 'is-heavy', cls]} data-a={a} data-b={b} data-kind={kind} style={`--i:${i}`}>
+  <mask id={mid} maskUnits="userSpaceOnUse" x="-20" y="-20" width="4000" height="4000"><path class="wipe" d={d} pathLength="1" /></mask>
+  <g mask={`url(#${mid})`}>
+    <path class="line" d={d} />
+    {tip && <path class="tip" d="M-12,-6.5 L1,0 L-12,6.5 z" transform={`translate(${tip.x} ${tip.y}) rotate(${tip.angle})`} />}
+  </g>
+  {tip && <path class="pulse" d={d} />}
+</g>
+<style>
+  path { fill: none; }
+  .wipe { stroke: white; stroke-width: 24; stroke-linecap: square; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .line { stroke: var(--k, var(--color-muted)); stroke-width: 2; }
+  .is-heavy .line { stroke-width: 3; }
+  .is-spec .line { stroke-dasharray: 6 5; }
+  .tip { fill: var(--k, var(--color-muted)); }
+  .is-on .line { stroke-width: 4; }
+  .pulse { visibility: hidden; stroke: var(--color-ink); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0 28; }
+  .is-dim { opacity: 0.12; }
+  @media (prefers-reduced-motion: no-preference) {
+    .edge { transition: opacity var(--dur-move); }
+    :global(.motion [data-draw]) .wipe { transition: stroke-dashoffset var(--dur-draw) var(--ease-out) calc(var(--i) * var(--step-draw)); }
+    :global(.motion [data-draw]:not(.is-in)) .wipe { stroke-dashoffset: 1.2; stroke-dasharray: 1.2; }
+    .is-on .pulse { visibility: visible; animation: run 700ms linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -28; } }
+  }
+</style>

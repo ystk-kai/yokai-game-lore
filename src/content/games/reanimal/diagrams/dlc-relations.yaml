@@ -3,7 +3,7 @@ type: relations
 title: DLC 第1章の人物と怪物
 caption: 上の段が子どもたち、下の段が怪物。マザーとスパイダーキッズは本編にも出る。「襲う」「追う」は囚人と兵士の2人ともが対象だが、図では一方に向けている
 row_height: 232
-col_width: 268
+col_width: 284
 groups:
   - { id: kids, label: 子どもたち, color: l5 }
   - { id: creatures, label: 怪物, color: l1 }

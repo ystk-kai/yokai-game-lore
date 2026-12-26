@@ -126,13 +126,18 @@ const appearances = {
 
   <section>
     <h2>分かれる・繰り返す流れ</h2>
-    <p class="intro">物語が分かれたり、結末が冒頭に戻ったり、DLC の位置が決まっていなかったりするときは、カードを格子に並べて矢印で結びます。読みが分かれるときは、どれか1つに決めず、破線の矢印を両方引きます。</p>
+    <p class="intro">物語が分かれたり、結末が冒頭に戻ったり、DLC の位置が決まっていなかったりするときは、カードを格子に並べて矢印で結びます。読みが分かれるときは、どれか1つに決めず、破線の矢印を両方引きます。図の下の「順に見る」を押すと、矢印を1本ずつたどれます。</p>
     <div class="example"><Flow data={grid} game={G} id="guide/grid" /></div>
   </section>
 
   <section>
     <h2>人物の関係</h2>
     <p class="intro">人物を札にして、関係のある人物どうしを線で結びます。線の色は関係の種類、矢印は関係の向き、線の上の札は関係の中身を示します。同じ枠に入った人物は、同じ集団に属します。</p>
+    <ul class="points">
+      <li><span class="tag">少年</span><span>人物を押すと、その人の関係だけを残して、図の下に文で出します</span></li>
+      <li><span class="tag">敵対</span><span>図の上の凡例を押すと、その種類の線だけを残します</span></li>
+      <li><span class="tag">順に見る</span><span>関係を1本ずつたどります。スマホでは、選んだ所へ図が寄ります</span></li>
+    </ul>
     <div class="example"><Relations data={rel} game={G} id="guide/relations" /></div>
   </section>
 

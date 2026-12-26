@@ -44,7 +44,7 @@ for (const l of data.lanes) data.events.filter((e) => e.lane === l.id).sort((a, 
           <div class="track">
             <span class="line" aria-hidden="true"></span>
             {data.events.filter((e) => e.lane === l.id).map((e) => (
-              <a href={`#${anchor}-${e.id}`} class:list={['ev', side.get(e.id), e.planned && 'is-planned']} style={`left:${pct(toM(e.date))}%`}>
+              <a href={`#${anchor}-${e.id}`} class:list={['ev', side.get(e.id), e.planned && 'is-planned']} style={`left:${pct(toM(e.date))}%;--i:${number.get(e.id)}`}>
                 <span class="dot num">{number.get(e.id)}</span>
                 <span class="ev-text"><span class="ev-date num">{e.date}</span><span class="ev-label">{e.label}</span></span>
               </a>
@@ -110,6 +110,16 @@ for (const l of data.lanes) data.events.filter((e) => e.lane === l.id).sort((a, 
   .ev-label { font-size: var(--text-small); font-weight: 700; }
   .ev:hover .ev-label { color: var(--color-accent); text-decoration: underline; text-underline-offset: 0.2em; }
   .is-planned .ev-label { font-weight: 400; color: var(--color-muted); }
+
+  /* 線が左から伸び、出来事の点が日付の順に出て、最後に「現在」の線が引かれる */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.motion [data-draw]) .line { transform-origin: 0 50%; transition: transform 900ms var(--ease-out); }
+    :global(.motion [data-draw]:not(.is-in)) .line { transform: scaleX(0); }
+    :global(.motion [data-draw]) .ev .dot { transition: transform var(--dur-move) var(--ease-out) calc(var(--i) * var(--step-draw)); }
+    :global(.motion [data-draw]:not(.is-in)) .ev .dot { transform: scale(0.3); }
+    :global(.motion [data-draw]) .now { transform-origin: 50% 0; transition: transform var(--dur-draw) var(--ease-out) 800ms; }
+    :global(.motion [data-draw]:not(.is-in)) .now { transform: scaleY(0); }
+  }
 
   .notes { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-3) var(--space-8); grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); }
   .notes li { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--text-small); line-height: 1.7; }

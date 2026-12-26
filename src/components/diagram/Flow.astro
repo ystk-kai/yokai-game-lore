@@ -1,6 +1,8 @@
 ---
 // 物語の流れ（フローチャート）。layout: list は上から下へ1本で読む形、grid は場面のカードを格子に置いて矢印で結ぶ形。
 // 座標は固定の格子なので、文字幅を推定しない: カードは幅と高さが固定で、あらすじは5行まで（全文は下の一覧）。
+import EdgePath from './EdgePath.astro';
+import Guide from './Guide.astro';
 import ZoomPane from './ZoomPane.astro';
 import type { z } from 'astro/zod';
 import type { flowDiagram } from '../../schema';
@@ -14,55 +16,69 @@ interface Props { data: z.infer<typeof flowDiagram>; game: string; id: string; b
 const { data, game, id, bare = false } = Astro.props;
 
 // カードの横の間（COL - W）は矢印のラベル用に 96px 空ける。横の矢印のラベルは2行まで、縦の矢印のラベルは1行
-// 高さは、見出しが2行のときも、あらすじの最終行（compact は3行目、ほかは5行目）が切れずに入る値（上下の余白 28 + 番号の行 24 + 見出し2行 48 + 舞台の行 23 + 間 26 + あらすじ）
-const [COL, ROW, W, H] = data.compact ? [304, 288, 232, 220] : [352, 328, 256, 266];
+const [COL, W, MAX_LINES] = data.compact ? [328, 232, 3] : [352, 256, 5];
+// 高さは段ごとに、いちばん中身の多いカードに合わせる（中が空いたカードを並べない）。行数は、欧文も全角と数えた多めの見積もり
+const linesOf = (text: string | undefined, perLine: number, max: number) => Math.min(max, Math.ceil((text?.length ?? 0) / perLine));
+const heightOf = (n: (typeof data.nodes)[number]) => {
+  const detail = linesOf(n.detail, data.compact ? 12 : 14, MAX_LINES);
+  return Math.ceil(32 + 28 + 8 + linesOf(n.label, data.compact ? 10 : 12, 2) * 24 + 8 + 23 + (detail ? 12 + detail * 23.1 : 0));
+};
+const GAP = 84;
 const PAD = 24;
 const isGrid = data.layout === 'grid';
 const isStrip = data.layout === 'strip';
 const cols = Math.max(...data.nodes.map((n) => n.at[0])) + 1;
 const rows = Math.max(...data.nodes.map((n) => n.at[1])) + 1;
 const width = PAD * 2 + (cols - 1) * COL + W;
-const height = PAD * 2 + (rows - 1) * ROW + H;
-const pos = (at: [number, number]) => ({ x: PAD + at[0] * COL, y: PAD + at[1] * ROW });
+const rowH = Array.from({ length: rows }, (_, r) => Math.max(0, ...data.nodes.filter((n) => n.at[1] === r).map(heightOf)));
+const rowY = rowH.map((_, r) => PAD + rowH.slice(0, r).reduce((sum, h) => sum + h + GAP, 0));
+const height = rowY[rows - 1] + rowH[rows - 1] + PAD;
+const pos = (at: [number, number]) => ({ x: PAD + at[0] * COL, y: rowY[at[1]], h: rowH[at[1]] });
 const laneOf = new Map(data.lanes.map((l) => [l.id, l]));
 const nodeOf = new Map(data.nodes.map((n) => [n.id, n]));
 const number = new Map(data.nodes.map((n, i) => [n.id, i + 1]));
 const anchor = id.replace('/', '-');
 const link = await makeLinker(game);
 
-const edges = data.edges.map((e) => {
+const edges = data.edges.map((e, i) => {
   const a = nodeOf.get(e.from), b = nodeOf.get(e.to);
   if (!a || !b) throw new Error(`${id}: edge ${e.from}→${e.to} の場面が無い`);
   const p = pos(a.at), q = pos(b.at);
-  let d: string, mid: { x: number; y: number };
+  let d: string, mid: { x: number; y: number }, tip: { x: number; y: number; angle: number };
   if (a.at[0] === b.at[0]) {
     // 同じ列: 縦に結ぶ
     const x = p.x + W / 2, down = q.y > p.y;
-    const y1 = down ? p.y + H : p.y, y2 = down ? q.y - 2 : q.y + H + 2;
+    const y1 = down ? p.y + p.h : p.y, y2 = down ? q.y - 2 : q.y + q.h + 2;
     d = `M${x},${y1} L${x},${y2}`; mid = { x, y: (y1 + y2) / 2 };
-    return { ...e, d, mid, vertical: true };
+    return { ...e, i, d, mid, vertical: true, tip: { x, y: y2, angle: down ? 90 : -90 } };
   } else if (a.at[1] !== b.at[1]) {
     // 段も列も違う: 出どころの下端（上の段へ戻るときは上端）から出て、行き先の上端（下端）に入る。
     // 横の矢印（同じ段の流れ）と出入り口を分け、どの矢印がどこから来たかを見分けられるようにする
     const down = q.y > p.y;
-    const x1 = p.x + W / 2, y1 = down ? p.y + H : p.y, x2 = q.x + W / 2, y2 = down ? q.y - 2 : q.y + H + 2, cy = (y1 + y2) / 2;
+    const x1 = p.x + W / 2, y1 = down ? p.y + p.h : p.y, x2 = q.x + W / 2, y2 = down ? q.y - 2 : q.y + q.h + 2, cy = (y1 + y2) / 2;
     d = `M${x1},${y1} C${x1},${cy} ${x2},${cy} ${x2},${y2}`;
     mid = { x: (x1 + x2) / 2, y: cy };
+    tip = { x: x2, y: y2, angle: down ? 90 : -90 };
   } else {
     // 同じ段: 右へ進むときは右端→左端、左へ戻るときは左端→右端
     const right = q.x > p.x;
-    const x1 = right ? p.x + W : p.x, y1 = p.y + H / 2, x2 = right ? q.x - 2 : q.x + W + 2, y2 = q.y + H / 2, cx = (x1 + x2) / 2;
+    const x1 = right ? p.x + W : p.x, y1 = p.y + p.h / 2, x2 = right ? q.x - 2 : q.x + W + 2, y2 = q.y + q.h / 2, cx = (x1 + x2) / 2;
     d = y1 === y2 ? `M${x1},${y1} L${x2},${y2}` : `M${x1},${y1} C${cx},${y1} ${cx},${y2} ${x2},${y2}`;
     mid = { x: cx, y: (y1 + y2) / 2 };
+    tip = { x: x2, y: y2, angle: right ? 0 : 180 };
   }
-  return { ...e, d, mid, vertical: false };
+  return { ...e, i, d, mid, vertical: false, tip };
 });
 const kindLabel = { scene: '', start: '始まり', boss: '対決', ending: '結末', branch: '分岐' } as const;
 // スマホ用の縦の並び: データの順に並べ、隣どうしをつなぐ矢印のラベルを間に出す
 const edgeBetween = (a: string, b: string) => edges.find((e) => e.from === a && e.to === b);
 const kindTag = (n: (typeof data.nodes)[number]) => (kindLabel[n.kind] && kindLabel[n.kind] !== n.sub ? kindLabel[n.kind] : '');
+const steps = edges.map((e) => {
+  const a = nodeOf.get(e.from)!, b = nodeOf.get(e.to)!;
+  return { a: e.from, b: e.to, from: a.label, to: b.label, label: e.label, directed: true, color: `var(--lane-${laneOf.get(b.lane)?.color})`, spec: e.evidence === 'speculation', detail: b.detail && link(b.detail) };
+});
 ---
-<figure class="flow">
+<figure class="flow" data-diagram={isGrid ? '' : undefined}>
   <figcaption>
     {!bare && <span class="title">{data.title}</span>}
     {data.caption && <span class="caption">{data.caption}</span>}
@@ -71,27 +87,22 @@ const kindTag = (n: (typeof data.nodes)[number]) => (kindLabel[n.kind] && kindLa
     </span>
   </figcaption>
   {isGrid && <ZoomPane label={data.title}>
-    <div class="canvas" style={`width:${width}px;height:${height}px`}>
+    <div class="canvas" data-canvas style={`width:${width}px;height:${height}px`}>
       <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
-        <defs>
-          <marker id={`arrow-${anchor}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" class="arrow-head" />
-          </marker>
-        </defs>
         {edges.map((e) => (
-          <path d={e.d} class:list={['link', e.evidence === 'speculation' && 'is-spec']} marker-end={`url(#arrow-${anchor})`} />
+          <EdgePath d={e.d} mid={`m-${anchor}-${e.i}`} i={e.i} a={e.from} b={e.to} spec={e.evidence === 'speculation'} tip={e.tip} />
         ))}
       </svg>
       {edges.filter((e) => e.label).map((e) => (
-        <span class:list={['edge-label', e.vertical && 'is-vertical', e.evidence === 'speculation' && 'is-spec']} style={`left:${e.mid.x}px;top:${e.mid.y}px`}>{e.label}{e.evidence === 'speculation' && '？'}</span>
+        <span class:list={['edge-label', e.vertical && 'is-vertical', e.evidence === 'speculation' && 'is-spec']} data-a={e.from} data-b={e.to} style={`--i:${e.i};left:${e.mid.x}px;top:${e.mid.y}px`}>{e.label}{e.evidence === 'speculation' && '？'}</span>
       ))}
       {data.nodes.map((n) => {
         const p = pos(n.at);
         const lane = laneOf.get(n.lane);
         if (!lane) throw new Error(`${id}: 場面 ${n.id} の lane「${n.lane}」が無い`);
         return (
-          <article class:list={['scene', `lane-${lane.color}`, `kind-${n.kind}`, n.evidence === 'speculation' && 'is-spec', data.compact && 'compact-detail']}
-                   style={`left:${p.x}px;top:${p.y}px;width:${W}px;height:${H}px`}>
+          <article data-node={n.id} data-name={n.label} class:list={['scene', `lane-${lane.color}`, `kind-${n.kind}`, n.evidence === 'speculation' && 'is-spec', data.compact && 'compact-detail']}
+                   style={`left:${p.x}px;top:${p.y}px;width:${W}px;height:${p.h}px`}>
             <header>
               <a class="no num" href={`#${anchor}-${n.id}`} aria-label={`${number.get(n.id)}: 出典へ`}>{number.get(n.id)}</a>
               {n.icon && <Icon icon={n.icon} game={game} size="1.5em" class="sc-icon" />}
@@ -106,14 +117,15 @@ const kindTag = (n: (typeof data.nodes)[number]) => (kindLabel[n.kind] && kindLa
       })}
     </div>
   </ZoomPane>}
+  {isGrid && <Guide steps={steps} hint="カードを押すと、つながる矢印だけを残します。" />}
   {!isGrid && (
-    <nav data-hscroll class:list={['overview', isStrip && data.edges.some((e) => e.label) && 'has-edge-labels']} aria-label={`${data.title}の全体`}>
+    <nav data-hscroll data-draw class:list={['overview', isStrip && data.edges.some((e) => e.label) && 'has-edge-labels']} aria-label={`${data.title}の全体`}>
       <ol style={`--count:${data.nodes.length}`}>
         {data.nodes.map((n, i) => {
           const lane = laneOf.get(n.lane)!;
           const inEdge = i > 0 ? edgeBetween(data.nodes[i - 1].id, n.id) : undefined;
           return (
-            <li class:list={[`lane-${lane.color}`, `kind-${n.kind}`, n.evidence === 'speculation' && 'is-spec', inEdge?.evidence === 'speculation' && 'in-spec', i > 0 && !inEdge && 'no-in']}>
+            <li style={`--i:${i}`} class:list={[`lane-${lane.color}`, `kind-${n.kind}`, n.evidence === 'speculation' && 'is-spec', inEdge?.evidence === 'speculation' && 'in-spec', i > 0 && !inEdge && 'no-in']}>
               {isStrip && inEdge?.label && <span class="ov-edge">{inEdge.label}</span>}
               <a href={`#${anchor}-${n.id}`} title={`${n.sub ?? ''} ${n.label}`}>
                 <span class="ov-dot num">{number.get(n.id)}</span>
@@ -180,11 +192,12 @@ const kindTag = (n: (typeof data.nodes)[number]) => (kindLabel[n.kind] && kindLa
             </div>
           </article>
           {next && (
-            <div class:list={['down', e?.evidence === 'speculation' && 'is-spec', !e && 'is-gap']}>
+            <div class:list={['down', `lane-${lane.color}`, e?.evidence === 'speculation' && 'is-spec', !e && 'is-gap']}>
               {e && (
                 <svg class="down-arrow" width="16" height="40" viewBox="0 0 16 40" aria-hidden="true">
                   <line x1="8" y1="2" x2="8" y2="31" />
                   <path d="M2,30 L8,38 L14,30 z" />
+                  <line class="fill" x1="8" y1="2" x2="8" y2="31" />
                 </svg>
               )}
               {e?.label && <span>{e.label}</span>}
@@ -209,6 +222,19 @@ const kindTag = (n: (typeof data.nodes)[number]) => (kindLabel[n.kind] && kindLa
 </figure>
 
 <script>
+  import { setupGuide } from '../../lib/diagram-guide';
+  document.querySelectorAll<HTMLElement>('.flow[data-diagram]').forEach(setupGuide);
+
+  // 横1行の図: 番号に触れると、下の説明の同じ番号を目立たせる（説明に触れたときも同じ）
+  document.querySelectorAll<HTMLElement>('.flow:has(> .notes)').forEach((f) => {
+    const dots = [...f.querySelectorAll<HTMLElement>('.overview li')], notes = [...f.querySelectorAll<HTMLElement>('.notes > li')];
+    const mark = (i: number, on: boolean) => { dots[i]?.classList.toggle('is-hot', on); notes[i]?.classList.toggle('is-hot', on); };
+    for (const row of [dots, notes]) row.forEach((el, i) => {
+      for (const t of ['pointerenter', 'focusin']) el.addEventListener(t, () => mark(i, true));
+      for (const t of ['pointerleave', 'focusout']) el.addEventListener(t, () => mark(i, false));
+    });
+  });
+
   document.querySelectorAll<HTMLElement>('[data-flow-progress]').forEach((bar) => {
     const flow = bar.closest('.flow')!;
     const map = flow.querySelector('.overview')!;
@@ -229,6 +255,8 @@ const kindTag = (n: (typeof data.nodes)[number]) => (kindLabel[n.kind] && kindLa
       scenes.forEach((s, n) => { if (s.getBoundingClientRect().top < line) i = n; });
       if (i === cur) return;
       cur = i;
+      // 読み終えた場面の下の矢印を、その舞台の色で塗る
+      scenes.forEach((s, n) => { s.classList.toggle('is-now', n === i); s.nextElementSibling?.classList.toggle('is-read', n < i); });
       links.forEach((a, n) => { a.classList.toggle('is-read', n <= i); if (n === i) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
       mapLinks.forEach((a, n) => a.classList.toggle('is-here', n === i));
       now.textContent = String(i + 1); name.textContent = links[i].dataset.label!;
@@ -279,10 +307,6 @@ const kindTag = (n: (typeof data.nodes)[number]) => (kindLabel[n.kind] && kindLa
 
   .canvas { position: relative; margin: 0 auto; }
   .canvas > svg { position: absolute; inset: 0; max-width: none; }
-  .link { fill: none; stroke: var(--color-muted); stroke-width: 2px; }
-  .link.is-spec { stroke-dasharray: 6 5; }
-  .arrow-head { fill: var(--color-muted); }
-
   .edge-label {
     position: absolute; transform: translate(-50%, -50%); z-index: 1;
     background: var(--color-bg); color: var(--color-ink); border: 1px solid var(--color-rule); border-radius: 4px;
@@ -290,6 +314,13 @@ const kindTag = (n: (typeof data.nodes)[number]) => (kindLabel[n.kind] && kindLa
   }
   .edge-label.is-vertical { max-width: none; white-space: nowrap; }
   .edge-label.is-spec { border-style: dashed; }
+
+  .edge-label.is-on { border-color: var(--color-ink); font-weight: 700; }
+  .canvas .is-dim { opacity: 0.16; }
+  .canvas .scene { cursor: pointer; }
+  .canvas .scene:hover, .canvas .scene.is-on { border-color: var(--lane); }
+  .canvas .scene.is-on { background: color-mix(in srgb, var(--lane) 14%, var(--color-bg)); }
+  .canvas :global(.edge.is-on) { --k: var(--color-ink); }
 
   /* 場面のカード: 舞台の色は上辺の帯と見出しの小さな文字だけに使う */
   .scene {
@@ -325,6 +356,10 @@ const kindTag = (n: (typeof data.nodes)[number]) => (kindLabel[n.kind] && kindLa
   .down-arrow line { stroke: var(--color-muted); stroke-width: 2; }
   .down-arrow path { fill: var(--color-muted); }
   .down.is-spec .down-arrow line { stroke-dasharray: 5 4; }
+  .down .down-arrow .fill { stroke: var(--lane); stroke-width: 4; stroke-dasharray: 29; stroke-dashoffset: 29; visibility: hidden; }
+  .down.is-read .down-arrow .fill { stroke-dashoffset: 0; visibility: visible; }
+  .down.is-read .down-arrow path { fill: var(--lane); }
+  .is-main .scene.is-now { border-color: var(--lane); }
   .down span { font-size: 0.8125rem; border: 1px solid var(--color-rule); border-radius: 4px; padding: 0 var(--space-2); color: var(--color-ink); }
   .down.is-spec span { border-style: dashed; }
   /* スマホ: 画面に合わせて縮めた全体の図（ピンチで拡大できる）の下に、場面を縦1列で並べてあらすじを全文出す */
@@ -336,10 +371,13 @@ const kindTag = (n: (typeof data.nodes)[number]) => (kindLabel[n.kind] && kindLa
   .sc-src { margin-top: var(--space-2); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
   .sc-src :global(.sources) { margin: 0; }
   @media (min-width: 48rem) {
-    .is-main .scene.is-static { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: var(--space-2) var(--space-8); padding: var(--space-4) var(--space-6); }
-    .is-main .sc-head { display: flex; flex-direction: column; gap: var(--space-2); }
+    .is-main .scene.is-static { display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: var(--space-2) var(--space-8); padding: var(--space-4) var(--space-6); }
+    /* 絵を大きく左に置き、番号・章名・見出しをその右にそろえる */
+    .is-main .sc-head { display: flex; flex-direction: column; gap: var(--space-2); position: relative; padding-left: 4.75rem; min-height: 3.75rem; }
+    .is-main .sc-head :global(.sc-icon) { position: absolute; left: 0; top: 0; width: 3.75rem; height: 3.75rem; padding: var(--space-2); border-radius: 50%; background: color-mix(in srgb, var(--lane) 16%, var(--color-bg)); }
+    .is-main .sc-head :global(.sc-icon svg) { width: 100%; height: 100%; }
     .is-main .sc-detail { margin: 0; font-size: var(--text-body); line-height: 1.75; color: var(--color-ink); max-width: var(--measure); }
-    .is-main .down { justify-content: flex-start; padding-left: calc(var(--space-6) + 4px); }
+    .is-main .down { justify-content: flex-start; padding-left: calc(var(--space-6) + 1.875rem - 8px); }
   }
   /* 俯瞰の地図: 全場面を1行に並べる。番号の丸を細い線でつなぎ、下の色の棒で舞台を示す */
   .overview { overflow-x: auto; margin: 0 0 var(--space-6); padding: var(--space-4) var(--space-2) var(--space-3); background: var(--color-surface); border: 1px solid var(--color-rule); border-radius: var(--radius); }
@@ -366,6 +404,25 @@ const kindTag = (n: (typeof data.nodes)[number]) => (kindLabel[n.kind] && kindLa
   .ov-label { font-size: 0.875rem; font-weight: 700; line-height: 1.4; word-break: auto-phrase; text-wrap: balance; overflow-wrap: anywhere; min-width: 0; max-width: 100%; }
   .ov-sub { overflow-wrap: anywhere; max-width: 100%; }
   .ov-bar { margin-top: auto; width: calc(100% - var(--space-2)); height: 6px; border-radius: 3px; background: var(--lane); }
+  .overview li.is-hot .ov-dot { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+  .overview li.is-hot .ov-label { color: var(--color-accent); }
+  .notes li.is-hot strong { color: var(--color-accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .canvas .scene { transition: opacity var(--dur-move), border-color var(--dur-fast), background-color var(--dur-fast); }
+    .scene.is-static { transition: border-color var(--dur-move); }
+    .down .down-arrow .fill { transition: stroke-dashoffset var(--dur-draw) var(--ease-out), visibility var(--dur-draw) allow-discrete; }
+    .down .down-arrow path { transition: fill var(--dur-move) var(--dur-move); }
+    .edge-label { transition: opacity var(--dur-move); }
+    :global(.motion [data-draw]:not(.is-done)) .edge-label { transition: opacity var(--dur-move) calc(var(--i) * var(--step-draw) + 260ms); }
+    :global(.motion [data-draw]:not(.is-in)) .edge-label { opacity: 0; }
+    /* 俯瞰の地図: 線が左から右へ伸び、着いた番号から順に出る */
+    :global(.motion) .overview li + li::before { transform-origin: 0 50%; transition: transform var(--dur-move) var(--ease-out) calc((var(--i) - 1) * var(--step-draw) + 60ms); }
+    :global(.motion) .overview:not(:global(.is-in)) li + li::before { transform: scaleX(0); }
+    :global(.motion) .overview .ov-dot { transition: transform var(--dur-move) var(--ease-out) calc(var(--i) * var(--step-draw)); }
+    :global(.motion) .overview:not(:global(.is-in)) .ov-dot { transform: scale(0.3); }
+    :global(.motion) .overview .ov-edge { transition: opacity var(--dur-move) calc(var(--i) * var(--step-draw)); }
+    :global(.motion) .overview:not(:global(.is-in)) .ov-edge { opacity: 0; }
+  }
   /* strip の下の短い説明 */
   .notes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2) var(--space-8); grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); }
   .notes li { display: flex; gap: var(--space-3); align-items: baseline; font-size: var(--text-small); line-height: 1.7; }

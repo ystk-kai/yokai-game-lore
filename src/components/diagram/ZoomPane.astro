@@ -7,7 +7,7 @@ import { iconSvg } from '../../lib/icons';
 interface Props { label: string; /** 枠の内側に余白を取る（発売順の図など、中身が枠に接するもの） */ padded?: boolean }
 const { label, padded = false } = Astro.props;
 ---
-<div class="zoom" data-zoom>
+<div class="zoom" data-zoom data-draw>
   <div class="zp-bar" hidden>
     <span class="zp-hint">2本指で拡大・縮小</span>
     <button type="button" data-act="out" aria-label="縮小" title="縮小" set:html={iconSvg('lucide:zoom-out', '1.1rem')} />
@@ -55,6 +55,7 @@ const { label, padded = false } = Astro.props;
       pane.scrollTop = cy * s - oy;
       level.textContent = `${Math.round(s * 100)}%`;
       root.classList.toggle('is-zoomed', s > min + 0.001);
+      root.classList.toggle('is-far', s < 0.6);
     }
 
     /** 枠の幅に収まる倍率に戻す（図が枠より小さいときは等倍） */
@@ -72,17 +73,44 @@ const { label, padded = false } = Astro.props;
     }
     const zoomTo = (s: number, ox?: number, oy?: number) => { fitted = false; apply(s, ox, oy); };
 
+    // 図の案内（src/lib/diagram-guide.ts）から、選んだ所へ寄せる。もともと読める大きさで出ているときは動かさない
+    let raf = 0;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    pane.addEventListener('zp-focus', (e) => {
+      const box = (e as CustomEvent<{ x1: number; y1: number; x2: number; y2: number } | null>).detail;
+      if (min >= 0.75) return;
+      cancelAnimationFrame(raf);
+      if (box && !pane.style.height) pane.style.height = `${Math.min(innerHeight * 0.5, Math.max(pane.clientHeight, 340))}px`;
+      const M = 28; // 選んだ所のまわりに残す余白（図の上での px）
+      const to = box
+        ? { s: clamp(Math.min(1, pane.clientWidth / (box.x2 - box.x1 + M * 2), pane.clientHeight / (box.y2 - box.y1 + M * 2))), x: (box.x1 + box.x2) / 2, y: (box.y1 + box.y2) / 2 }
+        : { s: min, x: base.w / 2, y: base.h / 2 };
+      const from = { s: scale, x: (pane.scrollLeft + pane.clientWidth / 2) / scale, y: (pane.scrollTop + pane.clientHeight / 2) / scale };
+      fitted = !box;
+      const t0 = performance.now(), D = calm.matches ? 0 : 420;
+      const frame = (t: number) => {
+        const k = D ? Math.min(1, Math.max(0, (t - t0) / D)) : 1, p = 1 - (1 - k) ** 3;
+        const s = from.s + (to.s - from.s) * p;
+        apply(s);
+        pane.scrollLeft = (from.x + (to.x - from.x) * p) * scale - pane.clientWidth / 2;
+        pane.scrollTop = (from.y + (to.y - from.y) * p) * scale - pane.clientHeight / 2;
+        if (k < 1) raf = requestAnimationFrame(frame);
+        else if (!box) { pane.style.height = ''; fit(); }
+      };
+      raf = requestAnimationFrame(frame);
+    });
+
     bar.addEventListener('click', (e) => {
       const act = (e.target as HTMLElement).closest('button')?.dataset.act;
       if (act === 'in') zoomTo(scale * STEP);
       else if (act === 'out') zoomTo(scale / STEP);
-      else if (act === 'fit') fit();
+      else if (act === 'fit') { pane.style.height = ''; fit(); }
     });
 
     // スマホ: 2本指のピンチ。枠の touch-action でページ全体の拡大を止め、ここで図だけを拡大する
     let pinch: { d: number; s: number } | null = null;
     const dist = (t: TouchList) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
-    pane.addEventListener('touchstart', (e) => { if (e.touches.length === 2) pinch = { d: dist(e.touches), s: scale }; }, { passive: true });
+    pane.addEventListener('touchstart', (e) => { if (e.touches.length === 2) cancelAnimationFrame(raf); if (e.touches.length === 2) pinch = { d: dist(e.touches), s: scale }; }, { passive: true });
     pane.addEventListener('touchmove', (e) => {
       if (e.touches.length !== 2 || !pinch) return;
       e.preventDefault();
@@ -133,5 +161,6 @@ const { label, padded = false } = Astro.props;
   .zp { overflow: auto; max-height: 85vh; touch-action: pan-x pan-y;
         background: var(--color-surface); border: 1px solid var(--color-rule); border-radius: var(--radius); }
   .zp.is-padded { padding: var(--space-3); }
+  .zp-sizer { margin-inline: auto; }
   .zp-sizer > :global(*) { transform-origin: 0 0; }
 </style>

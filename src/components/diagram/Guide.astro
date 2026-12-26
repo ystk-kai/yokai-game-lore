@@ -1,0 +1,70 @@
+---
+// 図の案内。「順に見る」で線を1本ずつたどり、人物やカードを押すと、その関係だけを文で出す。
+// 動きの制御は src/lib/diagram-guide.ts。JS が動かないときは出さない（同じ内容は「文章で読む」一覧にある）
+import { iconSvg } from '../../lib/icons';
+export interface Step { a: string; b: string; from: string; to: string; label?: string; directed: boolean; tag?: string; kind?: string; color: string; spec: boolean; imgA?: string; imgB?: string; detail?: string }
+interface Props { steps: Step[]; hint: string; /** 選んだ人物の名鑑へのリンクの文 */ more?: string }
+const { steps, hint, more } = Astro.props;
+---
+<div class="guide" data-guide data-more={more} hidden role="group" aria-label="図の案内">
+  <div class="bar">
+    <button type="button" class="play" data-g="play"><span class="i-play" set:html={iconSvg('lucide:play', '1rem')} /><span class="i-pause" set:html={iconSvg('lucide:pause', '1rem')} /><span data-play-label>順に見る</span></button>
+    <button type="button" class="sq" data-g="prev" aria-label="前のつながりへ" set:html={iconSvg('lucide:chevron-left', '1.25rem')} />
+    <span class="count num" data-count>{steps.length} 本</span>
+    <button type="button" class="sq" data-g="next" aria-label="次のつながりへ" set:html={iconSvg('lucide:chevron-right', '1.25rem')} />
+    <button type="button" class="all" data-g="all" hidden>全体へ</button>
+  </div>
+  <div class="out" data-out aria-live="polite"><p class="hint" data-hint>{hint}</p></div>
+  <ul class="src" data-steps hidden>
+    {steps.map((s) => (
+      <li data-a={s.a} data-b={s.b} style={`--k:${s.color}`}>
+        <span class="sent">
+          {s.imgA && <img src={s.imgA} alt="" width="32" height="32" />}<b>{s.from}</b><span>{s.directed ? 'から' : 'と'}</span>
+          {s.imgB && <img src={s.imgB} alt="" width="32" height="32" />}<b>{s.to}</b>{s.directed && <span>へ</span>}
+          {s.label && <span class="lab">{s.label}</span>}
+          {(s.tag || s.spec) && <span class="tag">{[s.tag, s.spec && '推測'].filter(Boolean).join('・')}</span>}
+        </span>
+        {s.detail && <span class="det" set:html={s.detail} />}
+      </li>
+    ))}
+  </ul>
+</div>
+<style>
+  /* 図の下に置く。何かを選んでいるあいだだけ、図が画面より長いときも下端に留まる */
+  .guide.is-active { position: sticky; bottom: calc(var(--footer-h) + var(--space-2)); z-index: 5; }
+  .guide { margin-top: var(--space-2); display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-2) var(--space-6);
+    padding: var(--space-2) var(--space-3); min-height: 3.75rem; background: var(--color-bg); border: 1px solid var(--color-muted); border-radius: var(--radius); }
+  .guide[hidden] { display: none; }
+  .bar { display: flex; align-items: center; gap: var(--space-1); }
+  button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 2.75rem; padding: 0 var(--space-3); border: 1px solid var(--color-rule); border-radius: var(--radius); background: var(--color-surface); color: var(--color-ink); font-size: var(--text-small); white-space: nowrap; cursor: pointer; }
+  button[hidden] { display: none; }
+  button:hover { border-color: var(--color-accent); color: var(--color-accent); }
+  .sq { flex: none; width: 2.75rem; padding: 0; }
+  .play { min-width: 7.5rem; font-weight: 700; border-color: var(--color-muted); }
+  .play span { line-height: 1; }
+  .i-pause, .is-playing .i-play { display: none; } .is-playing .i-pause { display: inline; }
+  .count { min-width: 3.75rem; text-align: center; font-size: var(--text-small); color: var(--color-muted); }
+  .out { min-width: 0; font-size: var(--text-small); line-height: 1.6; }
+  .out :global(p) { margin: 0; }
+  .hint { color: var(--color-muted); }
+  .out :global(ul) { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+  .out :global(.pick) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); margin-bottom: var(--space-1); }
+  .out :global(.pick strong) { font-size: var(--text-body); }
+  .sent { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
+  .sent img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: var(--color-muted); }
+  /* 何本も並べるときは顔を小さくして、図に重なる高さを抑える */
+  .out :global(li:not(:only-child) img) { width: 22px; height: 22px; }
+  .out :global(ul) { row-gap: 2px; }
+  .lab { line-height: 1.4; margin-left: var(--space-1); padding: 0 var(--space-2); border: 2px solid var(--k); border-radius: 4px; font-weight: 700; }
+  .tag { color: var(--color-muted); font-size: 0.8125rem; margin-left: var(--space-1); }
+  .det { display: block; color: var(--color-muted); }
+  @media (max-width: 60rem) {
+    .guide { grid-template-columns: minmax(0, 1fr); }
+    .out { min-height: 3.5rem; }
+    .play { flex: 1; min-width: 0; padding: 0 var(--space-2); } .count { min-width: 3rem; } .all { padding: 0 var(--space-2); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .out :global(.fresh) { animation: come var(--dur-move) var(--ease-out); }
+    @keyframes come { from { opacity: 0; transform: translateX(8px); } }
+  }
+</style>

@@ -4,6 +4,8 @@ import ZoomPane from './ZoomPane.astro';
 import type { z } from 'astro/zod';
 import type { relationsDiagram } from '../../schema';
 import { getEntry } from 'astro:content';
+import EdgePath from './EdgePath.astro';
+import Guide from './Guide.astro';
 import Icon from '../Icon.astro';
 import { file, url } from '../../lib/url';
 import { getCollection } from 'astro:content';
@@ -11,7 +13,9 @@ import { getCollection } from 'astro:content';
 interface Props { data: z.infer<typeof relationsDiagram>; game: string; id: string; bare?: boolean }
 const { data, game, id, bare = false } = Astro.props;
 
-const COL = data.col_width, ROW = data.row_height, W = 148, H = 104, PAD = 28;
+// 札は顔を大きく見せる。段と列の間は、データの指定（札の高さ 104px を前提にした値）に札が高くなった分を足す
+const W = 152, H = 148, PAD = 28;
+const COL = Math.max(data.col_width, 240), ROW = data.row_height + (H - 104);
 const cols = Math.max(...data.nodes.map((n) => n.at[0])) + 1;
 const rows = Math.max(...data.nodes.map((n) => n.at[1])) + 1;
 const width = PAD * 2 + (cols - 1) * COL + W;
@@ -28,13 +32,16 @@ const clip = (from: { x: number; y: number }, to: { x: number; y: number }) => {
   const t = Math.min(Math.abs((W / 2 + 6) / (dx || 1e-9)), Math.abs((H / 2 + 6) / (dy || 1e-9)));
   return { x: to.x - dx * t, y: to.y - dy * t };
 };
+const kindColor = { bond: 'var(--lane-l2)', family: 'var(--lane-l3)', hostile: 'var(--lane-l1)', unknown: 'var(--color-muted)' } as const;
 const edges = data.edges.map((e, i) => {
   const a = nodeOf.get(e.from), b = nodeOf.get(e.to);
   if (!a || !b) throw new Error(`${id}: 関係 ${e.from}→${e.to} の人物が無い`);
   const ca = center(a.at), cb = center(b.at);
   const s = clip(cb, ca), t = clip(ca, cb);
+  // 横に並ぶ2人の線は短いので、ラベルを真ん中に置く
+  const at = a.at[1] === b.at[1] ? 0.5 : e.label_at;
   // ラベルは中点より行き先寄り（6割）に置く。1つの人物から何本も出る図で、ラベルが重ならないように
-  return { ...e, i, s, t, mid: { x: s.x + (t.x - s.x) * e.label_at, y: s.y + (t.y - s.y) * e.label_at } };
+  return { ...e, i, s, t, mid: { x: s.x + (t.x - s.x) * at, y: s.y + (t.y - s.y) * at }, angle: (Math.atan2(t.y - s.y, t.x - s.x) * 180) / Math.PI };
 });
 const groupBoxes = data.groups.map((g) => {
   const members = data.nodes.filter((n) => n.group === g.id).map((n) => pos(n.at));
@@ -51,33 +58,32 @@ const assetMap = new Map(((await getEntry('assets', game))?.data.assets ?? []).m
 const charPage = (await getCollection('pages', (p) => p.id.startsWith(`${game}/`) && p.body?.includes('<Characters'))).at(0);
 const hrefOf = (nid: string) => (charPage && chars.has(nid) ? `${url(`games/${charPage.id}`)}#ch-${nid}` : undefined);
 const thumbOf = (nid: string) => { const a = assetMap.get(chars.get(nid)?.image?.thumb ?? ''); return a ? file(`games/${game}/${a.file}`) : undefined; };
+// 凡例は、この図に出てくる種類だけ
+const kinds = (Object.keys(kindName) as (keyof typeof kindName)[]).filter((k) => data.edges.some((e) => e.kind === k));
+const steps = edges.map((e) => ({
+  a: e.from, b: e.to, from: nodeOf.get(e.from)!.label, to: nodeOf.get(e.to)!.label, label: e.label, directed: e.directed,
+  tag: kindName[e.kind], color: kindColor[e.kind], spec: e.evidence === 'speculation', imgA: thumbOf(e.from), imgB: thumbOf(e.to),
+}));
 ---
-<figure class="rel">
+<figure class="rel" data-diagram>
   <figcaption>
     {!bare && <span class="title">{data.title}</span>}
     {data.caption && <span class="caption">{data.caption}</span>}
-    <span class="kinds">{Object.entries(kindName).map(([k, v]) => <span class={`kind kind-${k}`}><span class="swatch" aria-hidden="true"></span>{v}</span>)}</span>
+    <span class="kinds">{kinds.map((k) => <button type="button" class={`kind kind-${k}`} data-kind-filter={k} aria-pressed="false"><span class="swatch" aria-hidden="true"></span>{kindName[k]}</button>)}</span>
   </figcaption>
   <ZoomPane label={data.title}>
-    <div class="canvas" style={`width:${width}px;height:${height}px`}>
+    <div class="canvas" data-canvas style={`width:${width}px;height:${height}px`}>
       {groupBoxes.map((g) => (
         <div class={`group lane-${g.color}`} style={`left:${g.x}px;top:${g.y}px;width:${g.w}px;height:${g.h}px`}><span>{g.label}</span></div>
       ))}
       <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
-        <defs>
-          {Object.keys(kindName).map((k) => (
-            <marker id={`arrow-${anchor}-${k}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0,0 L10,5 L0,10 z" class={`kind-${k}`} />
-            </marker>
-          ))}
-        </defs>
         {edges.map((e) => (
-          <line x1={e.s.x} y1={e.s.y} x2={e.t.x} y2={e.t.y} class:list={['link', `kind-${e.kind}`, e.evidence === 'speculation' && 'is-spec']}
-                data-a={e.from} data-b={e.to} marker-end={e.directed ? `url(#arrow-${anchor}-${e.kind})` : undefined} />
+          <EdgePath d={`M${e.s.x},${e.s.y} L${e.t.x},${e.t.y}`} mid={`m-${anchor}-${e.i}`} i={e.i} a={e.from} b={e.to} kind={e.kind} class={`kind-${e.kind}`}
+                    spec={e.evidence === 'speculation' || e.kind === 'unknown'} heavy={e.kind === 'hostile'} tip={e.directed ? { ...e.t, angle: e.angle } : undefined} />
         ))}
       </svg>
       {edges.map((e) => (
-        <span class={`link-label kind-${e.kind}`} data-a={e.from} data-b={e.to} style={`left:${e.mid.x}px;top:${e.mid.y}px`}>
+        <span class={`link-label kind-${e.kind}`} data-a={e.from} data-b={e.to} data-kind={e.kind} style={`--i:${e.i};left:${e.mid.x}px;top:${e.mid.y}px`}>
           {e.evidence === 'speculation' ? `${e.label}？` : e.label}
         </span>
       ))}
@@ -86,10 +92,10 @@ const thumbOf = (nid: string) => { const a = assetMap.get(chars.get(nid)?.image?
         const g = n.group ? groupOf.get(n.group) : undefined;
         const Tag = hrefOf(n.id) ? 'a' : 'div';
         return (
-          <Tag href={hrefOf(n.id)} data-node={n.id} class:list={['person', g && `lane-${g.color}`, hrefOf(n.id) && 'is-link']} style={`left:${p.x}px;top:${p.y}px;width:${W}px;height:${H}px`}
-               aria-label={hrefOf(n.id) ? `${n.label}の説明へ` : undefined}>
+          <Tag href={hrefOf(n.id)} data-node={n.id} data-pick data-name={n.label} data-href={hrefOf(n.id)} class:list={['person', g && `lane-${g.color}`, hrefOf(n.id) && 'is-link']} style={`left:${p.x}px;top:${p.y}px;width:${W}px;height:${H}px`}
+               aria-label={n.label}>
             <div class="p-body">
-              {thumbOf(n.id) ? <img class="portrait-img" src={thumbOf(n.id)} alt={n.label} /> : n.icon ? <Icon icon={n.icon} game={game} size="2.5em" class="portrait" label={n.label} /> : <span class="portrait-empty" aria-hidden="true"></span>}
+              {thumbOf(n.id) ? <img class="portrait-img" src={thumbOf(n.id)} alt={n.label} /> : n.icon ? <Icon icon={n.icon} game={game} size="4rem" class="portrait" label={n.label} /> : <span class="portrait-empty" aria-hidden="true"></span>}
               <span class="name">{n.label}</span>
               {n.role && <span class="role">{n.role}</span>}
             </div>
@@ -98,6 +104,7 @@ const thumbOf = (nid: string) => { const a = assetMap.get(chars.get(nid)?.image?
       })}
     </div>
   </ZoomPane>
+  <Guide steps={steps} hint="人物を押すと、その人の関係だけを残して文で出します。" more="名鑑で見る" />
   <details class="list">
     <summary>関係を文章で読む</summary>
     <ul>
@@ -109,61 +116,52 @@ const thumbOf = (nid: string) => { const a = assetMap.get(chars.get(nid)?.image?
 </figure>
 
 <script>
-  // 人物に触れると（キーボードで選んだときも）、その人物につながる関係と相手だけを残して、ほかを薄くする
-  document.querySelectorAll<HTMLElement>('.rel .canvas').forEach((c) => {
-    const parts = [...c.querySelectorAll<HTMLElement | SVGElement>('[data-a]')];
-    const people = [...c.querySelectorAll<HTMLElement>('[data-node]')];
-    const focus = (id?: string) => {
-      const near = new Set([id]);
-      for (const p of parts) {
-        const on = !id || p.dataset.a === id || p.dataset.b === id;
-        p.classList.toggle('is-dim', !on);
-        if (on) { near.add(p.dataset.a); near.add(p.dataset.b); }
-      }
-      people.forEach((p) => p.classList.toggle('is-dim', !!id && !near.has(p.dataset.node)));
-    };
-    for (const p of people) {
-      p.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') focus(p.dataset.node); });
-      p.addEventListener('pointerleave', () => focus());
-      p.addEventListener('focus', () => { if (p.matches(':focus-visible')) focus(p.dataset.node); });
-      p.addEventListener('blur', () => focus());
-    }
-  });
+  import { setupGuide } from '../../lib/diagram-guide';
+  document.querySelectorAll<HTMLElement>('.rel[data-diagram]').forEach(setupGuide);
 </script>
 
 <style>
-  .is-dim { opacity: 0.18; }
-  @media (prefers-reduced-motion: no-preference) { .link, .link-label, .person { transition: opacity var(--dur-fast); } }
   .rel { margin: var(--space-8) 0; }
   figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-3); }
   .title { font-weight: 700; font-size: var(--text-h3); }
   .caption { color: var(--color-muted); font-size: var(--text-small); }
-  .kinds { display: flex; flex-wrap: wrap; gap: var(--space-3); font-size: var(--text-small); }
-  .kind { display: inline-flex; align-items: center; gap: var(--space-1); }
+  .kinds { display: flex; flex-wrap: wrap; gap: var(--space-2); font-size: var(--text-small); }
+  /* 凡例は、その種類の線だけを残すボタンを兼ねる */
+  .kind { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.25rem; padding: 0 var(--space-3); background: none; border: 1px solid var(--color-rule); border-radius: 999px; color: var(--color-ink); cursor: pointer; }
+  .kind:hover, .kind[aria-pressed="true"] { border-color: var(--k); }
+  .kind[aria-pressed="true"] { background: color-mix(in srgb, var(--k) 18%, var(--color-bg)); }
   .swatch { width: 1.5em; height: 3px; background: var(--k); }
-  .kind-bond { --k: var(--lane-l2); } .kind-family { --k: var(--lane-l3); } .kind-hostile { --k: var(--lane-l1); } .kind-unknown { --k: var(--color-muted); }
+  .rel :global(.kind-bond) { --k: var(--lane-l2); } .rel :global(.kind-family) { --k: var(--lane-l3); } .rel :global(.kind-hostile) { --k: var(--lane-l1); } .rel :global(.kind-unknown) { --k: var(--color-muted); }
   .kind-unknown .swatch { background: repeating-linear-gradient(90deg, var(--k) 0 4px, transparent 4px 8px); }
 
   .canvas { position: relative; }
   svg { position: absolute; inset: 0; max-width: none; z-index: 1; }
-  .link { stroke: var(--k); stroke-width: var(--line-link); }
-  .link.kind-hostile { stroke-width: 3px; }
-  .link.kind-unknown, .link.is-spec { stroke-dasharray: 6 5; }
-  marker path { fill: var(--k); }
   .group { position: absolute; border: 2px solid color-mix(in srgb, var(--lane) 45%, transparent); background: color-mix(in srgb, var(--lane) 6%, transparent); border-radius: 12px; }
   .group > span { position: absolute; top: 2px; left: 10px; font-size: 0.8125rem; line-height: 1.4; color: var(--lane); font-weight: 700; }
   .link-label { position: absolute; transform: translate(-50%, -50%); z-index: 2; background: var(--color-surface); color: var(--color-ink);
-    border: 1px solid var(--k); border-radius: 4px; padding: 0 var(--space-1); font-size: 0.8125rem; line-height: 1.5; white-space: nowrap; }
-  .person.is-link { text-decoration: none; color: var(--color-ink); cursor: pointer; }
-  .person.is-link:hover { border-color: var(--color-accent); }
-  .person.is-link:hover .name { color: var(--color-accent); }
-  .person { position: absolute; z-index: 3; background: var(--color-surface); border: 2px solid var(--lane, var(--color-ink)); border-radius: var(--radius); }
+    border: 1px solid var(--k); border-radius: 4px; padding: 0 var(--space-2); font-size: 0.875rem; line-height: 1.6; white-space: nowrap; }
+  .link-label.is-on { border-width: 2px; font-weight: 700; z-index: 4; }
+  .is-dim { opacity: 0.14; }
+  .person { text-decoration: none; color: var(--color-ink); cursor: pointer; }
+  .person { position: absolute; z-index: 3; background: var(--color-surface); border: 2px solid color-mix(in srgb, var(--lane, var(--color-muted)) 55%, var(--color-surface)); border-radius: 10px; }
+  .person:hover, .person.is-on { border-color: var(--lane, var(--color-ink)); }
+  .person[aria-pressed="true"] { outline: 3px solid var(--lane, var(--color-ink)); outline-offset: 3px; }
   .p-body { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: var(--space-1); text-align: center; }
   :global(.portrait) { color: var(--lane, var(--color-ink)); }
-  .portrait-img { width: 2.75em; height: 2.75em; border-radius: 50%; object-fit: cover; border: 2px solid var(--lane, var(--color-ink)); background: var(--color-muted); }
-  .portrait-empty { width: 2.5em; height: 2.5em; border-radius: 50%; border: 2px dashed var(--color-rule); }
-  .name { font-weight: 700; font-size: var(--text-small); line-height: 1.3; }
+  .portrait-img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--lane, var(--color-ink)); background: var(--color-muted); }
+  .portrait-empty { width: 64px; height: 64px; border-radius: 50%; border: 2px dashed var(--color-rule); }
+  .name { font-weight: 700; font-size: 0.9375rem; line-height: 1.3; margin-top: var(--space-1); word-break: auto-phrase; }
   .role { font-size: 0.8125rem; line-height: 1.3; color: var(--color-muted); }
+  /* 縮めて出しているあいだ（スマホの全体表示）は、役割を省いて名前と顔を大きくする */
+  .rel :global(.is-far) .role { display: none; }
+  .rel :global(.is-far) .name { font-size: 1.1875rem; line-height: 1.15; }
+  @media (prefers-reduced-motion: no-preference) {
+    .person { transition: opacity var(--dur-move), border-color var(--dur-fast); }
+    /* 線が届いたころに、線の札を出す */
+    .link-label { transition: opacity var(--dur-move); }
+    :global(.motion [data-draw]:not(.is-done)) .link-label { transition: opacity var(--dur-move) calc(var(--i) * var(--step-draw) + 260ms); }
+    :global(.motion [data-draw]:not(.is-in)) .link-label { opacity: 0; }
+  }
   .list { margin-top: var(--space-3); font-size: var(--text-small); }
   .list summary { cursor: pointer; color: var(--color-muted); }
 </style>

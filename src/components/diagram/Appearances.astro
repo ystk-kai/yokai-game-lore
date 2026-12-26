@@ -25,7 +25,7 @@ const hrefOf = (id: string) => (charPage ? `${url(`games/${charPage.id}`)}#ch-${
 ---
 <figure class="appear">
   <figcaption><span class="title">{title}</span>{caption && <span class="caption">{caption}</span>}</figcaption>
-  <div class="scroller" data-hscroll tabindex="0" aria-label={`${title}（横にスクロールできます）`}>
+  <div class="scroller" data-hscroll data-draw tabindex="0" aria-label={`${title}（横にスクロールできます）`}>
     <table>
       <thead>
         <tr>
@@ -56,7 +56,7 @@ const hrefOf = (id: string) => (charPage ? `${url(`games/${charPage.id}`)}#ch-${
               const on = c.appears_in.includes(t.id);
               return (
                 <td class={`lane-${colors[i % 6]}`} aria-label={`${c.name}は${t.label}に${on ? '登場する' : '登場しない'}`}>
-                  {on ? <span class="dot" aria-hidden="true"></span> : <span class="none" aria-hidden="true"></span>}
+                  {on ? <span class="dot" style={`--i:${i}`} aria-hidden="true"></span> : <span class="none" aria-hidden="true"></span>}
                 </td>
               );
             })}
@@ -97,6 +97,12 @@ const hrefOf = (id: string) => (charPage ? `${url(`games/${charPage.id}`)}#ch-${
   td { text-align: center; }
   .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--lane); }
   .none { display: inline-block; width: 8px; height: 2px; background: var(--color-rule); vertical-align: middle; }
+  td:hover .dot { outline: 3px solid color-mix(in srgb, var(--lane) 45%, transparent); }
+  /* 作品の列ごとに、発売順に丸が付いていく */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.motion [data-draw]) .dot { transition: transform var(--dur-move) var(--ease-out) calc(var(--i) * var(--step-draw)); }
+    :global(.motion [data-draw]:not(.is-in)) .dot { transform: scale(0.3); }
+  }
   tbody tr:hover { background: color-mix(in srgb, var(--color-ink) 4%, transparent); }
   /* スマホ: 固定した人物の列が画面の半分以上を取り、作品の列が見えなくなる。顔の下に名前を折り返して列を細くし、区分（主人公など）は出さない */
   /* 中くらいの幅では余白を詰めて、作品の列ができるだけ全部見えるようにする */

@@ -24,6 +24,14 @@ const games = await gamesSorted();
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
     <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    {/* 図の線を「画面に入ったら描く」ための印。下の script が動かなかったときは外し、図を最初から全部見せる */}
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const root = document.documentElement;
+        root.classList.add('motion');
+        setTimeout(() => { if (!root.dataset.draw) root.classList.remove('motion'); }, 4000);
+      }
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">本文へ</a>
@@ -48,6 +56,14 @@ const games = await gamesSorted();
       <a href="https://github.com/ystk-kai/yokai-game-lore" rel="noopener"><span class="fi" set:html={iconSvg('lucide:github')} />GitHub</a>
     </footer>
     <script>
+      // 図が画面に入ったら1度だけ、線を順に描く
+      document.documentElement.dataset.draw = 'ready';
+      const drawn = new IntersectionObserver((es) => es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-in'); drawn.unobserve(e.target);
+        setTimeout(() => e.target.classList.add('is-done'), 3000); // 描き終えたら、順番のための待ち時間を外す
+      }), { rootMargin: '0px 0px -12% 0px' });
+      document.querySelectorAll('[data-draw]').forEach((d) => drawn.observe(d));
       // 横にスクロールできる箱に、右へ続きがあるあいだだけ印を付ける
       const boxes = document.querySelectorAll<HTMLElement>('[data-hscroll]');
       const mark = (b: HTMLElement) => b.classList.toggle('has-more', b.scrollLeft + b.clientWidth < b.scrollWidth - 8);
