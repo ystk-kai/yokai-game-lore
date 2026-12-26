@@ -26,7 +26,7 @@ const assets = await getCollection('assets');
         <div class="set">
           {set === 'site'
             ? <p>{s.name}。ゲームの人物の見た目をもとに、Codex の画像生成（gpt-image）で下絵を作り、SVG に変換しました。人物の意匠の権利は各ゲームの権利者にあります。</p>
-            : <p><a href={s.url}>{s.name}</a> ・ ライセンス <a href={s.licenseUrl}>{s.license}</a>
+            : <p><a href={s.url}>{s.name}</a>（ライセンス: <a href={s.licenseUrl}>{s.license}</a>）
                 {set === 'gi' && <>。Icons made by Lorc, Delapouite and other contributors. Available on <a href="https://game-icons.net">https://game-icons.net</a></>}
               </p>}
           <ul class="icons">

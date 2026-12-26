@@ -1,56 +1,90 @@
 ---
+// ゲームのトップ。並び: 物語（シリーズ全体）→ 作品一覧 → 登場人物の顔 → 考察。最初に読む物語へのボタンを見出しの下に置く
+import { getEntry } from 'astro:content';
 import GameLayout from '../../../layouts/GameLayout.astro';
 import Icon from '../../../components/Icon.astro';
 import Work from '../../../components/Work.astro';
 import { gamesSorted, pagesOf, slugOf, groupBySection } from '../../../lib/content';
-import { url } from '../../../lib/url';
+import { url, file } from '../../../lib/url';
 
 export async function getStaticPaths() {
   return (await gamesSorted()).map((g) => ({ params: { game: g.id }, props: { g } }));
 }
 const { g } = Astro.props;
 const pages = await pagesOf(g.id);
-// 作品1本のページは下の「作品一覧」のカードから開くので、上のページ一覧にはシリーズ全体のページだけを置く
+const hrefOf = (id: string) => url(`games/${g.id}/${slugOf(id)}`);
+// 作品1本のページは「作品一覧」のカードから開くので、ほかの欄にはシリーズ全体のページだけを置く
 const groups = groupBySection(pages.filter((p) => !p.data.work));
+const story = groups.find((s) => s.id === 'story');
+const theory = groups.find((s) => s.id === 'theory');
+const firstStory = pages.find((p) => p.data.section === 'story');
+const charPage = pages.find((p) => p.data.section === 'characters');
+// 顔の画像がある人物を、主人公・仲間・そのほかの順に並べる
+const assets = new Map(((await getEntry('assets', g.id))?.data.assets ?? []).map((a) => [a.id, a]));
+const rank = { protagonist: 0, ally: 1, other: 2, creature: 3 } as const;
+const all = (await getEntry('characters', g.id))?.data.characters ?? [];
+const faces = all.map((c) => ({ c, img: assets.get(c.image?.thumb ?? '') })).filter((x) => x.img).sort((a, b) => rank[a.c.kind] - rank[b.c.kind]).slice(0, 12);
 ---
 <GameLayout game={g} pages={pages} title={g.data.title} description={g.data.summary}>
   <header class="game-head">
-    <Icon icon={g.data.icon} size="3rem" />
+    <span class="g-icon" style={`view-transition-name: game-${g.id}`}><Icon icon={g.data.icon} size="4rem" /></span>
     <div>
       <h1>{g.data.title}</h1>
-      <p class="meta">{g.data.title_ja && `${g.data.title_ja} ・ `}{g.data.developer} / {g.data.publisher} ・ <span class="num">{g.data.released}</span> 発売</p>
+      <p class="meta">{g.data.title_ja && <span>{g.data.title_ja}</span>}<span>{g.data.developer} / {g.data.publisher}</span><span><span class="num">{g.data.released}</span> 発売</span></p>
     </div>
   </header>
   <p class="summary">{g.data.summary}</p>
-  <div class="sections">
-    {groups.map((sec) => (
-      <section>
-        <h2><Icon icon={sec.icon} size="1.1rem" />{sec.label}</h2>
-        <ul>
-          {sec.pages.map((p) => (
-            <li><a href={url(`games/${g.id}/${slugOf(p.id)}`)}><strong>{p.data.title}</strong><span>{p.data.description}</span></a></li>
-          ))}
-        </ul>
-      </section>
-    ))}
-  </div>
+  <p class="start">
+    {firstStory && <a class="primary" href={hrefOf(firstStory.id)}>{firstStory.data.title}を読む</a>}
+    {charPage && <a href={hrefOf(charPage.id)}>{charPage.data.title}</a>}
+  </p>
+
   {g.data.titles.length > 0 && (
-    <section class="works" id="works">
-      <h2><Icon icon="lucide:library" size="1.1rem" />作品一覧</h2>
-      {g.data.titles.map((t) => <Work game={g.id} id={t.id} />)}
+    <section id="works">
+      <h2>作品ごとの物語と考察</h2>
+      <div class="works">{g.data.titles.map((t) => <Work game={g.id} id={t.id} />)}</div>
     </section>
   )}
+  {charPage && faces.length > 0 && (
+    <section>
+      <h2>登場人物</h2>
+      <ul class="faces">
+        {faces.map(({ c, img }) => <li><a href={`${hrefOf(charPage.id)}#ch-${c.id}`}><img src={file(`games/${g.id}/${img!.file}`)} alt="" width="72" height="72" loading="lazy" /><span>{c.name}</span></a></li>)}
+      </ul>
+      <p class="all"><a href={hrefOf(charPage.id)}>名鑑と相関図をすべて見る（{all.length}件）</a></p>
+    </section>
+  )}
+  {[story, theory].map((sec) => sec && (
+    <section>
+      <h2>{sec.id === 'story' ? 'シリーズ全体の物語' : 'シリーズ全体の考察'}</h2>
+      <ul class="links">
+        {sec.pages.map((p) => <li><a href={hrefOf(p.id)}><strong>{p.data.title}</strong><span>{p.data.description}</span></a></li>)}
+      </ul>
+    </section>
+  ))}
 </GameLayout>
 <style>
   .game-head { display: flex; gap: var(--space-4); align-items: center; }
-  .game-head > :global(.icon) { color: var(--lane); }
-  .meta { margin: var(--space-1) 0 0; color: var(--color-muted); font-size: var(--text-small); }
-  .summary { max-width: var(--measure); margin: var(--space-6) 0 var(--space-12); line-break: strict; }
-  .sections { display: grid; gap: var(--space-8); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: start; }
-  h2 { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-small); color: var(--color-muted); margin: 0 0 var(--space-3); }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
-  li a { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4); background: var(--color-surface); border: 1px solid var(--color-rule); border-radius: var(--radius); text-decoration: none; color: var(--color-ink); }
-  li a:hover { border-color: var(--lane); }
-  .works { margin-top: var(--space-12); }
-  li a span { font-size: var(--text-small); color: var(--color-muted); line-height: 1.6; line-break: strict; }
+  .g-icon { flex: none; color: var(--lane); line-height: 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); margin: var(--space-1) 0 0; color: var(--color-muted); font-size: var(--text-small); }
+  .summary { max-width: var(--measure); margin: var(--space-6) 0; line-break: strict; }
+  .start { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; }
+  .start a { display: inline-grid; place-items: center; min-height: 2.75rem; padding: var(--space-2) var(--space-6); border: 1px solid var(--color-rule); border-radius: var(--radius); color: var(--color-ink); font-weight: 700; text-decoration: none; }
+  .start a:hover { border-color: var(--lane); }
+  .start .primary { background: color-mix(in srgb, var(--lane) 16%, var(--color-bg)); border-color: var(--lane); }
+  .start .primary:hover { background: color-mix(in srgb, var(--lane) 28%, var(--color-bg)); }
+  section { margin-top: var(--space-12); }
+  h2 { font-size: var(--text-h2); line-height: var(--leading-tight); margin: 0 0 var(--space-4); font-feature-settings: "palt"; }
+  .works { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .faces { display: grid; gap: var(--space-4) var(--space-2); grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); }
+  .faces a { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); font-size: var(--text-small); line-height: 1.4; text-align: center; color: var(--color-ink); text-decoration: none; word-break: auto-phrase; }
+  .faces img { width: 72px; height: 72px; object-fit: cover; border-radius: 50%; background: var(--color-muted); border: 2px solid var(--color-rule); }
+  .faces a:hover { color: var(--color-accent); } .faces a:hover img { border-color: var(--lane); }
+  .all { margin: var(--space-4) 0 0; font-size: var(--text-small); }
+  .links { border-top: 1px solid var(--color-rule); }
+  .links a { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: var(--space-1) var(--space-6); padding: var(--space-4) 0; border-bottom: 1px solid var(--color-rule); color: var(--color-ink); text-decoration: none; }
+  .links a:hover strong { color: var(--color-accent); }
+  .links span { font-size: var(--text-small); color: var(--color-muted); line-height: 1.7; line-break: strict; }
+  @media (max-width: 40rem) { .links a { grid-template-columns: minmax(0, 1fr); } .start a { flex: 1 1 100%; } .g-icon :global(.icon svg) { height: 3rem; } }
 </style>

@@ -8,4 +8,6 @@ export default defineConfig({
   base: '/yokai-game-lore',
   trailingSlash: 'always',
   integrations: [mdx()],
+  // リンクに触れた時点で次のページを読み込んでおく（Astro に付属の機能。依存は増えない）
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
 });

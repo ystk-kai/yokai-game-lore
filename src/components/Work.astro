@@ -18,7 +18,6 @@ const t = titles[index];
 const assets = (await getEntry('assets', game))?.data.assets ?? [];
 const cover = t.cover ? assets.find((a) => a.id === t.cover) : undefined;
 if (t.cover && !cover) throw new Error(`Work: assets.yaml に ${t.cover} が無い（${game} / ${id}）`);
-const colors = ['l1', 'l2', 'l3', 'l4', 'l5', 'l6'];
 const link = await makeLinker(game);
 // この作品の物語のページ（frontmatter の work がこの作品の id）があれば、作品名をそのページへのリンクにする
 const workPages = await getCollection('pages', (p) => p.id.startsWith(`${game}/`) && p.data.work === id);
@@ -29,36 +28,41 @@ const theoryHref = theory ? url(`games/${theory.id}`) : undefined;
 const hasSlot = Astro.slots.has('default');
 const source = cover?.source_url ? { href: cover.source_url, name: cover.source_name ?? new URL(cover.source_url).hostname } : undefined;
 ---
-<article class:list={['work', `lane-${colors[index % 6]}`]} id={`work-${id}`}>
+<article class="work" id={`work-${id}`}>
   <figure class="cover">
     {cover
-      ? <img src={file(`games/${game}/${cover.file}`)} alt={cover.alt} width="480" height="225" loading="lazy" />
+      ? <img src={file(`games/${game}/${cover.file}`)} alt={cover.alt} width="480" height="225" loading={index < 2 ? 'eager' : 'lazy'} style={`view-transition-name: cover-${id}`} />
       : <span class="placeholder"><Icon icon={g.data.icon} size="2.5rem" /><span>画像なし</span></span>}
     {source && <figcaption title={cover?.credit}>画像: <a href={source.href} rel="noopener">{source.name}</a></figcaption>}
   </figure>
   <div class="text">
-    <h3>{pageHref ? <a href={pageHref}>{t.label}</a> : t.label}{t.released && <span class="year num">{t.released.slice(0, 4)}年</span>}</h3>
+    <h3>{pageHref ? <a href={pageHref}>{t.label}</a> : t.label}</h3>
+    {t.released && <p class="year num">{t.released.slice(0, 4)}年</p>}
     <div class="body">
       {hasSlot ? <slot /> : t.synopsis && <p set:html={link(t.synopsis)} />}
       {!hasSlot && <Sources sources={t.sources} />}
-      {(pageHref || theoryHref) && <p class="more">{pageHref && <a href={pageHref}>物語の流れを見る →</a>}{theoryHref && <a href={theoryHref}>考察を見る →</a>}</p>}
     </div>
   </div>
+  {(pageHref || theoryHref) && <p class="more">{pageHref && <a href={pageHref} aria-label={`${t.label}の物語の流れ`}>物語の流れ</a>}{theoryHref && <a href={theoryHref} aria-label={`${t.label}の考察`}>考察</a>}</p>}
 </article>
 <style>
-  .work { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: var(--space-4) var(--space-6); align-items: start;
-          margin: 0 0 var(--space-4); padding: var(--space-4); background: var(--color-surface); border: 1px solid var(--color-rule); border-left: 4px solid var(--lane); border-radius: var(--radius); max-width: var(--measure); }
+  .work { display: flex; flex-direction: column; overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-rule); border-radius: var(--radius); }
   .cover { margin: 0; }
-  .cover img { display: block; width: 100%; height: auto; aspect-ratio: 460 / 215; object-fit: cover; border-radius: 4px; background: var(--color-bg); }
-  .placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); aspect-ratio: 460 / 215; border-radius: 4px;
-                 background: var(--color-bg); border: 1px dashed var(--color-rule); color: var(--lane); }
+  .cover img { display: block; width: 100%; height: auto; aspect-ratio: 460 / 215; object-fit: cover; background: var(--color-bg); view-transition-class: cover; }
+  .placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); aspect-ratio: 460 / 215;
+                 background: var(--color-bg); border-bottom: 1px dashed var(--color-rule); color: var(--lane); }
   .placeholder span { font-size: var(--text-small); color: var(--color-muted); }
-  .cover figcaption { margin-top: var(--space-1); font-size: 0.8125rem; color: var(--color-muted); }
-  h3 { margin: 0 0 var(--space-2); font-size: var(--text-h3); line-height: var(--leading-tight); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
-  h3 a { color: var(--color-ink); text-decoration: none; } h3 a:hover { color: var(--color-accent); text-decoration: underline; }
-  .more { margin-top: var(--space-2) !important; font-size: var(--text-small); display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
-  .year { font-size: var(--text-small); font-weight: 400; color: var(--color-muted); }
+  .cover figcaption { padding: var(--space-1) var(--space-4) 0; font-size: 0.8125rem; color: var(--color-muted); }
+  .cover figcaption a { color: inherit; } .cover figcaption a:hover { color: var(--color-accent); }
+  .text { flex: 1; padding: var(--space-3) var(--space-4) var(--space-4); }
+  h3 { margin: 0; font-size: var(--text-h3); line-height: var(--leading-tight); }
+  h3 a { color: var(--color-ink); text-decoration: none; } h3 a:hover { color: var(--color-accent); }
+  .year { margin: 0 0 var(--space-2); font-size: var(--text-small); color: var(--color-muted); }
+  .body { font-size: 0.9375rem; line-height: 1.7; }
   .body :global(p) { margin: 0 0 var(--space-2); line-break: strict; }
-  .body :global(p:last-child) { margin-bottom: 0; }
-  @media (max-width: 40rem) { .work { grid-template-columns: 1fr; } }
+  .more { margin: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-top: 1px solid var(--color-rule); font-size: var(--text-small); font-weight: 700; }
+  .more a { display: grid; place-items: center; min-height: 2.75rem; color: var(--color-ink); text-decoration: none; }
+  .more a + a { border-left: 1px solid var(--color-rule); }
+  .more a:hover { background: color-mix(in srgb, var(--lane) 14%, transparent); }
+  .more a:focus-visible { outline-offset: -3px; }
 </style>

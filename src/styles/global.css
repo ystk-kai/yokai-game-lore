@@ -2,10 +2,9 @@
 @import './tokens.css';
 
 *, *::before, *::after { box-sizing: border-box; }
-html { font-synthesis: none; -webkit-text-size-adjust: 100%; overflow-x: clip; scrollbar-color: var(--color-rule) var(--color-bg); }
+html { font-synthesis: none; -webkit-text-size-adjust: 100%; scrollbar-color: var(--color-rule) var(--color-bg); }
 body {
   margin: 0;
-  overflow-x: clip;
   background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-body);
@@ -43,3 +42,23 @@ code, pre { text-autospace: no-autospace; }
 /* 人物名の自動リンク（src/lib/autolink.ts）。本文の外部リンクと見分けるため、文字色はそのままで点線の下線にする */
 .char-link { color: inherit; text-decoration: underline dotted; text-decoration-color: var(--color-accent); text-underline-offset: 0.25em; }
 .char-link:hover { color: var(--color-accent); text-decoration-style: solid; }
+
+/* 固定ヘッダーと、流れ図の進み具合の帯に隠れない位置で止める */
+[id] { scroll-margin-top: calc(var(--header-h) + var(--space-6)); }
+
+/* 横にスクロールできる箱（俯瞰の地図・登場作品の表）。続きがある右端だけを薄くして、先があることを示す。印は Base.astro の script が付ける */
+[data-hscroll].has-more { mask-image: linear-gradient(90deg, var(--color-ink) calc(100% - 3.5rem), transparent); }
+
+/* ---- 動き（DESIGN.md「Motion」）。動きを減らす設定の人には、どれも出さない ---- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  a, button, summary { transition: color var(--dur-fast), background-color var(--dur-fast), border-color var(--dur-fast); }
+  /* ページの移動: 上下の帯とサイドメニューは動かさず、本文だけを入れ替える。対応しないブラウザではふつうに移動する */
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*) { animation-duration: var(--dur-move); animation-timing-function: var(--ease-out); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-fast); }
+  /* 作品の画像: カードの横長とページの正方形のあいだで、縦横比をゆがめずに切り抜きを変える */
+  ::view-transition-old(.cover), ::view-transition-new(.cover) { width: 100%; height: 100%; object-fit: cover; }
+  details[open]::details-content { animation: appear var(--dur-fast); }
+  @keyframes appear { from { opacity: 0; } }
+}

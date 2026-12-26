@@ -73,11 +73,11 @@ const thumbOf = (nid: string) => { const a = assetMap.get(chars.get(nid)?.image?
         </defs>
         {edges.map((e) => (
           <line x1={e.s.x} y1={e.s.y} x2={e.t.x} y2={e.t.y} class:list={['link', `kind-${e.kind}`, e.evidence === 'speculation' && 'is-spec']}
-                marker-end={e.directed ? `url(#arrow-${anchor}-${e.kind})` : undefined} />
+                data-a={e.from} data-b={e.to} marker-end={e.directed ? `url(#arrow-${anchor}-${e.kind})` : undefined} />
         ))}
       </svg>
       {edges.map((e) => (
-        <span class={`link-label kind-${e.kind}`} style={`left:${e.mid.x}px;top:${e.mid.y}px`}>
+        <span class={`link-label kind-${e.kind}`} data-a={e.from} data-b={e.to} style={`left:${e.mid.x}px;top:${e.mid.y}px`}>
           {e.evidence === 'speculation' ? `${e.label}？` : e.label}
         </span>
       ))}
@@ -86,7 +86,7 @@ const thumbOf = (nid: string) => { const a = assetMap.get(chars.get(nid)?.image?
         const g = n.group ? groupOf.get(n.group) : undefined;
         const Tag = hrefOf(n.id) ? 'a' : 'div';
         return (
-          <Tag href={hrefOf(n.id)} class:list={['person', g && `lane-${g.color}`, hrefOf(n.id) && 'is-link']} style={`left:${p.x}px;top:${p.y}px;width:${W}px;height:${H}px`}
+          <Tag href={hrefOf(n.id)} data-node={n.id} class:list={['person', g && `lane-${g.color}`, hrefOf(n.id) && 'is-link']} style={`left:${p.x}px;top:${p.y}px;width:${W}px;height:${H}px`}
                aria-label={hrefOf(n.id) ? `${n.label}の説明へ` : undefined}>
             <div class="p-body">
               {thumbOf(n.id) ? <img class="portrait-img" src={thumbOf(n.id)} alt={n.label} /> : n.icon ? <Icon icon={n.icon} game={game} size="2.5em" class="portrait" label={n.label} /> : <span class="portrait-empty" aria-hidden="true"></span>}
@@ -108,7 +108,32 @@ const thumbOf = (nid: string) => { const a = assetMap.get(chars.get(nid)?.image?
   </details>
 </figure>
 
+<script>
+  // 人物に触れると（キーボードで選んだときも）、その人物につながる関係と相手だけを残して、ほかを薄くする
+  document.querySelectorAll<HTMLElement>('.rel .canvas').forEach((c) => {
+    const parts = [...c.querySelectorAll<HTMLElement | SVGElement>('[data-a]')];
+    const people = [...c.querySelectorAll<HTMLElement>('[data-node]')];
+    const focus = (id?: string) => {
+      const near = new Set([id]);
+      for (const p of parts) {
+        const on = !id || p.dataset.a === id || p.dataset.b === id;
+        p.classList.toggle('is-dim', !on);
+        if (on) { near.add(p.dataset.a); near.add(p.dataset.b); }
+      }
+      people.forEach((p) => p.classList.toggle('is-dim', !!id && !near.has(p.dataset.node)));
+    };
+    for (const p of people) {
+      p.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') focus(p.dataset.node); });
+      p.addEventListener('pointerleave', () => focus());
+      p.addEventListener('focus', () => { if (p.matches(':focus-visible')) focus(p.dataset.node); });
+      p.addEventListener('blur', () => focus());
+    }
+  });
+</script>
+
 <style>
+  .is-dim { opacity: 0.18; }
+  @media (prefers-reduced-motion: no-preference) { .link, .link-label, .person { transition: opacity var(--dur-fast); } }
   .rel { margin: var(--space-8) 0; }
   figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-3); }
   .title { font-weight: 700; font-size: var(--text-h3); }
@@ -130,7 +155,7 @@ const thumbOf = (nid: string) => { const a = assetMap.get(chars.get(nid)?.image?
   .link-label { position: absolute; transform: translate(-50%, -50%); z-index: 2; background: var(--color-surface); color: var(--color-ink);
     border: 1px solid var(--k); border-radius: 4px; padding: 0 var(--space-1); font-size: 0.8125rem; line-height: 1.5; white-space: nowrap; }
   .person.is-link { text-decoration: none; color: var(--color-ink); cursor: pointer; }
-  .person.is-link:hover { border-color: var(--color-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 30%, transparent); }
+  .person.is-link:hover { border-color: var(--color-accent); }
   .person.is-link:hover .name { color: var(--color-accent); }
   .person { position: absolute; z-index: 3; background: var(--color-surface); border: 2px solid var(--lane, var(--color-ink)); border-radius: var(--radius); }
   .p-body { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: var(--space-1); text-align: center; }

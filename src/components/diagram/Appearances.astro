@@ -25,7 +25,7 @@ const hrefOf = (id: string) => (charPage ? `${url(`games/${charPage.id}`)}#ch-${
 ---
 <figure class="appear">
   <figcaption><span class="title">{title}</span>{caption && <span class="caption">{caption}</span>}</figcaption>
-  <div class="scroller" tabindex="0" aria-label={`${title}（横にスクロールできます）`}>
+  <div class="scroller" data-hscroll tabindex="0" aria-label={`${title}（横にスクロールできます）`}>
     <table>
       <thead>
         <tr>
@@ -99,6 +99,8 @@ const hrefOf = (id: string) => (charPage ? `${url(`games/${charPage.id}`)}#ch-${
   .none { display: inline-block; width: 8px; height: 2px; background: var(--color-rule); vertical-align: middle; }
   tbody tr:hover { background: color-mix(in srgb, var(--color-ink) 4%, transparent); }
   /* スマホ: 固定した人物の列が画面の半分以上を取り、作品の列が見えなくなる。顔の下に名前を折り返して列を細くし、区分（主人公など）は出さない */
+  /* 中くらいの幅では余白を詰めて、作品の列ができるだけ全部見えるようにする */
+  @media (min-width: 40.01rem) and (max-width: 100rem) { th:not(:first-child), td { padding-inline: var(--space-1); } }
   @media (max-width: 40rem) {
     th, td { padding: var(--space-2); }
     tbody th { white-space: normal; min-width: 6.5rem; max-width: 7.5rem; }

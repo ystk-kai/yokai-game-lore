@@ -1,12 +1,16 @@
 ---
 import '../styles/global.css';
+import Search from '../components/Search.astro';
+import Icon from '../components/Icon.astro';
+import { gamesSorted } from '../lib/content';
 import { url } from '../lib/url';
 import { iconSvg } from '../lib/icons';
 
-interface Props { title: string; description?: string }
-const { title, description = 'ゲームの物語と考察を、少ない文字と簡単な図で整理するサイト' } = Astro.props;
+interface Props { title: string; description?: string; /** いま開いているゲームの id。ヘッダーの切り替えに印を付ける */ game?: string }
+const { title, description = 'ゲームの物語と考察を、少ない文字と簡単な図で整理するサイト', game } = Astro.props;
 const site = 'Yokai Game Lore';
 const full = title === site ? site : `${title} | ${site}`;
+const games = await gamesSorted();
 ---
 <!doctype html>
 <html lang="ja">
@@ -23,37 +27,62 @@ const full = title === site ? site : `${title} | ${site}`;
   </head>
   <body>
     <a class="skip" href="#main">本文へ</a>
-    <header class="site">
-      <a class="brand" href={url()}><span class="mark" set:html={iconSvg('gi:scroll-unfurled', '1.4em')} />Yokai Game Lore</a>
-      <nav aria-label="サイト">
-        <a href={url('about')}>About</a>
+    <header class:list={['site', game && 'in-game']}>
+      <a class="brand" href={url()} aria-label="Yokai Game Lore のトップ"><span class="mark" set:html={iconSvg('gi:scroll-unfurled', '1.4em')} /><span class="brand-name">Yokai Game Lore</span></a>
+      {/* スマホ: ゲームのページでは、ここに「いまのページ名」のボタンが入り、押すとメニューが開く */}
+      <slot name="menu" />
+      <nav class="games" aria-label="ゲームの切り替え">
+        {games.map((g) => (
+          <a class:list={[`lane-${g.data.color}`, g.id === game && 'is-current']} href={url(`games/${g.id}`)} aria-current={g.id === game ? 'true' : undefined}>
+            <Icon icon={g.data.icon} size="1.25rem" />{g.data.title}
+          </a>
+        ))}
       </nav>
+      <Search />
     </header>
     <main id="main"><slot /></main>
     <footer class="site">
+      <a href={url('about')}><span class="fi" set:html={iconSvg('lucide:info')} />About</a>
       <a href={url('guide')}><span class="fi" set:html={iconSvg('lucide:book-open')} />図の読み方</a>
       <a href={url('credits')}><span class="fi" set:html={iconSvg('lucide:copyright')} />クレジット</a>
       <a href="https://github.com/ystk-kai/yokai-game-lore" rel="noopener"><span class="fi" set:html={iconSvg('lucide:github')} />GitHub</a>
     </footer>
+    <script>
+      // 横にスクロールできる箱に、右へ続きがあるあいだだけ印を付ける
+      const boxes = document.querySelectorAll<HTMLElement>('[data-hscroll]');
+      const mark = (b: HTMLElement) => b.classList.toggle('has-more', b.scrollLeft + b.clientWidth < b.scrollWidth - 8);
+      const seen = new ResizeObserver((es) => es.forEach((e) => mark(e.target as HTMLElement)));
+      boxes.forEach((b) => { seen.observe(b); b.addEventListener('scroll', () => mark(b), { passive: true }); });
+    </script>
   </body>
 </html>
 <style is:global>
-  /* 横のはみ出しを切る。hidden にすると sticky（サイドメニュー）が効かなくなるので clip にする */
-  html { overflow-x: clip; }
-  body { overflow-x: clip; }
+  /* ページ全体を横に揺らさない（hidden にすると、固定ヘッダーの sticky が効かなくなる） */
+  html, body { overflow-x: clip; }
 </style>
 <style>
-  .skip { position: absolute; left: -999px; } .skip:focus { left: var(--space-4); top: var(--space-2); z-index: 10; background: var(--color-surface); padding: var(--space-2); }
-  header.site { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6); padding: var(--space-3) var(--page-pad); border-bottom: 1px solid var(--color-rule); background: var(--color-surface); }
-  .brand { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 700; color: var(--color-ink); text-decoration: none; letter-spacing: 0.02em; }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: var(--space-4); top: var(--space-2); z-index: 40; background: var(--color-surface); padding: var(--space-2); }
+  header.site { position: sticky; top: 0; z-index: 30; height: var(--header-h); display: flex; align-items: center; gap: var(--space-6); padding: 0 var(--page-pad);
+    border-bottom: 1px solid var(--color-rule); background: var(--color-surface); view-transition-name: site-header; }
+  .brand { flex: none; display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 700; color: var(--color-ink); text-decoration: none; }
   .mark { color: var(--color-accent); line-height: 0; }
-  nav { display: flex; gap: var(--space-4); font-size: var(--text-small); }
-  nav a { color: var(--color-muted); text-decoration: none; } nav a:hover { color: var(--color-ink); }
+  .games { display: flex; align-self: stretch; gap: var(--space-1); font-size: var(--text-small); min-width: 0; }
+  .games a { position: relative; display: inline-flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-3); color: var(--color-muted); text-decoration: none; white-space: nowrap; }
+  .games a:hover { color: var(--color-ink); background: var(--color-bg); }
+  .games a.is-current { color: var(--color-ink); font-weight: 700; }
+  .games a.is-current::after { content: ""; position: absolute; inset: auto var(--space-3) -1px; height: 2px; background: var(--lane); }
+  .games a.is-current :global(.icon) { color: var(--lane); }
   main { padding: var(--space-8) var(--page-pad) calc(var(--footer-h) + var(--space-12)); max-width: var(--page-max); margin: 0 auto; }
   /* フッターは1行で画面の下に固定（作者の決定） */
   footer.site { position: fixed; inset: auto 0 0 0; z-index: 20; height: var(--footer-h); display: flex; align-items: center; gap: var(--space-6);
-    padding: 0 var(--page-pad); background: var(--color-surface); border-top: 1px solid var(--color-rule); font-size: var(--text-small); color: var(--color-muted); }
-  footer.site a { color: var(--color-muted); text-decoration: none; } footer.site a:hover { color: var(--color-ink); }
-  footer.site a { display: inline-flex; align-items: center; gap: var(--space-1); }
+    padding: 0 var(--page-pad); background: var(--color-surface); border-top: 1px solid var(--color-rule); font-size: var(--text-small); color: var(--color-muted); view-transition-name: site-footer; }
+  footer.site a { display: inline-flex; align-items: center; gap: var(--space-1); height: 100%; color: var(--color-muted); text-decoration: none; white-space: nowrap; }
+  footer.site a:hover { color: var(--color-ink); }
   .fi { line-height: 0; }
+  @media (max-width: 60rem) {
+    header.site { gap: var(--space-3); }
+    .games { display: none; }
+    .in-game .brand-name { display: none; }
+  }
+  @media (max-width: 30rem) { footer.site { gap: 0; justify-content: space-between; } }
 </style>

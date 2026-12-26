@@ -1,11 +1,13 @@
 ---
 // ゲームのページ共通の枠。左にサイドメニュー（物語・登場人物・考察）、右に本文。
-// スマホではサイドメニューを画面上部の横スクロールのタブにする
+// スマホではヘッダーの「いまのページ名」のボタンから、同じメニューを左の引き出しで開く（HTML の popover。JS が無くても開く）
+// いま開いているページの下には、ページの中の目次（見出しと考察のカード）を並べる
 import type { CollectionEntry } from 'astro:content';
 import Base from './Base.astro';
 import Icon from '../components/Icon.astro';
 import RightsNotice from '../components/RightsNotice.astro';
-import { groupBySection, slugOf } from '../lib/content';
+import { gamesSorted, groupBySection, slugOf } from '../lib/content';
+import type { TocItem } from '../lib/toc';
 import { url, file } from '../lib/url';
 import { getEntry } from 'astro:content';
 
@@ -13,10 +15,15 @@ interface Props {
   game: CollectionEntry<'games'>;
   pages: CollectionEntry<'pages'>[];
   current?: string;
+  /** ページの中の目次。2件以上あるときだけ出す */
+  toc?: TocItem[];
   title: string;
   description?: string;
 }
-const { game, pages, current, title, description } = Astro.props;
+const { game, pages, current, title, description, toc = [] } = Astro.props;
+const showToc = toc.length > 1;
+const currentTitle = pages.find((p) => slugOf(p.id) === current)?.data.title ?? 'トップ';
+const others = (await gamesSorted()).filter((g) => g.id !== game.id);
 // 作品1本のページ（frontmatter の work）は「作品」の欄にまとめ、物語・登場人物・考察の欄にはシリーズ全体のページだけを置く
 const groups = groupBySection(pages.filter((p) => !p.data.work));
 const hubHref = url(`games/${game.id}`);
@@ -34,23 +41,37 @@ const works = game.data.titles.map((t) => {
 const storyIdx = groups.findIndex((g) => g.id === 'story');
 const nav: ((typeof groups)[number] | 'works')[] = works.length ? [...groups.slice(0, storyIdx + 1), 'works', ...groups.slice(storyIdx + 1)] : [...groups];
 ---
-<Base title={title} description={description}>
+<Base title={title} description={description} game={game.id}>
+  <button slot="menu" type="button" class={`menu-btn lane-${game.data.color}`} popovertarget="side-nav" aria-label={`メニューを開く（いまのページ: ${currentTitle}）`}>
+    <Icon icon={game.data.icon} size="1.25rem" />
+    <span class="mb-text"><span class="mb-game">{game.data.title}</span><span class="mb-page">{currentTitle}</span></span>
+    <Icon icon="lucide:menu" size="1.25rem" class="mb-icon" />
+  </button>
   <div class={`game-shell lane-${game.data.color}`}>
-    <nav class="side" aria-label={`${game.data.title} のページ`}>
-      <a class:list={['side-game', !current && 'is-current']} href={hubHref} aria-current={!current ? 'page' : undefined}>
-        <Icon icon={game.data.icon} size="1.5rem" />
-        <span>{game.data.title}<small>{game.data.title_ja}</small></span>
-      </a>
+    <nav class="side" id="side-nav" popover aria-label={`${game.data.title} のページ`}>
+      <div class="side-top">
+        <a class:list={['side-game', !current && 'is-current']} href={hubHref} aria-current={!current ? 'page' : undefined}>
+          {!current && <span class="cursor" aria-hidden="true"></span>}
+          <Icon icon={game.data.icon} size="1.5rem" />
+          <span>{game.data.title}<small>{game.data.title_ja}</small></span>
+        </a>
+        <button type="button" class="side-close" popovertarget="side-nav" popovertargetaction="hide" aria-label="メニューを閉じる"><Icon icon="lucide:x" size="1.25rem" /></button>
+      </div>
       {/* 並び: 物語（シリーズ全体）→ 作品ごとの物語 → 登場人物 → 考察 */}
       {nav.map((item) => item === 'works' ? (
         <div class="side-group side-works">
           <div class="side-label"><Icon icon="lucide:library" size="1rem" />作品ごとの物語と考察</div>
           <ul>
             {works.map((w) => (
-              <li class:list={['w-row', (w.here || w.hereTheory) && 'is-open']}><a class:list={['w-main', w.here && 'is-current']} href={w.href} aria-current={w.here ? 'page' : undefined}>
-                {w.img ? <img class="side-thumb" src={file(`games/${game.id}/${w.img.file}`)} alt="" width="28" height="28" loading="lazy" /> : <span class="side-thumb no-img"><Icon icon={game.data.icon} size="1rem" /></span>}
-                <span class="w-label">{w.label}</span>
-              </a>{w.theoryHref && <a class:list={['w-chip', w.hereTheory && 'is-current']} href={w.theoryHref} aria-current={w.hereTheory ? 'page' : undefined} aria-label={`${w.label}の考察`}>考察</a>}</li>
+              <li class="w-row">
+                <a class:list={['w-main', w.here && 'is-current']} href={w.href} aria-current={w.here ? 'page' : undefined}>
+                  {w.here && <span class="cursor" aria-hidden="true"></span>}
+                  {w.img ? <img class="side-thumb" src={file(`games/${game.id}/${w.img.file}`)} alt="" width="28" height="28" loading="lazy" /> : <span class="side-thumb no-img"><Icon icon={game.data.icon} size="1rem" /></span>}
+                  <span class="w-label">{w.label}</span>
+                </a>
+                {w.theoryHref && <a class:list={['w-theory', w.hereTheory && 'is-current']} href={w.theoryHref} aria-current={w.hereTheory ? 'page' : undefined} aria-label={`${w.label}の考察`}>{w.hereTheory && <span class="cursor" aria-hidden="true"></span>}考察</a>}
+                {showToc && (w.here || w.hereTheory) && <ol class="toc" aria-label="このページの内容">{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ol>}
+              </li>
             ))}
           </ul>
         </div>
@@ -60,11 +81,18 @@ const nav: ((typeof groups)[number] | 'works')[] = works.length ? [...groups.sli
           <ul>
             {item.pages.map((p) => {
               const here = slugOf(p.id) === current;
-              return <li><a class:list={[here && 'is-current']} href={url(`games/${game.id}/${slugOf(p.id)}`)} aria-current={here ? 'page' : undefined}>{p.data.title}</a></li>;
+              return <li>
+                <a class:list={['s-main', here && 'is-current']} href={url(`games/${game.id}/${slugOf(p.id)}`)} aria-current={here ? 'page' : undefined}>{here && <span class="cursor" aria-hidden="true"></span>}{p.data.title}</a>
+                {showToc && here && <ol class="toc" aria-label="このページの内容">{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ol>}
+              </li>;
             })}
           </ul>
         </div>
       ))}
+      <div class="side-group side-others">
+        <div class="side-label">ほかのゲーム</div>
+        <ul>{others.map((g) => <li><a class={`s-main lane-${g.data.color}`} href={url(`games/${g.id}`)}><Icon icon={g.data.icon} size="1.25rem" />{g.data.title}</a></li>)}</ul>
+      </div>
     </nav>
     <div class="main-col">
       <slot />
@@ -72,42 +100,98 @@ const nav: ((typeof groups)[number] | 'works')[] = works.length ? [...groups.sli
     </div>
   </div>
 </Base>
+
+<script>
+  const side = document.querySelector<HTMLElement>('#side-nav');
+  if (side) {
+    // 同じページの中の場所へ移るときは画面が切り替わらないので、引き出しを閉じる
+    side.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a') && side.matches(':popover-open')) side.hidePopover(); });
+    // 目次の現在地: 画面の上から3割の線を越えた最後の見出しに印を付ける
+    const links = [...side.querySelectorAll<HTMLAnchorElement>('.toc a')];
+    const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+    let queued = false;
+    const mark = () => {
+      queued = false;
+      let on = -1;
+      targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < innerHeight * 0.3) on = i; });
+      if (on >= 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 4) on = links.length - 1;
+      links.forEach((a, i) => { if (i === on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+    };
+    if (links.length) {
+      addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+      mark();
+    }
+    // メニューが長いゲームでは、いまのページの項目が見える位置まで、メニューの中だけを送る
+    const cur = side.querySelector<HTMLElement>('.is-current');
+    const reveal = () => { if (cur) side.scrollTop = Math.max(0, cur.offsetTop - side.clientHeight / 2); };
+    reveal();
+    side.addEventListener('toggle', reveal);
+  }
+</script>
+
 <style>
-  .game-shell { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: var(--space-12); align-items: start; }
-  .side { position: sticky; top: var(--space-6); max-height: calc(100vh - var(--footer-h) - var(--space-12)); overflow-y: auto;
-          display: flex; flex-direction: column; gap: var(--space-6); padding-right: var(--space-2); }
-  .side-game { display: flex; align-items: center; gap: var(--space-3); color: var(--color-ink); text-decoration: none; font-weight: 700; line-height: 1.3;
-               padding: var(--space-2) var(--space-3); border-radius: var(--radius); }
-  .side-game :global(.icon) { color: var(--lane); }
+  .game-shell { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: var(--space-12); align-items: start; }
+  .side { color: var(--color-ink); display: flex; flex-direction: column; gap: var(--space-6); scrollbar-width: thin; overscroll-behavior: contain; }
+  .side ul, .side ol { list-style: none; margin: 0; padding: 0; }
+  .side ul { display: flex; flex-direction: column; gap: 2px; }
+  .side a { position: relative; border-radius: var(--radius); color: var(--color-ink); text-decoration: none; line-height: 1.45; }
+  .side a:not(.is-current):hover { background: var(--color-surface); }
+  .side a.is-current { font-weight: 700; }
+  /* 現在地の印。ページを移ると、前の項目から次の項目へ滑って移る（view transition） */
+  .cursor { position: absolute; inset: 0; border: 1px solid var(--lane); border-radius: inherit; background: color-mix(in srgb, var(--lane) 12%, transparent); view-transition-name: side-cursor; pointer-events: none; }
+  .side-top { display: flex; align-items: center; gap: var(--space-2); }
+  .side-game { flex: 1; display: flex; align-items: center; gap: var(--space-3); font-weight: 700; padding: var(--space-2) var(--space-3); }
+  .side-game :global(.icon), .side-others :global(.icon) { color: var(--lane); }
   .side-game small { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--color-muted); }
   .side-label { display: flex; align-items: center; gap: var(--space-2); font-size: 0.8125rem; font-weight: 700; color: var(--color-muted); padding: 0 var(--space-3) var(--space-2); }
-  .side ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
-  .side li a { display: block; padding: var(--space-2) var(--space-3); border-radius: var(--radius); color: var(--color-ink); text-decoration: none; font-size: var(--text-small); line-height: 1.5; }
-  .side a:hover { background: var(--color-surface); }
-  .side a.is-current { background: var(--color-surface); font-weight: 700; box-shadow: inset 0 0 0 1px var(--color-rule); }
+  .s-main { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); font-size: var(--text-small); }
+  .w-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0 2px; }
+  .w-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3); min-height: 2.5rem; font-size: var(--text-small); }
+  .w-theory { flex: none; display: grid; place-items: center; padding: 0 var(--space-3); font-size: 0.8125rem; }
+  .side .w-theory:not(.is-current) { color: var(--color-muted); }
+  .side .w-theory:hover { color: var(--color-ink); }
+  .side-thumb { flex: none; width: 28px; height: 28px; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+  .no-img { display: inline-flex; align-items: center; justify-content: center; background: var(--color-surface); color: var(--lane); }
+  /* ページの中の目次 */
+  .toc { flex: 0 0 100%; margin: var(--space-1) 0 var(--space-2) !important; padding: 0 0 0 var(--space-6) !important; }
+  .toc a { display: block; padding: var(--space-1) var(--space-2); font-size: 0.8125rem; color: var(--color-muted); }
+  .toc a:hover, .toc a[aria-current] { color: var(--color-ink); }
+  .toc a[aria-current] { font-weight: 700; }
+  .toc a[aria-current]::before { content: ""; position: absolute; left: -10px; top: calc(var(--space-1) + 0.725em - 3px); width: 6px; height: 6px; border-radius: 2px; background: var(--lane); }
+  .menu-btn { display: none; }
 
-  .side-thumb { flex: none; width: 28px; height: 28px; aspect-ratio: 1; object-fit: cover; border-radius: 4px; border: 1px solid var(--color-rule); }
-  .side-works li.w-row { display: flex; align-items: center; gap: var(--space-1); }
-  .side-works li a.w-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-2); }
-  .side-works .w-chip { flex: none; padding: 2px var(--space-2) !important; font-size: 0.75rem !important; line-height: 1.4; border: 1px solid var(--color-rule); border-radius: 999px; color: var(--color-muted) !important; }
-  .side-works .w-chip:hover, .side-works .w-chip.is-current { color: var(--color-ink) !important; border-color: var(--lane); }
-  .side-works .no-img { display: inline-flex; align-items: center; justify-content: center; background: var(--color-surface); color: var(--lane); }
-  .side-works .w-label { line-height: 1.4; }
-
-  /* スマホ・狭い画面: サイドメニューを上部の横スクロールのタブにする */
+  @media (min-width: 60.01rem) {
+    /* 広い画面: popover の既定の見た目を消して、いつも左に出しておく */
+    .side { position: sticky; inset: auto; top: calc(var(--header-h) + var(--space-6)); margin: 0; width: auto; height: auto; max-height: calc(100dvh - var(--header-h) - var(--footer-h) - var(--space-12)); overflow-y: auto; padding: 0 var(--space-2) 0 0; border: 0; background: none; }
+    .side-close, .side-others { display: none; }
+  }
   @media (max-width: 60rem) {
-    :global(main) { padding-top: 0; }
-    .game-shell { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
-    .side { position: sticky; top: 0; z-index: 15; max-height: none; flex-direction: row; align-items: stretch; gap: var(--space-1);
-            overflow-x: auto; overflow-y: hidden; margin: 0 calc(var(--page-pad) * -1); padding: var(--space-2) var(--page-pad);
-            background: var(--color-bg); border-bottom: 1px solid var(--color-rule); scrollbar-width: none; }
-    .side::-webkit-scrollbar { display: none; }
-    .side-game small { display: none; }
-    .side-label { flex: none; align-self: center; padding: 0 var(--space-1) 0 var(--space-3); margin-left: var(--space-2); border-left: 1px solid var(--color-rule); letter-spacing: 0; }
-    .side-label :global(.icon) { display: none; }
-    .side-group, .side ul { display: contents; }
-    .side-game, .side li a { flex: none; white-space: nowrap; padding: var(--space-2) var(--space-3); border-radius: var(--radius); }
-    .side li { display: contents; }
-    .side-thumb { width: 20px; height: 20px; }
+    .game-shell { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .menu-btn { flex: 1; min-width: 0; height: 2.5rem; display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-3); text-align: left; color: var(--color-ink);
+      background: var(--color-bg); border: 1px solid var(--color-rule); border-radius: var(--radius); cursor: pointer; }
+    .menu-btn > :global(.icon:first-child) { color: var(--lane); }
+    .menu-btn > :global(.mb-icon) { margin-left: auto; color: var(--color-muted); }
+    .mb-text { min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+    .mb-game { white-space: nowrap; font-size: 0.8125rem; color: var(--color-muted); }
+    .mb-page { font-size: 0.8125rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .side:not(:popover-open) { display: none; }
+    .side { position: fixed; inset: 0 auto 0 0; margin: 0; width: min(20rem, 86vw); height: 100dvh; max-height: none; overflow-y: auto; padding: var(--space-3) var(--space-3) var(--space-12);
+      border: 0; border-right: 1px solid var(--color-rule); background: var(--color-bg); }
+    .side::backdrop { background: color-mix(in srgb, var(--color-bg) 70%, transparent); }
+    /* 閉じるボタンは、メニューを送っても上に残す */
+    .side-top { position: sticky; top: calc(-1 * var(--space-3)); z-index: 1; margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) 0; padding: var(--space-3); background: var(--color-bg); border-bottom: 1px solid var(--color-rule); }
+    .side-close { flex: none; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; color: var(--color-ink); background: none; border: 1px solid var(--color-rule); border-radius: var(--radius); cursor: pointer; }
+    /* 指で押すので、1項目の高さを 44px 以上にする */
+    .s-main, .w-main, .w-theory { min-height: 2.75rem; }
+    .toc a { padding-block: var(--space-2); }
+    .toc a[aria-current]::before { top: calc(var(--space-2) + 0.725em - 3px); }
+  }
+  @media (max-width: 60rem) and (prefers-reduced-motion: no-preference) {
+    .side { transform: translateX(-100%); transition: transform var(--dur-move) var(--ease-out), display var(--dur-move) allow-discrete, overlay var(--dur-move) allow-discrete; }
+    .side:popover-open { transform: none; }
+    @starting-style { .side:popover-open { transform: translateX(-100%); } }
+    .side::backdrop { opacity: 0; transition: opacity var(--dur-move), display var(--dur-move) allow-discrete, overlay var(--dur-move) allow-discrete; }
+    .side:popover-open::backdrop { opacity: 1; }
+    @starting-style { .side:popover-open::backdrop { opacity: 0; } }
   }
 </style>

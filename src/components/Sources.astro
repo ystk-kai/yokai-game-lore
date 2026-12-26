@@ -1,15 +1,23 @@
 ---
+// 出典。本文より目立たないよう、灰色のリンクを1行に続けて並べる
 interface Props { sources: { label: string; url?: string; where?: string }[] }
 const { sources } = Astro.props;
 ---
 {sources.length > 0 && (
-  <ul class="sources">
-    {sources.map((s) => (
-      <li>{s.url ? <a href={s.url} rel="noopener">{s.label}</a> : s.label}{s.where && <span class="where">（{s.where}）</span>}</li>
-    ))}
-  </ul>
+  <div class="sources">
+    <span class="k">出典</span>
+    <ul>
+      {sources.map((s) => (
+        <li>{s.url ? <a href={s.url} rel="noopener">{s.label}</a> : s.label}{s.where && <span class="where">（{s.where}）</span>}</li>
+      ))}
+    </ul>
+  </div>
 )}
 <style>
-  .sources { list-style: none; padding: 0; margin: var(--space-1) 0 0; font-size: var(--text-small); color: var(--color-muted); }
-  .sources li::before { content: "出典: "; }
+  .sources { display: flex; gap: var(--space-2); margin: var(--space-1) 0 0; font-size: 0.8125rem; line-height: 1.7; color: var(--color-muted); }
+  .k { flex: none; }
+  ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-4); min-width: 0; }
+  .sources ul > li { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  a { color: inherit; text-decoration-color: color-mix(in srgb, var(--color-muted) 50%, transparent); }
+  a:hover { color: var(--color-accent); text-decoration-color: currentColor; }
 </style>

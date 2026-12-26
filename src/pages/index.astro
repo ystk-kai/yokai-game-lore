@@ -12,24 +12,28 @@ const games = await gamesSorted();
     {games.map((g) => (
       <li class={`lane-${g.data.color}`}>
         <a href={url(`games/${g.id}`)}>
-          <Icon icon={g.data.icon} size="2rem" />
-          <span class="text">
-            <span class="name">{g.data.title}{g.data.title_ja && <span class="ja">{g.data.title_ja}</span>}</span>
-            <span class="tagline">{g.data.tagline}</span>
-          </span>
+          <span class="g-icon" style={`view-transition-name: game-${g.id}`}><Icon icon={g.data.icon} size="4.5rem" /></span>
+          <span class="name">{g.data.title}</span>
+          {g.data.title_ja && <span class="ja">{g.data.title_ja}</span>}
+          <span class="tagline">{g.data.tagline}</span>
         </a>
       </li>
     ))}
   </ul>
 </Base>
 <style>
-  .games { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); column-gap: var(--space-8); }
+  /* 攻略本の目次のように、1行に1ゲームを大きく並べる */
+  .games { list-style: none; padding: 0; margin: 0; max-width: 64rem; }
   .games li { border-bottom: 1px solid var(--color-rule); }
-  .games a { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-2); color: var(--color-ink); text-decoration: none; }
-  .games a:hover .name { color: var(--color-accent); }
-  .games :global(.icon) { color: var(--lane); }
-  .name { font-size: var(--text-h3); font-weight: 700; }
-  .text { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
-  .ja { margin-left: var(--space-3); font-size: var(--text-small); font-weight: 400; color: var(--color-muted); }
-  .tagline { font-size: var(--text-small); color: var(--color-muted); line-height: 1.6; line-break: strict; }
+  .games a { display: grid; grid-template-columns: 6rem minmax(0, 1fr) minmax(0, 22rem); grid-template-rows: auto auto; align-items: center; column-gap: var(--space-6); padding: var(--space-6) var(--space-4); color: var(--color-ink); text-decoration: none; }
+  .games a:hover { background: color-mix(in srgb, var(--lane) 10%, transparent); }
+  .g-icon { grid-row: 1 / 3; justify-self: center; color: var(--lane); line-height: 0; }
+  .name { align-self: end; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); font-weight: 700; line-height: 1.3; }
+  .ja { align-self: start; font-size: var(--text-small); color: var(--color-muted); }
+  .tagline { grid-column: 3; grid-row: 1 / 3; line-height: 1.7; line-break: strict; word-break: auto-phrase; }
+  @media (max-width: 48rem) {
+    .games a { grid-template-columns: 4rem minmax(0, 1fr); grid-template-rows: none; column-gap: var(--space-4); padding: var(--space-4) 0; }
+    .g-icon { grid-row: 1 / 4; } .g-icon :global(.icon svg) { height: 3.5rem; }
+    .tagline { grid-column: 2; grid-row: auto; margin-top: var(--space-1); font-size: var(--text-small); }
+  }
 </style>

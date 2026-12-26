@@ -2,10 +2,11 @@
 // 考察1件。主張・根拠の強さ・支える材料・反する材料を分けて書く
 import type { Evidence as Ev } from '../schema';
 import Evidence from './Evidence.astro';
+import { theoryId } from '../lib/toc';
 interface Props { title: string; level: Ev; who?: string }
 const { title, level, who } = Astro.props;
 ---
-<section class:list={['theory', `ev-${level}`]}>
+<section class:list={['theory', `ev-${level}`]} id={theoryId(title)}>
   <header><h3>{title}</h3><Evidence level={level} />{who && <span class="who">{who}</span>}</header>
   <div class="body"><slot /></div>
 </section>

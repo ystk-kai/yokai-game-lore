@@ -8,6 +8,7 @@ import Icon from '../Icon.astro';
 import Evidence from '../Evidence.astro';
 import Sources from '../Sources.astro';
 import { makeLinker } from '../../lib/autolink';
+import { iconSvg } from '../../lib/icons';
 
 interface Props { data: z.infer<typeof flowDiagram>; game: string; id: string; bare?: boolean }
 const { data, game, id, bare = false } = Astro.props;
@@ -106,7 +107,7 @@ const kindTag = (n: (typeof data.nodes)[number]) => (kindLabel[n.kind] && kindLa
     </div>
   </ZoomPane>}
   {!isGrid && (
-    <nav class:list={['overview', isStrip && data.edges.some((e) => e.label) && 'has-edge-labels']} aria-label={`${data.title}の全体`}>
+    <nav data-hscroll class:list={['overview', isStrip && data.edges.some((e) => e.label) && 'has-edge-labels']} aria-label={`${data.title}の全体`}>
       <ol style={`--count:${data.nodes.length}`}>
         {data.nodes.map((n, i) => {
           const lane = laneOf.get(n.lane)!;
@@ -127,6 +128,19 @@ const kindTag = (n: (typeof data.nodes)[number]) => (kindLabel[n.kind] && kindLa
         })}
       </ol>
     </nav>
+  )}
+  {/* 読み進めた位置の帯。俯瞰の地図が画面の外に出たら、ヘッダーの下に出す（JS で表示。場面が少ない図には付けない） */}
+  {!isGrid && !isStrip && data.nodes.length >= 5 && (
+    <div class="prog" data-flow-progress hidden>
+      <nav class="prog-in" aria-label={`${data.title}の中の移動`}>
+        <div class="prog-now"><span class="num"><span data-now>1</span> / {data.nodes.length}</span><strong data-name>{data.nodes[0].label}</strong></div>
+        <div class="prog-btns">
+          <a data-step="-1" href="#" aria-label="前の場面へ" set:html={iconSvg('lucide:chevron-up', '1.25rem')} />
+          <a data-step="1" href="#" aria-label="次の場面へ" set:html={iconSvg('lucide:chevron-down', '1.25rem')} />
+        </div>
+        <ol>{data.nodes.map((n) => <li class={`lane-${laneOf.get(n.lane)!.color}`}><a href={`#${anchor}-${n.id}`} data-label={n.label} aria-label={`${number.get(n.id)}: ${n.label}`} title={n.label}></a></li>)}</ol>
+      </nav>
+    </div>
   )}
   {isStrip && (
     <ol class="notes">
@@ -194,7 +208,67 @@ const kindTag = (n: (typeof data.nodes)[number]) => (kindLabel[n.kind] && kindLa
   </details>}
 </figure>
 
+<script>
+  document.querySelectorAll<HTMLElement>('[data-flow-progress]').forEach((bar) => {
+    const flow = bar.closest('.flow')!;
+    const map = flow.querySelector('.overview')!;
+    const links = [...bar.querySelectorAll<HTMLAnchorElement>('ol a')];
+    const scenes = links.map((a) => document.getElementById(a.hash.slice(1))!);
+    const mapLinks = [...map.querySelectorAll('a')];
+    const now = bar.querySelector('[data-now]')!, name = bar.querySelector('[data-name]')!;
+    const steps = [...bar.querySelectorAll<HTMLAnchorElement>('[data-step]')];
+    let cur = -1, queued = false;
+    bar.hidden = false;
+    const update = () => {
+      queued = false;
+      bar.classList.toggle('is-off', map.getBoundingClientRect().bottom >= 56 || flow.getBoundingClientRect().bottom <= 200);
+      // 帯のすぐ下の線を越えた最後の場面を「いま読んでいる場面」とする。移動で止まる位置（scroll-margin）より少しだけ下に線を引き、
+      // 背の低いカードが続いても「次の場面へ」が1つずつ進むようにする
+      const line = parseFloat(getComputedStyle(scenes[0]).scrollMarginTop) + 24;
+      let i = 0;
+      scenes.forEach((s, n) => { if (s.getBoundingClientRect().top < line) i = n; });
+      if (i === cur) return;
+      cur = i;
+      links.forEach((a, n) => { a.classList.toggle('is-read', n <= i); if (n === i) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
+      mapLinks.forEach((a, n) => a.classList.toggle('is-here', n === i));
+      now.textContent = String(i + 1); name.textContent = links[i].dataset.label!;
+      for (const s of steps) {
+        const to = links[i + Number(s.dataset.step)];
+        if (to) { s.href = to.hash; s.removeAttribute('aria-disabled'); } else { s.removeAttribute('href'); s.setAttribute('aria-disabled', 'true'); }
+      }
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  });
+</script>
+
 <style>
+  /* 読み進めた位置の帯。高さ 0 の要素を固定し、中身を重ねるので、出し入れで本文がずれない */
+  .prog { position: sticky; top: calc(var(--header-h) + var(--space-2)); z-index: 10; height: 0; }
+  .prog[hidden] { display: none; }
+  .prog-in { position: absolute; inset: 0 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--space-3); padding: var(--space-1) var(--space-1) 0 var(--space-4);
+    background: var(--color-surface); border: 1px solid var(--color-muted); border-radius: var(--radius); }
+  .prog.is-off .prog-in { visibility: hidden; opacity: 0; transform: translateY(-8px); }
+  .prog-now { display: flex; align-items: baseline; gap: var(--space-3); min-width: 0; font-size: var(--text-small); }
+  .prog-now .num { flex: none; color: var(--color-muted); }
+  .prog-now strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .prog-btns { display: flex; }
+  .prog-btns a { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; color: var(--color-ink); border-radius: var(--radius); }
+  .prog-btns a:hover { background: var(--color-bg); }
+  .prog-btns a[aria-disabled] { color: var(--color-rule); background: none; }
+  .prog ol { grid-column: 1 / -1; list-style: none; margin: 0 var(--space-3) 0 0; padding: 0; display: flex; gap: 4px; }
+  .prog li { flex: 1; }
+  .prog li a { display: grid; align-items: center; height: 1.5rem; }
+  .prog li a::before { content: ""; height: 4px; border-radius: 2px; background: var(--color-rule); }
+  .prog li a.is-read::before { background: var(--lane); }
+  .prog li a:hover::before, .prog li a[aria-current]::before { height: 10px; border-radius: 3px; background: var(--lane); }
+  .overview a.is-here .ov-dot { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+  .flow-list .scene { scroll-margin-top: calc(var(--header-h) + 6.5rem); }
+  @media (prefers-reduced-motion: no-preference) {
+    .prog-in { transition: opacity var(--dur-fast), transform var(--dur-fast) var(--ease-out), visibility var(--dur-fast) allow-discrete; }
+    .prog li a::before { transition: background-color var(--dur-fast); }
+  }
+
   .flow { margin: var(--space-8) 0; }
   figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-3); }
   .title { font-weight: 700; font-size: var(--text-h3); }
@@ -270,6 +344,7 @@ const kindTag = (n: (typeof data.nodes)[number]) => (kindLabel[n.kind] && kindLa
   /* 俯瞰の地図: 全場面を1行に並べる。番号の丸を細い線でつなぎ、下の色の棒で舞台を示す */
   .overview { overflow-x: auto; margin: 0 0 var(--space-6); padding: var(--space-4) var(--space-2) var(--space-3); background: var(--color-surface); border: 1px solid var(--color-rule); border-radius: var(--radius); }
   .overview ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--count), minmax(4.25rem, 1fr)); position: relative; }
+  @media (min-width: 60.01rem) { .overview ol { grid-template-columns: repeat(var(--count), minmax(3.75rem, 1fr)); } }
   .overview li { position: relative; }
   .overview li + li::before { content: ""; position: absolute; left: -50%; right: 50%; top: 13px; height: 2px; background: var(--color-muted); }
   /* 前の場面とつながっていない（作品が変わるなど）ときは線を引かない */
@@ -282,7 +357,7 @@ const kindTag = (n: (typeof data.nodes)[number]) => (kindLabel[n.kind] && kindLa
   .overview li.in-spec .ov-edge { border-style: dashed; }
   .overview .is-spec .ov-dot { border-style: dashed; }
   .overview a { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--space-1); padding: 0 var(--space-1); text-align: center; color: var(--color-ink); text-decoration: none; height: 100%; }
-  .overview a:hover .ov-label { color: var(--color-accent); text-decoration: underline; text-underline-offset: 0.2em; }
+  .overview a:hover .ov-label { color: var(--color-accent); }
   .ov-dot { position: relative; z-index: 1; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--color-surface); border: 3px solid var(--lane); font-size: 0.8125rem; font-weight: 700; }
   .kind-start .ov-dot, .kind-ending .ov-dot { background: var(--lane); color: var(--color-accent-ink); }
   .kind-boss .ov-dot { box-shadow: 0 0 0 3px var(--color-surface), 0 0 0 5px var(--lane); }
