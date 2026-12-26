@@ -273,3 +273,25 @@ assets:
     source_name: THQ Nordic 公式サイト
     source_url: "https://reanimal.thqnordic.com"
     credit: "© TARSIER STUDIOS AB / THQ Nordic GmbH。公式サイトのキービジュアルを切り出して縮小"
+  - id: title-dlc2
+    file: titles/dlc2.jpg
+    alt: "REANIMAL: Red Flags のストア画像"
+    kind: official-art
+    self_captured: false
+    source_name: Steam（REANIMAL Red Flags）
+    source_url: "https://store.steampowered.com/app/4733910/"
+    credit: "© TARSIER STUDIOS AB / THQ Nordic GmbH。Steam のストアページのヘッダー画像を切り出し"
+  - id: sludge-face-thumb
+    file: characters/sludge-face-thumb.jpg
+    alt: 自動販売機に頭を突っ込むスラッジフェイス
+    kind: screenshot
+    source_name: Steam（REANIMAL Red Flags）
+    source_url: "https://store.steampowered.com/app/4733910/"
+    credit: "© TARSIER STUDIOS AB / THQ Nordic GmbH。Steam のストアページのゲーム画面を切り出し"
+  - id: sludge-face-look
+    file: characters/sludge-face-look.jpg
+    alt: 自動販売機の前に立つスラッジフェイスと、それを見る囚人と兵士
+    kind: screenshot
+    source_name: Steam（REANIMAL Red Flags）
+    source_url: "https://store.steampowered.com/app/4733910/"
+    credit: "© TARSIER STUDIOS AB / THQ Nordic GmbH。Steam のストアページのゲーム画面を切り出して縮小"

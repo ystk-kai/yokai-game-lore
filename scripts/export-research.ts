@@ -29,7 +29,7 @@ function urlsFromMap(md: string): Map<string, string> {
   for (const line of sec.split('\n')) {
     const url = line.match(/https?:\/\/[^\s|)>]+/)?.[0];
     if (!url) continue;
-    for (const f of line.match(/[\w.-]+\.(?:md|txt|wiki|pdf)/g) ?? []) m.set(f, url);
+    for (const f of line.match(/[\w.-]+\.(?:md|txt|wikitext|wiki|pdf)/g) ?? []) m.set(f, url);
   }
   return m;
 }
@@ -60,11 +60,11 @@ for (const topic of topics) {
   const question = map.match(/^問い: (.*)$/m)?.[1] ?? '';
   const title = map.match(/^題: (.*)$/m)?.[1] ?? map.match(/^# map: (.*)$/m)?.[1] ?? topic;
 
-  const files = existsSync(join(dir, 'sources')) ? readdirSync(join(dir, 'sources')).filter((f) => /\.(md|txt|wiki|pdf)$/.test(f)).sort() : [];
+  const files = existsSync(join(dir, 'sources')) ? readdirSync(join(dir, 'sources')).filter((f) => /\.(md|txt|wikitext|wiki|pdf)$/.test(f)).sort() : [];
   const rows = files.map((f) => {
     const k = known.get(f);
     const url = k?.url ?? mapUrls.get(f) ?? manualUrls.get(f);
-    return `| ${esc(f.replace(/\.(md|txt|wiki|pdf)$/, ''))} | ${url ? `<${url}>` : '（記録なし）'} | ${k?.at?.slice(0, 10) ?? ''} |`;
+    return `| ${esc(f.replace(/\.(md|txt|wikitext|wiki|pdf)$/, ''))} | ${url ? `<${url}>` : '（記録なし）'} | ${k?.at?.slice(0, 10) ?? ''} |`;
   });
   const fails = readJsonl(join(dir, 'fetch-log.jsonl')).filter((f) => f.status !== 'OK');
   const failRows = [...new Map(fails.map((f) => [f.url, f])).values()].map((f) => `- <${f.url}> — ${esc(String(f.reason ?? f.error ?? f.status)).slice(0, 120)}`);

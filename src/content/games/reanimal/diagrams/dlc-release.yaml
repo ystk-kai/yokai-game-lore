@@ -1,8 +1,8 @@
-# 本編と DLC の配信。横軸は実際の時間。予定は Switch 2 版の延期告知の日付（他の機種の予定日は発表されていない）
+# 本編と DLC の配信。横軸は実際の時間。第3章の日付は任天堂の英国ストアの表示。Steam は「2027年初め」とだけ書いている
 type: schedule
 title: 本編と DLC の配信
 caption: DLC は「The Expanded World」として全3章。日付は報道ごとに1日ずれることがある（時差）
-now: "2026-11-01"
+now: "2026-12-27"
 lanes:
   - { id: main, label: 本編, color: l2, icon: site:reanimal-girl }
   - { id: dlc, label: "DLC：The Expanded World", color: l5, icon: gi:photo-camera }
@@ -39,19 +39,22 @@ events:
       - { label: "AUTOMATON", url: "https://automaton-media.com/articles/newsjp/20260810-459465/" }
   - id: ch2
     lane: dlc
-    date: "2026-12-31"
-    date_label: 2026-12-31（Switch 2 版の予定）
-    label: 第2章
-    planned: true
-    detail: 題名は未発表。Switch 2 版の延期告知で示された日付。他の機種の配信日は発表されていない
+    date: "2026-12-15"
+    date_label: 2026-12-15（日本 12-16）
+    label: 第2章 Red Flags
+    detail: 第1章の続きで、舞台はオフィスビル。Switch 2 版の延期告知では 2026-12-31 とされていたが、それより早く全機種で配信された
     sources:
+      - { label: THQ Nordic ニュース, url: "https://thqnordic.com/news/nowhere-is-safe-reanimal-s-second-dlc-red-flags-is-out-now" }
+      - { label: ファミ通, url: "https://www.famitsu.com/article/202612/97601" }
       - { label: "AUTOMATON（Switch 2 版 DLC の延期）", url: "https://automaton-media.com/articles/newsjp/20260602-446585/" }
   - id: ch3
     lane: dlc
-    date: "2027-03-31"
-    date_label: 2027-03-31（Switch 2 版の予定）
-    label: 第3章
+    date: "2027-02-09"
+    date_label: 2027-02-09（英国の任天堂ストア）
+    label: 第3章（最終章）
     planned: true
-    detail: 題名は未発表。Switch 2 版の延期告知で示された日付
+    detail: 題名は未発表。Steam のシーズンパスには「2027年初め」とだけあり、Switch 2 版の延期告知では 2027-03-31 とされていた
     sources:
+      - { label: "Nintendo UK「The Expanded World: Chapter 3」", url: "https://www.nintendo.com/en-gb/DLC/REANIMAL-The-Expanded-World-Chapter-3-2994262.html" }
+      - { label: "Steam「REANIMAL Season Pass」", url: "https://store.steampowered.com/app/4112550/" }
       - { label: "AUTOMATON（Switch 2 版 DLC の延期）", url: "https://automaton-media.com/articles/newsjp/20260602-446585/" }

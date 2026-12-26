@@ -3,14 +3,15 @@ type: flow
 layout: grid
 compact: true
 title: 第1章「The Prisoner」は本編のいつか
-caption: 上の段が本編、下の段が DLC。破線の矢印が、レビューごとの読み（2通り）
+caption: 上の段が本編、下の段が DLC。破線の矢印が、分かれている読み（3通り）
 lanes:
-  - { id: main, label: 本編の戦場（第7〜9章）, color: l1, icon: gi:barbed-wire }
-  - { id: dlc, label: DLC 第1章, color: l5, icon: gi:photo-camera }
-  - { id: next, label: DLC 第2・3章, color: l3 }
+  - { id: main, label: 本編, color: l1, icon: gi:barbed-wire }
+  - { id: dlc, label: DLC（配信済み）, color: l5, icon: gi:photo-camera }
+  - { id: next, label: DLC（未配信）, color: l3 }
 nodes:
   - { id: m7, label: 第7〜8章の戦場, short: 第7〜8章, sub: 本編 第7〜8章, at: [0, 0], lane: main, icon: gi:barbed-wire }
-  - { id: m9, label: 戦車を奪って進む, sub: 本編 第9章, at: [2, 0], lane: main, icon: gi:great-war-tank }
+  - { id: m9, label: 戦車を奪って進む, sub: 本編 第9章, at: [1, 0], lane: main, icon: gi:great-war-tank }
+  - { id: p0, label: 本編より前, sub: 本編の前, at: [2, 0], lane: main, icon: gi:hourglass, evidence: speculation, detail: 街が水に沈む前、マザーが倒される前 }
   - id: p
     label: The Prisoner
     sub: DLC 第1章
@@ -22,9 +23,21 @@ nodes:
     sources:
       - { label: THQ Nordic 公式サイト, url: "https://reanimal.thqnordic.com" }
       - { label: "Waytoomany Games のレビュー", url: "https://waytoomany.games/2026/08/07/dlc-review-reanimal-the-prisoner/" }
-  - { id: c2, label: 第2・3章（未配信）, sub: DLC, at: [1, 2], lane: next, icon: gi:hourglass, evidence: official, detail: 内容は未発表（2026-11-01 時点） }
+  - id: c2
+    label: Red Flags
+    sub: DLC 第2章
+    at: [1, 2]
+    lane: dlc
+    icon: gi:office-chair
+    evidence: official
+    detail: 第1章の直後から始まる
+    sources:
+      - { label: THQ Nordic ニュース, url: "https://thqnordic.com/news/nowhere-is-safe-reanimal-s-second-dlc-red-flags-is-out-now" }
+  - { id: c3, label: 第3章（未配信）, sub: DLC 第3章, at: [2, 2], lane: next, icon: gi:sands-of-time, evidence: official, detail: 題名は未発表（2026-12-27 時点） }
 edges:
   - { from: m7, to: m9 }
   - { from: m7, to: p, label: 同じ時期, evidence: speculation }
-  - { from: m9, to: p, label: 第9章の後, evidence: speculation }
-  - { from: p, to: c2 }
+  - { from: m9, to: p, label: 本編の後, evidence: speculation }
+  - { from: p0, to: p, label: 本編の前, evidence: speculation }
+  - { from: p, to: c2, label: 直後 }
+  - { from: c2, to: c3 }

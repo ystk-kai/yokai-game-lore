@@ -21,6 +21,14 @@ titles:
     sources:
       - { label: "Steam「REANIMAL: The Prisoner」", url: "https://store.steampowered.com/app/4733900/" }
       - { label: "AUTOMATON", url: "https://automaton-media.com/articles/newsjp/20260810-459465/" }
+  - id: dlc2
+    label: DLC - Red Flags
+    released: "2026-12-15"
+    cover: title-dlc2
+    synopsis: "追加ストーリーの第2章で、第1章の直後から始まります。囚人と兵士は巨大なオフィスビルに逃げ込み、ヒルのような頭の社員や動き出すモニターを避けて奥へ進みます。兵士が忘れている出来事が、最後に明かされます。遊ぶ時間は1時間ほどです。"
+    sources:
+      - { label: "Steam「REANIMAL: Red Flags」", url: "https://store.steampowered.com/app/4733910/" }
+      - { label: "GameScout「Reanimal: Red Flags PC review」", url: "https://gamescout.co.uk/2026/12/reanimal-red-flags-review" }
 tagline: 兄と妹が、行方不明の友だちを救いに悪夢の島を進む2人協力ホラー
 summary: 『リトルナイトメア』1・2の開発元が手がける協力型ホラーアドベンチャー。兄と妹が、行方不明の友だちを救うために地獄のような島を進む。
 icon: site:reanimal-girl

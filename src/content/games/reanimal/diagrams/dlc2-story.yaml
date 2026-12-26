@@ -1,0 +1,175 @@
+# DLC 第2章「Red Flags」の流れ。3つの部分（The Only Way / The Life of Dead Things / Cell Division）を上から順に並べる。
+# 筋は REANIMAL Wiki「Red Flags」と Jarrod のレビュー（ネタバレの節）、場所の順番は PowerPyx の収集物ガイドと実況動画で確かめた（~/research/reanimal-story/）
+type: flow
+title: DLC 第2章「Red Flags」の流れ
+caption: 上から順に読む。色の四角とその横の名前が舞台。第1部〜第3部は章の中の3つの部分
+lanes:
+  - { id: entrance, label: 玄関と地下, color: l3, icon: gi:entry-door }
+  - { id: office, label: 上の階, color: l2, icon: gi:office-chair }
+  - { id: yard, label: 中庭の橋, color: l5, icon: gi:bridge }
+  - { id: maze, label: 迷路, color: l4, icon: gi:maze }
+  - { id: flood, label: 血に沈むビル, color: l1, icon: gi:flood }
+  - { id: cell, label: 牢, color: l6, icon: gi:prisoner }
+nodes:
+  - id: enter
+    label: オフィスビルに入る
+    short: ビルに入る
+    sub: 第1部
+    at: [0, 0]
+    lane: entrance
+    kind: start
+    icon: gi:entry-door
+    detail: 第1章の終わりに見えた巨大な建物の前。「本当に入るのか」と尋ねる兵士に、囚人は「よくはない。でも、ほかに道はない」と答える。入口には赤いポスターが貼られ、エレベーターに乗ろうとすると停電する。
+    sources: [{ label: "REANIMAL Wiki「Red Flags」", url: "https://reanimal.fandom.com/wiki/Red_Flags" }, { label: "REANIMAL Wiki「The Soldier」", url: "https://reanimal.fandom.com/wiki/The_Soldier" }]
+  - id: monitor
+    label: 動き出すモニター
+    short: モニター
+    sub: 第1部
+    at: [1, 0]
+    lane: entrance
+    icon: gi:cctv-camera
+    detail: 暗い地下の部屋で、画面のついたパソコンに触れると脚が生え、襲ってくる。機械のふりをする怪物、ミミックである。囚人がフラッシュでひるませ、兵士が斧でたたく。
+    sources: [{ label: "REANIMAL Wiki「The Soldier」", url: "https://reanimal.fandom.com/wiki/The_Soldier" }, { label: "REANIMAL Wiki「Mimics」", url: "https://reanimal.fandom.com/wiki/Mimics" }]
+  - id: press
+    label: ポスターの印刷機
+    short: 印刷機
+    sub: 第1部
+    at: [2, 0]
+    lane: entrance
+    icon: gi:lever
+    detail: 電源を入れ直すと、地下の印刷機が動き出す。第1章の街にあふれていた赤いポスターは、このビルで刷られていた。監視カメラも動き出し、見つかると扉が閉まる。
+    sources: [{ label: "Tericho の考察動画", url: "https://www.youtube.com/watch?v=-rfEPkiiZNk" }, { label: "Altchar のレビュー", url: "https://www.altchar.com/reviews/reanimal-red-flags-dlc-review-the-office-from-hell-amIYC9T9XIam" }]
+  - id: elevator
+    label: 凍りつくエレベーター
+    short: 凍る囚人
+    sub: 第1部
+    at: [3, 0]
+    lane: office
+    icon: gi:elevator
+    detail: 上の階へ向かうエレベーターの中で、囚人がまた寒さに震え、まわりを凍らせる。囚人は兵士に、ひどくなっていると打ち明ける。
+    sources: [{ label: "REANIMAL Wiki「Red Flags」", url: "https://reanimal.fandom.com/wiki/Red_Flags" }]
+  - id: film
+    label: 2匹のネズミの映画
+    short: ネズミの映画
+    sub: 第1部
+    at: [4, 0]
+    lane: office
+    icon: gi:film-projector
+    detail: 映写機にフィルムをかけると、2匹のネズミが引き離される映像が流れる。兵士は見ているうちに体を折って苦しみ出し、囚人が兵士を引き離そうとする。
+    sources: [{ label: "Tericho の考察動画", url: "https://www.youtube.com/watch?v=-rfEPkiiZNk" }]
+  - id: swarm
+    label: ミミックの群れに追われる
+    short: 群れの追跡
+    sub: 第1部
+    at: [5, 0]
+    lane: office
+    icon: gi:cctv-camera
+    detail: モニターだらけの部屋を抜けた先で、赤い光の中からミミックの大群が押し寄せる。2人は崩れる足場を走って逃げ切る。
+    sources: [{ label: "PowerPyx の収集物ガイド", url: "https://www.powerpyx.com/reanimal-dlc-2-red-flags-all-collectible-locations/" }, { label: "Torinotume Soutou の実況動画", url: "https://www.youtube.com/watch?v=D76Pwgmzosc" }]
+  - id: bridge
+    label: 中庭の橋でカメラを落とす
+    short: カメラを失う
+    sub: 第2部
+    at: [6, 0]
+    lane: yard
+    icon: gi:photo-camera
+    detail: 吹き抜けの中庭にかかる壊れた橋を跳んで渡る。囚人はここでカメラを落とし、フラッシュを使えなくなる。
+    sources: [{ label: "Torinotume Soutou の実況動画", url: "https://www.youtube.com/watch?v=D76Pwgmzosc" }, { label: "PowerPyx の収集物ガイド", url: "https://www.powerpyx.com/reanimal-dlc-2-red-flags-all-collectible-locations/" }]
+  - id: cutter
+    label: 監視カメラの線を切る
+    short: 線を切る
+    sub: 第2部
+    at: [7, 0]
+    lane: office
+    icon: gi:bolt-cutter
+    detail: 囚人は床で拾ったチェーンカッターを武器の代わりにして、兵士と2人でミミックをたたく。監視カメラの線を切ると、閉ざされていた扉が開く。
+    sources: [{ label: "REANIMAL Wiki「Mimics」", url: "https://reanimal.fandom.com/wiki/Mimics" }, { label: "PowerPyx の収集物ガイド", url: "https://www.powerpyx.com/reanimal-dlc-2-red-flags-all-collectible-locations/" }]
+  - id: workers
+    label: 電話で社員の気をそらす
+    short: 社員たち
+    sub: 第2部
+    at: [8, 0]
+    lane: office
+    icon: gi:rotary-phone
+    detail: 仕切りの並ぶオフィスで、ヒルのような頭の社員、スラッジフェイスが働いている。仕事中は子どもに目もくれないが、手の空いた社員は見つけると追ってくる。2人は電話を鳴らし、社員がそちらへ向かうすきに進む。
+    sources: [{ label: "REANIMAL Wiki「Sludge Faces」", url: "https://reanimal.fandom.com/wiki/Sludge_Faces" }]
+  - id: maze
+    label: 仕切りが本物の迷路に変わる
+    short: 迷路
+    sub: 第2部
+    at: [9, 0]
+    lane: maze
+    icon: gi:maze
+    detail: 仕切りの列をたどるうちに、オフィスは赤い光に照らされた本物の迷路に変わる。迷路はなぜか、第1章の戦場につながっている。もう1人の囚人が、先を歩く姿を見せる。
+    sources: [{ label: "REANIMAL Wiki「Red Flags」", url: "https://reanimal.fandom.com/wiki/Red_Flags" }, { label: "Torinotume Soutou の実況動画", url: "https://www.youtube.com/watch?v=D76Pwgmzosc" }]
+  - id: hood
+    label: 「おまえが殺した」
+    short: 落ちたフード
+    sub: 迷路の先
+    at: [10, 0]
+    lane: maze
+    icon: gi:hood
+    detail: 壁と有刺鉄線に囲まれた場所で、兵士がもう1人の囚人のフードを拾う。「わたしは何をしたの」と言う兵士に、囚人は「おまえが殺した」と告げる。地面から血がわき出し、2人をのみ込む。
+    sources: [{ label: "REANIMAL Wiki「Red Flags」", url: "https://reanimal.fandom.com/wiki/Red_Flags" }, { label: "Jarrod のレビュー（ネタバレの節）", url: "https://jarrodreviews.blog/2026/12/19/reanimal-red-flags-2026-%F0%9F%A9%B8%F0%9F%9A%A9/" }]
+  - id: flood
+    label: 血があふれるビル
+    short: 血の洪水
+    sub: 第3部
+    at: [11, 0]
+    lane: flood
+    icon: gi:flood
+    detail: 2人はビルの中で目を覚ます。廊下も階段も、あふれ出す血に沈んでいく。血の海を泳ぐと、水面の下から血の腕が伸びてくる。
+    sources: [{ label: "REANIMAL Wiki「Red Flags」", url: "https://reanimal.fandom.com/wiki/Red_Flags" }, { label: "REANIMAL Wiki「Blood Arms」", url: "https://reanimal.fandom.com/wiki/Blood_Arms" }]
+  - id: fountain
+    label: 噴水の広場で取り戻す
+    short: 噴水の広場
+    sub: 第3部
+    at: [12, 0]
+    lane: flood
+    icon: gi:fountain
+    detail: 橋の下に見えていた噴水の広場に出て、落としたカメラを取り戻す。直後にミミックの大群が襲いかかり、フラッシュと斧で倒しきる。この章に大きなボスはいない。
+    sources: [{ label: "Jarrod のレビュー（ネタバレの節）", url: "https://jarrodreviews.blog/2026/12/19/reanimal-red-flags-2026-%F0%9F%A9%B8%F0%9F%9A%A9/" }, { label: "Worthplaying のレビュー", url: "https://worthplaying.com/article/2026/12/18/reviews/151689-pc-review-reanimal-red-flags-dlc/" }]
+  - id: climb
+    label: 死体を抜けて上へ逃げる
+    short: 上へ逃げる
+    sub: 第3部
+    at: [13, 0]
+    lane: flood
+    icon: gi:ladder
+    detail: 食堂の机の上の死体を撮ると腹が開き、別の部屋の死体から外に出る。せり上がる血に追われながら、死体と階段を使って上へ逃げ、最後に長いはしごを登る。
+    sources: [{ label: "Jarrod のレビュー（ネタバレの節）", url: "https://jarrodreviews.blog/2026/12/19/reanimal-red-flags-2026-%F0%9F%A9%B8%F0%9F%9A%A9/" }]
+  - id: engulf
+    label: 血にのみ込まれる
+    short: のまれる
+    sub: 第3部
+    at: [14, 0]
+    lane: flood
+    icon: gi:drop
+    detail: ビルのいちばん上までたどり着くが、逃げ場はない。2人は追いついた血にのみ込まれる。
+    sources: [{ label: "REANIMAL Wiki「Red Flags」", url: "https://reanimal.fandom.com/wiki/Red_Flags" }]
+  - id: cell
+    label: 鎖でつながれた2人の囚人
+    short: 牢の2人
+    sub: 第3部
+    at: [15, 0]
+    lane: cell
+    kind: ending
+    icon: gi:crossed-chains
+    detail: 場面は過去の牢へ移る。囚人ともう1人の囚人が鎖でつながれて座り、寒くなってきたと言い合う。兵士の姿はない。「TO BE CONTINUED」と出て、第3章へ続く。
+    sources: [{ label: "REANIMAL Wiki「Red Flags」", url: "https://reanimal.fandom.com/wiki/Red_Flags" }, { label: "Tericho の考察動画", url: "https://www.youtube.com/watch?v=-rfEPkiiZNk" }]
+edges:
+  - { from: enter, to: monitor, label: 停電する }
+  - { from: monitor, to: press }
+  - { from: press, to: elevator, label: 電気が戻る }
+  - { from: elevator, to: film }
+  - { from: film, to: swarm }
+  - { from: swarm, to: bridge, label: 逃げ切る }
+  - { from: bridge, to: cutter }
+  - { from: cutter, to: workers }
+  - { from: workers, to: maze }
+  - { from: maze, to: hood }
+  - { from: hood, to: flood, label: 血にのまれる }
+  - { from: flood, to: fountain }
+  - { from: fountain, to: climb }
+  - { from: climb, to: engulf }
+  - { from: engulf, to: cell, label: 過去の場面へ }

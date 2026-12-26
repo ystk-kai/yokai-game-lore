@@ -1,0 +1,24 @@
+# DLC 第2章「Red Flags」の人物と怪物。関係は REANIMAL Wiki の Red Flags と各怪物のページによる
+type: relations
+title: DLC 第2章の人物と怪物
+caption: 上の段が子どもたち、下の段がビルの怪物。怪物は2人ともを襲うが、図では一方に向けている
+row_height: 240
+col_width: 300
+groups:
+  - { id: kids, label: 子どもたち, color: l5 }
+  - { id: creatures, label: ビルの怪物, color: l1 }
+nodes:
+  - { id: second-prisoner, label: もう1人の囚人, role: 死んだ子ども, at: [0, 0], group: kids, icon: gi:bird-mask }
+  - { id: prisoner, label: 囚人, role: 主人公, at: [1, 0], group: kids, icon: gi:photo-camera }
+  - { id: soldier-dlc, label: 兵士, role: 主人公, at: [2, 0], group: kids, icon: gi:battle-axe }
+  - { id: organic-growth, label: 肉の塊, role: 広がる肉と内臓, at: [0, 1], group: creatures, icon: gi:fleshy-mass }
+  - { id: blood-arms, label: 血の腕, role: 血の海の腕, at: [1, 1], group: creatures, icon: gi:evil-hand }
+  - { id: mimic, label: ミミック, role: 機械のふり, at: [2, 1], group: creatures, icon: gi:cctv-camera }
+  - { id: sludge-face, label: スラッジフェイス, role: ビルの社員, at: [3, 1], group: creatures, icon: gi:leeching-worm }
+edges:
+  - { from: second-prisoner, to: prisoner, label: 同じ牢の鎖, kind: bond, label_at: 0.5 }
+  - { from: prisoner, to: soldier-dlc, label: 秘密を告げる, kind: bond, directed: true, label_at: 0.5 }
+  - { from: organic-growth, to: blood-arms, label: 血だまりを作る, kind: family, directed: true, label_at: 0.5 }
+  - { from: blood-arms, to: prisoner, label: つかむ, kind: hostile, directed: true, label_at: 0.4 }
+  - { from: mimic, to: soldier-dlc, label: 襲う, kind: hostile, directed: true, label_at: 0.4 }
+  - { from: sludge-face, to: soldier-dlc, label: 追う, kind: hostile, directed: true, label_at: 0.4 }

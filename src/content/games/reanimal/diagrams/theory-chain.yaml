@@ -1,0 +1,18 @@
+# Tericho の考察動画の読み。作中の描写は最初と最後の2つだけで、間は推測
+type: flow
+layout: strip
+title: 兵士は囚人を救うために、もう1人を死なせた（説）
+lanes:
+  - { id: past, label: 過去, color: l6, icon: gi:prisoner }
+  - { id: now, label: 第2章, color: l1, icon: gi:hood }
+nodes:
+  - { id: bound, label: 2人が鎖でつながれる, short: 鎖の2人, at: [0, 0], lane: past, icon: gi:crossed-chains, detail: 牢の回想に出る }
+  - { id: cut, label: 兵士が鎖を切る, short: 鎖を切る, at: [1, 0], lane: past, icon: gi:breaking-chain, evidence: speculation, detail: 囚人の首に、切れた鎖が残っている }
+  - { id: die, label: もう1人が死ぬ, short: 1人が死ぬ, at: [2, 0], lane: past, icon: gi:bird-mask, evidence: speculation, detail: 助かったのは囚人だけ }
+  - { id: forget, label: 兵士が忘れる, short: 忘れる, at: [3, 0], lane: past, icon: gi:brain-leak, evidence: speculation, detail: つらい記憶を押し込めた }
+  - { id: told, label: 「おまえが殺した」, short: 知らされる, at: [4, 0], lane: now, icon: gi:hood, detail: 迷路の先で囚人が告げる }
+edges:
+  - { from: bound, to: cut, evidence: speculation }
+  - { from: cut, to: die, evidence: speculation }
+  - { from: die, to: forget, evidence: speculation }
+  - { from: forget, to: told, evidence: speculation }

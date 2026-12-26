@@ -200,16 +200,18 @@ characters:
     name_en: The Prisoner
     kind: protagonist
     icon: gi:photo-camera
-    role: DLC - The Prisoner の主人公の1人
-    looks: カメラを持ち、フラッシュで敵をひるませる
+    role: DLC の主人公の1人。寒さに震え、まわりを凍らせる
+    looks: 汚れた白い服に、穴の開いた暗い赤の袋をかぶり、首に鎖を付けている。カメラのフラッシュで敵をひるませる
     first_seen: DLC - The Prisoner
-    appears_in: [dlc1]
+    secret: かつて、もう1人の囚人と鎖でつながれて牢にいた。兵士がその子を殺したことを知っていて、兵士に隠していた
+    appears_in: [dlc1, dlc2]
     evidence: official
     looks_url: "https://reanimal.thqnordic.com"
     looks_label: THQ Nordic 公式サイト
     image: { thumb: prisoner-render, wide: dlc-the-prisoner }
     sources:
       - { label: THQ Nordic 公式サイト, url: "https://reanimal.thqnordic.com" }
+      - { label: "REANIMAL Wiki「Red Flags」", url: "https://reanimal.fandom.com/wiki/Red_Flags" }
       - { label: "AUTOMATON「大型DLC第1弾ついに配信」", url: "https://automaton-media.com/articles/newsjp/20260810-459465/" }
   - id: soldier-dlc
     name: 兵士（DLC の主人公）
@@ -217,10 +219,11 @@ characters:
     name_en: The Soldier
     kind: protagonist
     icon: gi:battle-axe
-    role: DLC - The Prisoner の主人公の1人。女の子
+    role: DLC の主人公の1人。斧で戦う
     looks: 錆びた鉄のヘルメットで顔の上半分が隠れ、金髪を2本の三つ編みにしている。斧で敵にとどめを刺す
     first_seen: DLC - The Prisoner
-    appears_in: [dlc1]
+    secret: 第2章で、もう1人の囚人のフードを見つけ、自分がその子を殺したと囚人に告げられる。本人は覚えていない
+    appears_in: [dlc1, dlc2]
     evidence: official
     looks_url: "https://reanimal.thqnordic.com"
     looks_label: THQ Nordic 公式サイト
@@ -228,6 +231,7 @@ characters:
     sources:
       - { label: "REANIMAL Wiki「The Soldier」", url: "https://reanimal.fandom.com/wiki/The_Soldier" }
       - { label: THQ Nordic 公式サイト, url: "https://reanimal.thqnordic.com" }
+      - { label: "REANIMAL Wiki「Red Flags」", url: "https://reanimal.fandom.com/wiki/Red_Flags" }
       - { label: "AUTOMATON「大型DLC第1弾ついに配信」", url: "https://automaton-media.com/articles/newsjp/20260810-459465/" }
   - id: flamethrower
     name: 火炎放射器の兵士
@@ -275,16 +279,17 @@ characters:
     name_en: The Second Prisoner
     kind: other
     icon: gi:bird-mask
-    role: DLC 第1章でたびたび姿を見せる、謎の子ども
+    role: DLC でたびたび姿を見せる、謎の子ども
     looks: 鳥のくちばしのような形の暗い緑のフードで頭を覆い、血のしみのついた白い服を着ている
     first_seen: DLC - The Prisoner
-    secret: 最後に、気を失った兵士のそばで、囚人に「彼女は知っているのか」と問いかけ、兵士が目を覚ます前に消える
-    appears_in: [dlc1]
+    secret: すでに死んでいる。第2章で囚人は、兵士がこの子を殺したと告げる。最後の回想では、囚人と同じ牢で鎖につながれている
+    appears_in: [dlc1, dlc2]
     evidence: ingame
     image: { thumb: second-prisoner-render }
     looks_label: REANIMAL Wiki (Fandom)
     sources:
       - { label: "REANIMAL Wiki「The Second Prisoner」", url: "https://reanimal.fandom.com/wiki/The_Second_Prisoner" }
+      - { label: "REANIMAL Wiki「Red Flags」", url: "https://reanimal.fandom.com/wiki/Red_Flags" }
   - id: spider-kids
     name: スパイダーキッズ
     name_en: Spider Kids
@@ -315,3 +320,61 @@ characters:
     sources:
       - { label: "REANIMAL Wiki「The War Horse」", url: "https://reanimal.fandom.com/wiki/The_War_Horse" }
       - { label: "REANIMAL Wiki「The Mother」", url: "https://reanimal.fandom.com/wiki/The_Mother" }
+  - id: sludge-face
+    name: スラッジフェイス
+    name_en: Sludge Faces
+    kind: creature
+    icon: gi:leeching-worm
+    role: DLC 第2章のビルで働く社員たち。暇な社員は2人を見つけると追ってくる
+    looks: 白いシャツに黒いネクタイの会社員。首から上がヒルのように伸び、天井に吸いついてぶら下がる。皮の中に人の顔がある
+    first_seen: DLC - Red Flags
+    appears_in: [dlc2]
+    evidence: ingame
+    image: { thumb: sludge-face-thumb, wide: sludge-face-look }
+    looks_label: Steam
+    looks_url: "https://store.steampowered.com/app/4733910/"
+    sources:
+      - { label: "REANIMAL Wiki「Sludge Faces」", url: "https://reanimal.fandom.com/wiki/Sludge_Faces" }
+  - id: mimic
+    name: ミミック
+    name_en: Mimics
+    kind: creature
+    icon: gi:cctv-camera
+    role: DLC 第2章で、モニターや電話のふりをして2人を襲う
+    looks: テレビ・パソコン・電話・監視カメラ・電子レンジなどに、クモのような長い脚が生えている。画面からとげを突き出す
+    first_seen: DLC - Red Flags
+    appears_in: [dlc2]
+    evidence: ingame
+    looks_label: REANIMAL Wiki (Fandom)
+    looks_url: "https://reanimal.fandom.com/wiki/Mimics"
+    sources:
+      - { label: "REANIMAL Wiki「Mimics」", url: "https://reanimal.fandom.com/wiki/Mimics" }
+  - id: blood-arms
+    name: 血の腕
+    name_en: Blood Arms
+    kind: creature
+    icon: gi:evil-hand
+    role: DLC 第2章で、血の海から伸びて泳ぐ2人をつかもうとする
+    looks: 血にまみれた太い腕。血の海から出ているところしか見えない
+    first_seen: DLC - Red Flags
+    appears_in: [dlc2]
+    evidence: ingame
+    looks_label: REANIMAL Wiki (Fandom)
+    looks_url: "https://reanimal.fandom.com/wiki/Blood_Arms"
+    sources:
+      - { label: "REANIMAL Wiki「Blood Arms」", url: "https://reanimal.fandom.com/wiki/Blood_Arms" }
+  - id: organic-growth
+    name: 肉の塊
+    name_en: Organic Growth
+    kind: creature
+    icon: gi:fleshy-mass
+    role: DLC 第2章のビルの配管や扉から生えて広がる肉と内臓
+    looks: 床や壁にこびりついた肉の塊。兵士の斧で壊せる
+    first_seen: DLC - Red Flags
+    appears_in: [dlc2]
+    evidence: ingame
+    looks_label: REANIMAL Wiki (Fandom)
+    looks_url: "https://reanimal.fandom.com/wiki/Organic_Growth"
+    sources:
+      - { label: "REANIMAL Wiki「Organic Growth」", url: "https://reanimal.fandom.com/wiki/Organic_Growth" }
+      - { label: "PowerPyx「Red Flags All Collectible Locations」", url: "https://www.powerpyx.com/reanimal-dlc-2-red-flags-all-collectible-locations/" }
